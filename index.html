@@ -1,0 +1,858 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bala — Senior UX/UI Designer</title>
+  <meta name="description" content="Bala — Senior UX/UI Designer with a focus on AI product design, B2B enterprise and design systems.">
+  <script>
+    (function () {
+      var r = document.documentElement;
+      r.classList.add('is-booting');
+      try { var t = localStorage.getItem('bala-theme'); if (t === 'dark' || t === 'light') r.dataset.theme = t; } catch (e) {}
+      // safety net: never leave the UI hidden if the script fails
+      setTimeout(function () { r.classList.remove('is-booting'); }, 9000);
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=JetBrains+Mono:wght@400;500&family=Caveat:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- Icon sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-page" viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/></symbol>
+  <symbol id="i-frame" viewBox="0 0 24 24"><path d="M4 9h16M4 15h16M9 4v16M15 4v16"/></symbol>
+  <symbol id="i-text" viewBox="0 0 24 24"><path d="M5 6h14M12 6v13M9 19h6"/></symbol>
+  <symbol id="i-comp" viewBox="0 0 24 24"><path d="M12 3l9 9-9 9-9-9z"/></symbol>
+  <symbol id="i-rect" viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="12" rx="1.5"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+  <symbol id="i-move" viewBox="0 0 24 24"><path d="M5 3l14 7.5-6.2 1.8L10.5 19z"/></symbol>
+  <symbol id="i-hand" viewBox="0 0 24 24"><path d="M8 13V6.5a1.5 1.5 0 013 0V11m0-5a1.5 1.5 0 013 0v5m0-4a1.5 1.5 0 013 0v7.5A6.5 6.5 0 0112.5 22h-1A6.5 6.5 0 016 18.5L4.2 15a1.5 1.5 0 012.6-1.5L8 15"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="i-fit" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z"/></symbol>
+  <symbol id="i-dash" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 7v6M12 17v.5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.2-4.2"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l1-4L16.5 4.5a2 2 0 013 3L8 19z"/><path d="M14.5 6.5l3 3"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.5"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></symbol>
+  <symbol id="i-map" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><rect x="8" y="9" width="7" height="6" rx="1"/></symbol>
+  <symbol id="i-keys" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10h.01M11 10h.01M15 10h.01M7 14h10"/></symbol>
+  <symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 3L5 13.5h6L10 21l8-10.5h-6z"/></symbol>
+  <symbol id="i-inbox" viewBox="0 0 24 24"><path d="M4 13l2.5-7h11L20 13v6H4z"/><path d="M4 13h4.5a3.5 3.5 0 007 0H20"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 012-2h9"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.5 3.5h3l1.5 4-2 1.3a11 11 0 006.2 6.2l1.3-2 4 1.5v3a2 2 0 01-2 2A16 16 0 014.5 5.5a2 2 0 012-2z"/></symbol>
+  <symbol id="i-insta" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4.5"/><circle cx="12" cy="12" r="3.6"/><path d="M16.8 7.2v.01"/></symbol>
+  <symbol id="i-panel-left" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></symbol>
+  <symbol id="i-panel-right" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M15 4v16"/></symbol>
+</svg>
+
+<!-- Boot loader: a cursor draws the workspace layout frame by frame -->
+<div class="boot" id="boot" role="status" aria-live="polite">
+  <div class="boot__cursor" id="bootCursor" aria-hidden="true">
+    <svg viewBox="0 0 24 24"><path d="M3 2l17 8.6-7.4 2.2L9.8 21z"/></svg>
+    <span>Bala</span>
+  </div>
+  <div class="boot__hud">
+    <span id="bootLabel">Opening Bala Studio…</span>
+    <div class="boot__bar"><i id="bootBar"></i></div>
+    <button type="button" id="bootSkip">Skip</button>
+  </div>
+</div>
+
+<div class="app" id="app">
+
+  <!-- Top bar -->
+  <header class="topbar part" id="topbar">
+    <button class="icon-btn drawer-btn" id="openLeft" type="button" aria-label="Open pages and layers" aria-controls="left" title="Pages and layers"><svg class="ic"><use href="#i-panel-left"/></svg></button>
+    <a class="brand" href="#/home" aria-label="UXwithBala — home">
+      <span class="brand__mark" aria-hidden="true">B</span>
+      <span class="brand__name">UXwith<b>Bala</b></span>
+    </a>
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <span>Drafts</span><i>/</i><span>Bala Studio</span><i>/</i><strong id="crumbPage">Home</strong>
+      <span class="badge">Portfolio</span>
+    </nav>
+    <button class="palette-btn" id="openPalette" type="button" aria-haspopup="dialog" aria-controls="pal" aria-label="Search and run commands" title="Search and commands">
+      <svg class="ic"><use href="#i-search"/></svg><span class="palette-btn__txt">Search or jump to…</span><kbd class="mod-k">⌘K</kbd>
+    </button>
+    <div class="top-actions">
+      <span class="avail"><i></i>Available</span>
+      <button class="dev-toggle" id="devBtn" type="button" role="switch" aria-checked="false" aria-label="Dev Mode" title="Dev Mode (D)">
+        <svg class="ic"><use href="#i-code"/></svg><span class="dev-toggle__txt">Dev Mode</span><i class="dev-toggle__sw" aria-hidden="true"></i>
+      </button>
+      <button class="icon-btn drawer-btn" id="openRight" type="button" aria-label="Open inspector" aria-controls="right" title="Inspector"><svg class="ic"><use href="#i-panel-right"/></svg></button>
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="Switch to dark theme" aria-pressed="false" title="Toggle theme">
+        <svg class="ic i-moon"><use href="#i-moon"/></svg>
+        <svg class="ic i-sun"><use href="#i-sun"/></svg>
+      </button>
+      <a class="btn btn--primary" href="mailto:bala.diwa@gmail.com">Let’s talk</a>
+    </div>
+  </header>
+
+  <!-- Left: pages + layers -->
+  <aside class="left part" id="left" aria-label="Pages and layers">
+    <div class="panel-head">
+      <span class="panel-title">Bala Studio</span>
+      <button class="icon-btn" id="collapseLeft" type="button" aria-label="Collapse left panel" aria-expanded="true" aria-controls="leftBody" title="Collapse panel (Alt+1)"><svg class="ic"><use href="#i-panel-left"/></svg></button>
+    </div>
+    <div class="panel-body" id="leftBody">
+    <div class="side-section" data-section="pages">
+      <button class="side-title" type="button" aria-expanded="true"><svg class="ic chev"><use href="#i-chev"/></svg>Pages</button>
+      <nav class="pages" id="pages" aria-label="Pages">
+        <a href="#/home" data-page-link="home"><svg class="ic"><use href="#i-page"/></svg>Home</a>
+        <a href="#/about" data-page-link="about"><svg class="ic"><use href="#i-page"/></svg>About</a>
+        <a href="#/work" data-page-link="work"><svg class="ic"><use href="#i-page"/></svg>Work</a>
+        <a href="#/skills" data-page-link="skills"><svg class="ic"><use href="#i-page"/></svg>Skills</a>
+        <a href="#/components" data-page-link="components"><svg class="ic"><use href="#i-page"/></svg>Components</a>
+        <a href="#/contact" data-page-link="contact"><svg class="ic"><use href="#i-page"/></svg>Contact</a>
+      </nav>
+    </div>
+    <div class="side-section side-section--grow" data-section="layers">
+      <button class="side-title" type="button" aria-expanded="true"><svg class="ic chev"><use href="#i-chev"/></svg>Layers</button>
+      <div class="layers" id="layers" aria-label="Layers"></div>
+    </div>
+    </div>
+  </aside>
+
+  <!-- Canvas -->
+  <main class="viewport part" id="viewport" aria-label="Design canvas" data-tool="move">
+    <div class="stage" id="stage">
+
+      <!-- HOME -->
+      <section class="page" data-page="home" aria-label="Home">
+        <div class="frame-wrap">
+          <button class="frame-title" type="button" data-select="home-hero"><svg class="ic"><use href="#i-frame"/></svg><span>Home / Hero</span><em class="dim"></em></button>
+          <div class="frame frame--hero" id="home-hero" data-layer="Hero" data-type="Frame">
+            <p class="chip" data-layer="Availability chip" data-type="Component"><i class="pulse"></i>Available for new opportunities</p>
+            <p class="eyebrow" data-layer="Role label" data-type="Text">Senior UX/UI Designer · AI Product Design</p>
+            <h1 class="display" data-layer="Headline" data-type="Text">Designing systems that <em>think</em> clearly.</h1>
+            <p class="lede" data-layer="Intro" data-type="Text">Senior UX/UI designer with 6+ years of experience crafting data-heavy dashboards, fintech products and scalable design systems — with a focus on designing AI products people can trust.</p>
+            <div class="actions" data-layer="Actions" data-type="Frame">
+              <a class="btn btn--primary btn--lg" href="#/work" data-layer="Primary button" data-type="Component">View my work <span class="arr" aria-hidden="true">→</span></a>
+              <a class="btn btn--ghost btn--lg" href="resume.pdf" target="_blank" rel="noopener" data-layer="Secondary button" data-type="Component">Download CV ↗</a>
+            </div>
+            <dl class="facts" data-layer="Quick facts" data-type="Frame">
+              <div class="fact" data-layer="Stat — Experience" data-type="Component"><dt>Experience</dt><dd>6+ years</dd></div>
+              <div class="fact" data-layer="Stat — Case studies" data-type="Component"><dt>Case studies</dt><dd>4</dd></div>
+              <div class="fact" data-layer="Stat — Focus" data-type="Component"><dt>Focus</dt><dd>B2B · AI · Systems</dd></div>
+            </dl>
+          </div>
+        </div>
+
+        <div class="frame-wrap">
+          <button class="frame-title" type="button" data-select="home-focus"><svg class="ic"><use href="#i-frame"/></svg><span>Home / Focus areas</span><em class="dim"></em></button>
+          <div class="frame frame--focus" id="home-focus" data-layer="Focus areas" data-type="Frame">
+            <h2 data-layer="Section title" data-type="Text">What I design</h2>
+            <div class="cards" data-layer="Cards" data-type="Frame">
+              <article class="card" data-layer="Card — B2B enterprise" data-type="Component">
+                <div class="card__ic"><svg class="ic"><use href="#i-dash"/></svg></div>
+                <h3>B2B enterprise</h3>
+                <p>Data-heavy platforms and dashboards where structure, usability and decision-making matter most.</p>
+              </article>
+              <article class="card" data-layer="Card — AI product design" data-type="Component">
+                <div class="card__ic"><svg class="ic"><use href="#i-spark"/></svg></div>
+                <h3>AI product design</h3>
+                <p>Interaction patterns, prompt architecture and trust for agentic and assistive AI experiences.</p>
+              </article>
+              <article class="card" data-layer="Card — Design systems" data-type="Component">
+                <div class="card__ic"><svg class="ic"><use href="#i-grid"/></svg></div>
+                <h3>Design systems</h3>
+                <p>Component libraries, tokens and documentation that keep large products consistent as they scale.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ABOUT -->
+      <section class="page" data-page="about" aria-label="About">
+
+        <div class="frame-wrap">
+          <button class="frame-title" type="button" data-select="about-profile"><svg class="ic"><use href="#i-frame"/></svg><span>About / Profile</span><em class="dim"></em></button>
+          <div class="frame ab-profile" id="about-profile" data-layer="Profile" data-type="Frame">
+            <div class="ab-portrait" data-layer="Portrait" data-type="Component">
+              <img src="profileimage.png" alt="Portrait of Bala" width="320" height="400" loading="eager" onerror="this.parentNode.classList.add('is-fallback');this.remove()">
+              <span class="ab-portrait__mono" aria-hidden="true">B</span>
+              <span class="ab-portrait__tag"><svg class="ic"><use href="#i-move"/></svg>Bala</span>
+            </div>
+            <div class="ab-copy" data-layer="Bio" data-type="Frame">
+              <p class="eyebrow" data-layer="Section label" data-type="Text">01 — About</p>
+              <h2 class="intro-title" data-layer="Title" data-type="Text">The designer behind the details.</h2>
+              <p class="lede" data-layer="Lead" data-type="Text">I’m a senior UX/UI designer focused on intuitive, scalable and impactful digital experiences, with a growing focus on designing AI products people can trust.</p>
+              <p class="ab-p" data-layer="Paragraph — approach" data-type="Text">With a strong foundation in product thinking, I design solutions that balance user needs with business goals. My work is driven by clarity: breaking complex problems down into simple, usable interfaces.</p>
+              <p class="ab-p" data-layer="Paragraph — interests" data-type="Text">I enjoy data-heavy platforms, dashboards and systems where structure, usability and decision-making matter most. From research to final UI, I aim for experiences that feel effortless, purposeful and meaningful.</p>
+              <dl class="ab-facts" data-layer="Quick facts" data-type="Frame">
+                <div data-layer="Fact — Based in" data-type="Component"><dt>Based in</dt><dd>Chennai, India</dd></div>
+                <div data-layer="Fact — Experience" data-type="Component"><dt>Experience</dt><dd>6+ years</dd></div>
+                <div data-layer="Fact — Focus" data-type="Component"><dt>Focus</dt><dd>B2B · AI · Systems</dd></div>
+              </dl>
+            </div>
+          </div>
+        </div>
+
+        <div class="frame-wrap">
+          <button class="frame-title" type="button" data-select="about-principles"><svg class="ic"><use href="#i-frame"/></svg><span>About / Principles</span><em class="dim"></em></button>
+          <div class="frame ab-block" id="about-principles" data-layer="Principles" data-type="Frame">
+            <h2 class="frame-h" data-layer="Section title" data-type="Text">How I work</h2>
+            <p class="ab-sub" data-layer="Section intro" data-type="Text">Four ideas I come back to on every project.</p>
+            <div class="ab-grid" data-layer="Principles grid" data-type="Frame">
+              <article class="ab-card" data-layer="Principle — Clarity first" data-type="Component"><small>01</small><h3>Clarity first</h3><p>Break complex problems into simple, usable interfaces before adding anything else.</p></article>
+              <article class="ab-card" data-layer="Principle — Product thinking" data-type="Component"><small>02</small><h3>Product thinking</h3><p>Balance what users need with what the business is trying to achieve.</p></article>
+              <article class="ab-card" data-layer="Principle — Structure for data" data-type="Component"><small>03</small><h3>Structure for data-heavy work</h3><p>Dashboards and systems succeed on structure, usability and the quality of the decisions they support.</p></article>
+              <article class="ab-card" data-layer="Principle — How it works" data-type="Component"><small>04</small><h3>How it works, not just how it looks</h3><p>Great design isn’t only visual. It shows in how the product behaves when someone relies on it.</p></article>
+            </div>
+          </div>
+        </div>
+
+        <div class="frame-wrap">
+          <button class="frame-title" type="button" data-select="about-exp"><svg class="ic"><use href="#i-frame"/></svg><span>About / Experience</span><em class="dim"></em></button>
+          <div class="frame ab-block" id="about-exp" data-layer="Experience" data-type="Frame">
+            <h2 class="frame-h" data-layer="Section title" data-type="Text">Where I’ve worked</h2>
+            <p class="ab-sub" data-layer="Section intro" data-type="Text">6+ years across UX/UI, visual and graphic design.</p>
+            <div class="ab-exp" data-layer="Employers" data-type="Frame">
+              <div class="ab-job" data-layer="Employer — Syncfusion" data-type="Component"><span class="ab-job__mono" aria-hidden="true">S</span><div><b>Syncfusion Private Ltd.</b><p>Worked directly on Syncfusion’s own component library products.</p></div><span class="ab-tag">Component libraries</span></div>
+              <div class="ab-job" data-layer="Employer — Hane Infotech" data-type="Component"><span class="ab-job__mono" aria-hidden="true">H</span><div><b>Hane Infotech</b><p>UX/UI, visual and graphic design.</p></div><span class="ab-tag">UX/UI · Visual</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="frame-wrap">
+          <button class="frame-title" type="button" data-select="about-toolkit"><svg class="ic"><use href="#i-frame"/></svg><span>About / Toolkit</span><em class="dim"></em></button>
+          <div class="frame ab-block" id="about-toolkit" data-layer="Toolkit" data-type="Frame">
+            <h2 class="frame-h" data-layer="Section title" data-type="Text">Tools &amp; skills</h2>
+            <div class="ab-chips" data-layer="Toolkit chips" data-type="Frame">
+              <span class="ab-chip">Figma</span><span class="ab-chip">UX Research</span><span class="ab-chip">Prototyping</span><span class="ab-chip">Design Systems</span><span class="ab-chip">Framer</span><span class="ab-chip">AI Tools</span><span class="ab-chip">Usability Testing</span><span class="ab-chip">Wireframing</span><span class="ab-chip">Data Viz</span><span class="ab-chip">Interaction Design</span><span class="ab-chip">IA &amp; Flows</span><span class="ab-chip">Handoff</span>
+            </div>
+            <div class="actions" data-layer="Actions" data-type="Frame">
+              <a class="btn btn--primary" href="#/skills" data-layer="Primary button" data-type="Component">See all skills <span class="arr" aria-hidden="true">→</span></a>
+              <a class="btn btn--ghost" href="resume.pdf" target="_blank" rel="noopener" data-layer="Secondary button" data-type="Component">Download CV ↗</a>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- WORK -->
+      <section class="page" data-page="work" aria-label="Work">
+
+        <div class="frame-wrap">
+          <button class="frame-title" type="button" data-select="work-intro"><svg class="ic"><use href="#i-frame"/></svg><span>Work / Overview</span><em class="dim"></em></button>
+          <div class="frame frame--intro" id="work-intro" data-layer="Overview" data-type="Frame">
+            <p class="eyebrow" data-layer="Eyebrow" data-type="Text">Selected work</p>
+            <h2 class="intro-title" data-layer="Title" data-type="Text">Case studies that speak for themselves.</h2>
+            <p class="lede" data-layer="Intro" data-type="Text">Four projects across healthcare, fintech, education and AI systems. Try each interface here, then open the case study for the full story.</p>
+            <div class="filters" role="group" aria-label="Filter projects" data-layer="Filters" data-type="Frame">
+              <button class="filter is-on" type="button" data-filter="all" aria-pressed="true" data-layer="Filter — All" data-type="Component">All</button>
+              <button class="filter" type="button" data-filter="healthcare" aria-pressed="false" data-layer="Filter — Healthcare" data-type="Component">Healthcare</button>
+              <button class="filter" type="button" data-filter="fintech" aria-pressed="false" data-layer="Filter — Fintech" data-type="Component">Fintech</button>
+              <button class="filter" type="button" data-filter="edtech" aria-pressed="false" data-layer="Filter — EdTech" data-type="Component">EdTech</button>
+              <button class="filter" type="button" data-filter="ai" aria-pressed="false" data-layer="Filter — AI systems" data-type="Component">AI systems</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Clinico AI -->
+        <div class="frame-wrap" data-cat="healthcare">
+          <button class="frame-title" type="button" data-select="work-clinico"><svg class="ic"><use href="#i-frame"/></svg><span>Work / Clinico AI</span><em class="dim"></em></button>
+          <div class="frame frame--project" id="work-clinico" style="--c: var(--clinico)" data-layer="Clinico AI" data-type="Frame">
+            <div class="proj__info" data-layer="Details" data-type="Frame">
+              <div class="tags" data-layer="Tags" data-type="Frame"><span class="tag">Healthcare AI</span><span class="tag">SaaS</span><span class="tag">Dual-user system</span></div>
+              <h2 class="proj__title" data-layer="Title" data-type="Text">Clinico AI — Intelligent Care Copilot</h2>
+              <p class="proj__desc" data-layer="Description" data-type="Text">A continuous intelligence layer between patients and doctors, designed to prevent the silent failures that happen between appointments. Clinicians managing 80+ patients needed AI that surfaces only what matters, not everything.</p>
+              <p class="proj__skills" data-layer="Process" data-type="Text">Research · Dual-user mapping · AI interaction design · Clinical validation</p>
+              <div class="actions" data-layer="Actions" data-type="Frame">
+                <a class="btn btn--primary" href="#/work/clinico" data-layer="Open case study" data-type="Component">Open case study <span class="arr" aria-hidden="true">→</span></a>
+                <a class="btn btn--ghost" href="clinico-ai-case-study.html" target="_blank" rel="noopener" data-layer="Full page link" data-type="Component">Full page ↗</a>
+              </div>
+            </div>
+            <div class="proj__preview" data-layer="Interface preview" data-type="Frame">
+              <div class="win win--clin" data-layer="Clinician dashboard" data-type="Component">
+                <div class="win__bar"><i></i><i></i><i></i><span>Care queue · Today</span></div>
+                <div class="win__body">
+                  <div class="q-head"><b>Needs you today</b><span class="pill">3 flagged</span></div>
+                  <button class="al is-open" type="button" data-demo="alert" aria-expanded="true" data-first>
+                    <span class="sev sev--high"></span>
+                    <span class="al__main"><b>Rajan K.</b><small>Medication gap detected</small></span>
+                    <span class="conf">AI · High</span>
+                    <span class="al__why">Why: a refill gap plus a rising resting heart rate this week. Override with context any time.</span>
+                  </button>
+                  <button class="al" type="button" data-demo="alert" aria-expanded="false">
+                    <span class="sev sev--med"></span>
+                    <span class="al__main"><b>Meera P.</b><small>Missed vitals check-in</small></span>
+                    <span class="conf">AI · Medium</span>
+                    <span class="al__why">Why: two skipped readings after a dose change. Worth a quick message, not a call.</span>
+                  </button>
+                  <button class="al" type="button" data-demo="alert" aria-expanded="false">
+                    <span class="sev sev--low"></span>
+                    <span class="al__main"><b>Arun S.</b><small>Plan on track</small></span>
+                    <span class="conf">AI · Low</span>
+                    <span class="al__why">Why: readings steady and the care plan is being followed. No action needed today.</span>
+                  </button>
+                </div>
+              </div>
+              <div class="phone phone--clin" data-layer="Patient app" data-type="Component">
+                <i class="phone__notch"></i>
+                <p class="p-hi">Hi Rajan</p>
+                <div class="p-card"><b>Medication gap detected</b><small>You may have missed a dose yesterday.</small></div>
+                <p class="p-done">Logged. Dr. Anand’s queue is updated.</p>
+                <button class="p-btn" type="button" data-demo="taken">Mark as taken</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- QuickCash -->
+        <div class="frame-wrap" data-cat="fintech">
+          <button class="frame-title" type="button" data-select="work-quickcash"><svg class="ic"><use href="#i-frame"/></svg><span>Work / QuickCash</span><em class="dim"></em></button>
+          <div class="frame frame--project is-flip" id="work-quickcash" style="--c: var(--quickcash)" data-layer="QuickCash" data-type="Frame">
+            <div class="proj__info" data-layer="Details" data-type="Frame">
+              <div class="tags" data-layer="Tags" data-type="Frame"><span class="tag">Fintech UX</span><span class="tag">Mobile</span><span class="tag">Live prototype</span></div>
+              <h2 class="proj__title" data-layer="Title" data-type="Text">QuickCash — Cardless ATM</h2>
+              <p class="proj__desc" data-layer="Description" data-type="Text">Traditional ATM withdrawal assumes a physical debit card. QuickCash removes that dependency, connecting a phone, a nearby ATM and a secure UPI payment flow into one clear, step-by-step experience.</p>
+              <p class="proj__skills" data-layer="Process" data-type="Text">Discovery · Flow design · UI + interaction · Prototype</p>
+              <div class="actions" data-layer="Actions" data-type="Frame">
+                <a class="btn btn--primary" href="#/work/quickcash" data-layer="Open case study" data-type="Component">Open case study <span class="arr" aria-hidden="true">→</span></a>
+                <a class="btn btn--ghost" href="QuickCash_Case_Study.html" target="_blank" rel="noopener" data-layer="Full page link" data-type="Component">Full page ↗</a>
+              </div>
+            </div>
+            <div class="proj__preview" data-layer="Interface preview" data-type="Frame">
+              <div class="phone phone--a" data-layer="ATM locator screen" data-type="Component">
+                <i class="phone__notch"></i>
+                <div class="map"><span class="pin pin--1"></span><span class="pin pin--2"></span><span class="pin pin--me"></span></div>
+                <div class="sheet"><b>Nearby ATM</b><small>300 m · Open now</small><span class="p-btn p-btn--static">Scan QR</span></div>
+              </div>
+              <div class="phone phone--b" data-state="amount" data-layer="Withdrawal flow" data-type="Component">
+                <i class="phone__notch"></i>
+                <div class="flow flow--amount">
+                  <small>Withdraw cash</small>
+                  <strong class="amt">₹2,000</strong>
+                  <div class="amts">
+                    <button type="button" data-amount="₹500">₹500</button>
+                    <button type="button" class="is-on" data-amount="₹2,000">₹2,000</button>
+                    <button type="button" data-amount="₹5,000">₹5,000</button>
+                  </div>
+                  <button class="p-btn" type="button" data-flow="next">Continue</button>
+                </div>
+                <div class="flow flow--pin">
+                  <small>Enter UPI PIN</small>
+                  <div class="dots"><i style="--k:0"></i><i style="--k:1"></i><i style="--k:2"></i><i style="--k:3"></i></div>
+                  <button class="p-btn" type="button" data-flow="next">Confirm</button>
+                </div>
+                <div class="flow flow--processing"><span class="spin"></span><small>Connecting to the ATM…</small></div>
+                <div class="flow flow--success">
+                  <span class="check">✓</span><strong>Collect your cash</strong><small>Session ends shortly</small>
+                  <button class="p-btn p-btn--ghost" type="button" data-flow="reset">Replay</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- EduPulse AI -->
+        <div class="frame-wrap" data-cat="edtech">
+          <button class="frame-title" type="button" data-select="work-edupulse"><svg class="ic"><use href="#i-frame"/></svg><span>Work / EduPulse AI</span><em class="dim"></em></button>
+          <div class="frame frame--project" id="work-edupulse" style="--c: var(--edupulse)" data-layer="EduPulse AI" data-type="Frame">
+            <div class="proj__info" data-layer="Details" data-type="Frame">
+              <div class="tags" data-layer="Tags" data-type="Frame"><span class="tag">EdTech</span><span class="tag">AI SaaS</span><span class="tag">Multi-role UX</span></div>
+              <h2 class="proj__title" data-layer="Title" data-type="Text">EduPulse AI — School Intelligence Platform</h2>
+              <p class="proj__desc" data-layer="Description" data-type="Text">Schools have student data but no intelligence. EduPulse AI connects student information, learning signals and wellbeing data into one living system, so teachers and admins can act before students fall through the cracks.</p>
+              <p class="proj__skills" data-layer="Process" data-type="Text">Stakeholder research · System architecture · Multi-role UI · AI UX design</p>
+              <div class="actions" data-layer="Actions" data-type="Frame">
+                <a class="btn btn--primary" href="#/work/edupulse" data-layer="Open case study" data-type="Component">Open case study <span class="arr" aria-hidden="true">→</span></a>
+                <a class="btn btn--ghost" href="eduplusecasestudy.html" target="_blank" rel="noopener" data-layer="Full page link" data-type="Component">Full page ↗</a>
+              </div>
+            </div>
+            <div class="proj__preview" data-layer="Interface preview" data-type="Frame">
+              <div class="win win--role" data-role="teacher" data-layer="Role dashboard" data-type="Component">
+                <div class="win__bar"><i></i><i></i><i></i><span>EduPulse · <b data-role-label>Teacher</b> view</span></div>
+                <div class="tabs" role="tablist" aria-label="Role">
+                  <button class="is-on" type="button" role="tab" aria-selected="true" data-role-tab="teacher">Teacher</button>
+                  <button type="button" role="tab" aria-selected="false" data-role-tab="admin">Admin</button>
+                  <button type="button" role="tab" aria-selected="false" data-role-tab="parent">Parent</button>
+                  <button type="button" role="tab" aria-selected="false" data-role-tab="student">Student</button>
+                </div>
+                <div class="win__body">
+                  <div class="role role--teacher">
+                    <div class="q-head"><b>Check in today</b><span class="pill">Early signals</span></div>
+                    <div class="stu"><span class="av">AS</span><span class="stu__main"><b>Ananya S.</b><small>Attendance dip</small></span><svg class="spark" viewBox="0 0 60 20" aria-hidden="true"><path d="M2 5 L14 7 L26 6 L38 12 L50 14 L58 17"/></svg></div>
+                    <div class="stu"><span class="av">KR</span><span class="stu__main"><b>Karthik R.</b><small>Engagement drop</small></span><svg class="spark" viewBox="0 0 60 20" aria-hidden="true"><path d="M2 8 L14 6 L26 10 L38 12 L50 11 L58 16"/></svg></div>
+                    <div class="stu"><span class="av">IM</span><span class="stu__main"><b>Isha M.</b><small>Ready for stretch work</small></span><svg class="spark" viewBox="0 0 60 20" aria-hidden="true"><path d="M2 16 L14 14 L26 12 L38 9 L50 6 L58 3"/></svg></div>
+                  </div>
+                  <div class="role role--admin">
+                    <div class="q-head"><b>School signals</b><span class="pill">By grade</span></div>
+                    <div class="bars" aria-hidden="true">
+                      <span style="--h:52%"><i>6</i></span><span style="--h:66%"><i>7</i></span><span class="is-flag" style="--h:34%"><i>8</i></span><span style="--h:72%"><i>9</i></span><span style="--h:60%"><i>10</i></span>
+                    </div>
+                    <p class="note">Grade 8 needs attention this week.</p>
+                  </div>
+                  <div class="role role--parent">
+                    <div class="q-head"><b>Aarav this week</b><span class="pill">Parent</span></div>
+                    <div class="note-card"><b>Attendance steady</b><small>No action needed.</small></div>
+                    <div class="note-card is-warn"><b>Maths needs support</b><small>Two short practice sets suggested.</small></div>
+                  </div>
+                  <div class="role role--student">
+                    <div class="q-head"><b>My goals</b><span class="pill">This term</span></div>
+                    <div class="goal"><span>Fractions</span><div class="meter"><i style="width:72%"></i></div></div>
+                    <div class="goal"><span>Reading fluency</span><div class="meter"><i style="width:48%"></i></div></div>
+                    <div class="goal"><span>Science project</span><div class="meter"><i style="width:30%"></i></div></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- AI patterns -->
+        <div class="frame-wrap" data-cat="ai">
+          <button class="frame-title" type="button" data-select="work-ai-patterns"><svg class="ic"><use href="#i-frame"/></svg><span>Work / AI Patterns</span><em class="dim"></em></button>
+          <div class="frame frame--project is-flip" id="work-ai-patterns" style="--c: var(--ai-patterns)" data-layer="AI Patterns" data-type="Frame">
+            <div class="proj__info" data-layer="Details" data-type="Frame">
+              <div class="tags" data-layer="Tags" data-type="Frame"><span class="tag">AI interaction design</span><span class="tag">System-level UX</span><span class="tag">Multi-domain</span></div>
+              <h2 class="proj__title" data-layer="Title" data-type="Text">Designing AI Systems — Prompt Libraries &amp; Interaction Patterns</h2>
+              <p class="proj__desc" data-layer="Description" data-type="Text">AI products succeed or fail on interaction design, not just model capability. This project examines how prompt architecture and behavior modeling shape AI UX across medical, finance, education and wellness.</p>
+              <p class="proj__skills" data-layer="Process" data-type="Text">Domain mapping · Prompt architecture · Behavior modeling · Pattern library</p>
+              <div class="actions" data-layer="Actions" data-type="Frame">
+                <a class="btn btn--primary" href="#/work/ai-patterns" data-layer="Open case study" data-type="Component">Open case study <span class="arr" aria-hidden="true">→</span></a>
+                <a class="btn btn--ghost" href="AIdesign.html" target="_blank" rel="noopener" data-layer="Full page link" data-type="Component">Full page ↗</a>
+              </div>
+            </div>
+            <div class="proj__preview" data-layer="Interface preview" data-type="Frame">
+              <div class="win win--ai" data-demo="domains" data-domain="medical" data-layer="Pattern library" data-type="Component">
+                <div class="win__bar"><i></i><i></i><i></i><span>Pattern library · Prompt behavior</span></div>
+                <div class="tabs" role="tablist" aria-label="Domain">
+                  <button class="is-on" type="button" role="tab" aria-selected="true" data-domain-tab="medical">Medical</button>
+                  <button type="button" role="tab" aria-selected="false" data-domain-tab="finance">Finance</button>
+                  <button type="button" role="tab" aria-selected="false" data-domain-tab="education">Education</button>
+                  <button type="button" role="tab" aria-selected="false" data-domain-tab="wellness">Wellness</button>
+                </div>
+                <div class="win__body">
+                  <p class="bubble bubble--user" data-ai-user></p>
+                  <p class="bubble bubble--ai" data-ai-reply aria-live="polite"></p>
+                  <div class="conf-row"><span>Confidence</span><div class="meter"><i></i></div><b data-ai-conf></b></div>
+                  <div class="chips" data-ai-chips></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- SKILLS -->
+      <section class="page" data-page="skills" aria-label="Skills">
+
+        <div class="frame-wrap">
+          <button class="frame-title" type="button" data-select="skills-intro"><svg class="ic"><use href="#i-frame"/></svg><span>Skills / Overview</span><em class="dim"></em></button>
+          <div class="frame frame--intro" id="skills-intro" data-layer="Overview" data-type="Frame">
+            <p class="eyebrow" data-layer="Eyebrow" data-type="Text">03 — Skills</p>
+            <h2 class="intro-title" data-layer="Title" data-type="Text">End-to-end design capabilities.</h2>
+            <p class="lede" data-layer="Intro" data-type="Text">From research to final UI, organised like a component library. Filter by discipline, and follow the links to see where each one shows up in the work.</p>
+            <div class="filters" role="group" aria-label="Filter skills" data-layer="Filters" data-type="Frame">
+              <button class="filter is-on" type="button" data-sk="all" aria-pressed="true" data-layer="Filter — All" data-type="Component">All</button>
+              <button class="filter" type="button" data-sk="research" aria-pressed="false" data-layer="Filter — Research" data-type="Component">Research</button>
+              <button class="filter" type="button" data-sk="design" aria-pressed="false" data-layer="Filter — Design" data-type="Component">Design</button>
+              <button class="filter" type="button" data-sk="systems" aria-pressed="false" data-layer="Filter — Systems" data-type="Component">Systems</button>
+              <button class="filter" type="button" data-sk="ai" aria-pressed="false" data-layer="Filter — AI" data-type="Component">AI</button>
+              <button class="filter" type="button" data-sk="tools" aria-pressed="false" data-layer="Filter — Tools" data-type="Component">Tools</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="frame-wrap">
+          <button class="frame-title" type="button" data-select="skills-caps"><svg class="ic"><use href="#i-frame"/></svg><span>Skills / Capabilities</span><em class="dim"></em></button>
+          <div class="frame sk-block" id="skills-caps" data-layer="Capabilities" data-type="Frame">
+            <div class="sk-grid" data-layer="Capability grid" data-type="Frame">
+
+              <article class="sk-card" data-group="research" data-layer="Capability — UX Research" data-type="Component">
+                <header><span class="sk-ic"><svg class="ic"><use href="#i-search"/></svg></span><h3>UX Research</h3><small>6 skills</small></header>
+                <div class="sk-chips"><span>User interviews</span><span>Usability testing</span><span>Heuristic evaluation</span><span>Affinity mapping</span><span>Journey mapping</span><span>Stakeholder research</span></div>
+                <footer><small>Seen in</small><a class="sk-seen" href="#/work/clinico" style="--c:var(--clinico)"><i></i>Clinico AI</a><a class="sk-seen" href="#/work/edupulse" style="--c:var(--edupulse)"><i></i>EduPulse AI</a></footer>
+              </article>
+
+              <article class="sk-card" data-group="design" data-layer="Capability — Product &amp; UI Design" data-type="Component">
+                <header><span class="sk-ic"><svg class="ic"><use href="#i-pen"/></svg></span><h3>Product &amp; UI Design</h3><small>6 skills</small></header>
+                <div class="sk-chips"><span>Wireframing &amp; flows</span><span>UI design</span><span>Interaction design</span><span>Prototyping</span><span>Responsive design</span><span>Data visualization</span></div>
+                <footer><small>Seen in</small><a class="sk-seen" href="#/work/quickcash" style="--c:var(--quickcash)"><i></i>QuickCash</a><a class="sk-seen" href="#/work/edupulse" style="--c:var(--edupulse)"><i></i>EduPulse AI</a></footer>
+              </article>
+
+              <article class="sk-card" data-group="systems" data-layer="Capability — Design Systems" data-type="Component">
+                <header><span class="sk-ic"><svg class="ic"><use href="#i-layers"/></svg></span><h3>Design Systems</h3><small>6 skills</small></header>
+                <div class="sk-chips"><span>Design systems</span><span>Component libraries</span><span>Design tokens</span><span>Documentation</span><span>Style guides</span><span>Handoff</span></div>
+                <footer><small>Seen in</small><a class="sk-seen" href="#/work/edupulse" style="--c:var(--edupulse)"><i></i>EduPulse AI</a><a class="sk-seen" href="#/work/ai-patterns" style="--c:var(--ai-patterns)"><i></i>AI Systems</a><a class="sk-seen" href="#/components"><i></i>Components page</a></footer>
+              </article>
+
+              <article class="sk-card" data-group="ai" data-layer="Capability — AI Product Design" data-type="Component">
+                <header><span class="sk-ic"><svg class="ic"><use href="#i-spark"/></svg></span><h3>AI Product Design</h3><small>6 skills</small></header>
+                <div class="sk-chips"><span>Prompt architecture</span><span>AI interaction patterns</span><span>Behavior modeling</span><span>Trust &amp; transparency</span><span>Confidence &amp; explainability</span><span>Human-in-the-loop</span></div>
+                <footer><small>Seen in</small><a class="sk-seen" href="#/work/clinico" style="--c:var(--clinico)"><i></i>Clinico AI</a><a class="sk-seen" href="#/work/ai-patterns" style="--c:var(--ai-patterns)"><i></i>AI Systems</a></footer>
+              </article>
+
+            </div>
+          </div>
+        </div>
+
+        <div class="frame-wrap">
+          <button class="frame-title" type="button" data-select="skills-tools"><svg class="ic"><use href="#i-frame"/></svg><span>Skills / Tools</span><em class="dim"></em></button>
+          <div class="frame sk-block" id="skills-tools" data-group="tools" data-layer="Tools" data-type="Frame">
+            <h2 class="frame-h" data-layer="Section title" data-type="Text">Tools I work in</h2>
+            <div class="sk-tools" data-layer="Tool tiles" data-type="Frame">
+              <div class="sk-tool" data-layer="Tool — Figma" data-type="Component"><span>Fg</span><b>Figma</b><small>Design &amp; prototyping</small></div>
+              <div class="sk-tool" data-layer="Tool — Framer" data-type="Component"><span>Fr</span><b>Framer</b><small>Interactive sites</small></div>
+              <div class="sk-tool" data-layer="Tool — Maze / Hotjar" data-type="Component"><span>Mz</span><b>Maze / Hotjar</b><small>Testing &amp; insights</small></div>
+              <div class="sk-tool" data-layer="Tool — Notion / Jira" data-type="Component"><span>Nj</span><b>Notion / Jira</b><small>Docs &amp; delivery</small></div>
+              <div class="sk-tool" data-layer="Tool — AI tools" data-type="Component"><span>AI</span><b>AI tools</b><small>Midjourney, GPT</small></div>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- COMPONENTS -->
+      <section class="page" data-page="components" aria-label="Components">
+
+        <div class="frame-wrap">
+          <button class="frame-title" type="button" data-select="cm-intro"><svg class="ic"><use href="#i-frame"/></svg><span>Components / Overview</span><em class="dim"></em></button>
+          <div class="frame frame--intro" id="cm-intro" data-layer="Overview" data-type="Frame">
+            <p class="eyebrow" data-layer="Eyebrow" data-type="Text">Design system</p>
+            <h2 class="intro-title" data-layer="Title" data-type="Text">Every component, every state.</h2>
+            <p class="lede" data-layer="Intro" data-type="Text">The building blocks behind this portfolio: tokens, controls and feedback patterns, each shown in default, hover, focus, pressed, disabled, loading, error and empty states. The live ones really work.</p>
+          </div>
+        </div>
+
+        <!-- Tokens -->
+        <div class="frame-wrap">
+          <button class="frame-title" type="button" data-select="cm-tokens"><svg class="ic"><use href="#i-frame"/></svg><span>Components / Tokens</span><em class="dim"></em></button>
+          <div class="frame cm-block" id="cm-tokens" data-layer="Tokens" data-type="Frame">
+            <h2 class="frame-h" data-layer="Section title" data-type="Text">Design tokens</h2>
+            <p class="ab-sub" data-layer="Section intro" data-type="Text">Values are read live, so they change when you switch theme.</p>
+
+            <h3 class="cm-h" data-layer="Colour label" data-type="Text">Colour</h3>
+            <div class="cm-swatches" data-layer="Colour swatches" data-type="Frame">
+              <div class="cm-sw" data-token="accent"><i></i><b>accent</b><code></code></div>
+              <div class="cm-sw" data-token="accent-btn"><i></i><b>accent-btn</b><code></code></div>
+              <div class="cm-sw" data-token="accent-soft"><i></i><b>accent-soft</b><code></code></div>
+              <div class="cm-sw" data-token="text"><i></i><b>text</b><code></code></div>
+              <div class="cm-sw" data-token="muted"><i></i><b>muted</b><code></code></div>
+              <div class="cm-sw" data-token="canvas"><i></i><b>canvas</b><code></code></div>
+              <div class="cm-sw" data-token="panel"><i></i><b>panel</b><code></code></div>
+              <div class="cm-sw" data-token="border"><i></i><b>border</b><code></code></div>
+              <div class="cm-sw" data-token="ok"><i></i><b>ok</b><code></code></div>
+              <div class="cm-sw" data-token="danger"><i></i><b>danger</b><code></code></div>
+              <div class="cm-sw" data-token="clinico"><i></i><b>clinico</b><code></code></div>
+              <div class="cm-sw" data-token="edupulse"><i></i><b>edupulse</b><code></code></div>
+              <div class="cm-sw" data-token="quickcash"><i></i><b>quickcash</b><code></code></div>
+              <div class="cm-sw" data-token="ai-patterns"><i></i><b>ai-patterns</b><code></code></div>
+            </div>
+
+            <h3 class="cm-h" data-layer="Type label" data-type="Text">Typography</h3>
+            <div class="cm-type" data-layer="Type scale" data-type="Frame">
+              <div class="cm-trow" data-layer="Type — Display" data-type="Component"><span class="cm-t cm-t--display">Designing</span><code>DM Sans · 68 / 1.02 · 600</code></div>
+              <div class="cm-trow" data-layer="Type — Title" data-type="Component"><span class="cm-t cm-t--title">Case studies</span><code>DM Sans · 44 / 1.05 · 600</code></div>
+              <div class="cm-trow" data-layer="Type — Heading" data-type="Component"><span class="cm-t cm-t--head">Every component, every state</span><code>DM Sans · 30 / 1.12 · 600</code></div>
+              <div class="cm-trow" data-layer="Type — Body" data-type="Component"><span class="cm-t cm-t--body">Clarity first: break complex problems into simple interfaces.</span><code>DM Sans · 16 / 1.6 · 400</code></div>
+              <div class="cm-trow" data-layer="Type — Mono" data-type="Component"><span class="cm-t cm-t--mono">CASE STUDY — HEALTHCARE AI</span><code>JetBrains Mono · 12 · 500 · +0.1em</code></div>
+            </div>
+
+            <h3 class="cm-h" data-layer="Shape label" data-type="Text">Radius &amp; elevation</h3>
+            <div class="cm-shapes" data-layer="Shapes" data-type="Frame">
+              <div class="cm-shape" style="border-radius:6px"><b>sm</b><code>6</code></div>
+              <div class="cm-shape" style="border-radius:10px"><b>md</b><code>10</code></div>
+              <div class="cm-shape" style="border-radius:14px"><b>lg</b><code>14</code></div>
+              <div class="cm-shape" style="border-radius:12px;box-shadow:var(--shadow-1)"><b>shadow-1</b><code>rest</code></div>
+              <div class="cm-shape" style="border-radius:12px;box-shadow:var(--shadow-2)"><b>shadow-2</b><code>raised</code></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Buttons -->
+        <div class="frame-wrap">
+          <button class="frame-title" type="button" data-select="cm-buttons"><svg class="ic"><use href="#i-frame"/></svg><span>Components / Buttons</span><em class="dim"></em></button>
+          <div class="frame cm-block" id="cm-buttons" data-layer="Buttons" data-type="Frame">
+            <h2 class="frame-h" data-layer="Section title" data-type="Text">Buttons &amp; chips</h2>
+            <p class="ab-sub" data-layer="Section intro" data-type="Text">Six states for each variant. Specimens are frozen so you can compare them side by side.</p>
+
+            <div class="cm-matrix" data-layer="State matrix" data-type="Frame">
+              <div class="cm-mh" aria-hidden="true"><span></span><span>Default</span><span>Hover</span><span>Focus</span><span>Pressed</span><span>Disabled</span><span>Loading</span></div>
+
+              <div class="cm-mr" data-layer="Row — Primary" data-type="Component"><b>Primary</b>
+                <span class="cm-cell" data-st="Default"><button class="btn btn--primary cm-spec" tabindex="-1">Button</button></span>
+                <span class="cm-cell" data-st="Hover"><button class="btn btn--primary cm-spec is-hover" tabindex="-1">Button</button></span>
+                <span class="cm-cell" data-st="Focus"><button class="btn btn--primary cm-spec is-focus" tabindex="-1">Button</button></span>
+                <span class="cm-cell" data-st="Pressed"><button class="btn btn--primary cm-spec is-pressed" tabindex="-1">Button</button></span>
+                <span class="cm-cell" data-st="Disabled"><button class="btn btn--primary cm-spec" disabled tabindex="-1">Button</button></span>
+                <span class="cm-cell" data-st="Loading"><button class="btn btn--primary cm-spec is-loading" aria-busy="true" tabindex="-1">Button</button></span>
+              </div>
+              <div class="cm-mr" data-layer="Row — Secondary" data-type="Component"><b>Secondary</b>
+                <span class="cm-cell" data-st="Default"><button class="btn btn--ghost cm-spec" tabindex="-1">Button</button></span>
+                <span class="cm-cell" data-st="Hover"><button class="btn btn--ghost cm-spec is-hover" tabindex="-1">Button</button></span>
+                <span class="cm-cell" data-st="Focus"><button class="btn btn--ghost cm-spec is-focus" tabindex="-1">Button</button></span>
+                <span class="cm-cell" data-st="Pressed"><button class="btn btn--ghost cm-spec is-pressed" tabindex="-1">Button</button></span>
+                <span class="cm-cell" data-st="Disabled"><button class="btn btn--ghost cm-spec" disabled tabindex="-1">Button</button></span>
+                <span class="cm-cell" data-st="Loading"><button class="btn btn--ghost cm-spec is-loading" aria-busy="true" tabindex="-1">Button</button></span>
+              </div>
+              <div class="cm-mr" data-layer="Row — Chip" data-type="Component"><b>Chip</b>
+                <span class="cm-cell" data-st="Default"><button class="filter cm-spec" tabindex="-1">Chip</button></span>
+                <span class="cm-cell" data-st="Hover"><button class="filter cm-spec is-hover" tabindex="-1">Chip</button></span>
+                <span class="cm-cell" data-st="Focus"><button class="filter cm-spec is-focus" tabindex="-1">Chip</button></span>
+                <span class="cm-cell" data-st="Selected"><button class="filter cm-spec is-on" tabindex="-1">Selected</button></span>
+                <span class="cm-cell" data-st="Disabled"><button class="filter cm-spec" disabled tabindex="-1">Chip</button></span>
+                <span class="cm-cell" data-st="Loading"><button class="filter cm-spec is-loading" aria-busy="true" tabindex="-1">Chip</button></span>
+              </div>
+              <div class="cm-mr" data-layer="Row — Icon button" data-type="Component"><b>Icon</b>
+                <span class="cm-cell" data-st="Default"><button class="icon-btn cm-spec" tabindex="-1" aria-label="Icon button"><svg class="ic"><use href="#i-spark"/></svg></button></span>
+                <span class="cm-cell" data-st="Hover"><button class="icon-btn cm-spec is-hover" tabindex="-1" aria-label="Icon button, hover"><svg class="ic"><use href="#i-spark"/></svg></button></span>
+                <span class="cm-cell" data-st="Focus"><button class="icon-btn cm-spec is-focus" tabindex="-1" aria-label="Icon button, focus"><svg class="ic"><use href="#i-spark"/></svg></button></span>
+                <span class="cm-cell" data-st="Pressed"><button class="icon-btn cm-spec is-pressed" tabindex="-1" aria-label="Icon button, pressed"><svg class="ic"><use href="#i-spark"/></svg></button></span>
+                <span class="cm-cell" data-st="Disabled"><button class="icon-btn cm-spec" disabled tabindex="-1" aria-label="Icon button, disabled"><svg class="ic"><use href="#i-spark"/></svg></button></span>
+                <span class="cm-cell" data-st="Loading"><button class="icon-btn cm-spec is-loading" aria-busy="true" tabindex="-1" aria-label="Icon button, loading"><svg class="ic"><use href="#i-spark"/></svg></button></span>
+              </div>
+            </div>
+
+            <div class="cm-live" data-layer="Live buttons" data-type="Frame">
+              <span class="cm-badge">Live</span>
+              <button class="btn btn--primary" type="button" data-cm="save" data-layer="Live — Save" data-type="Component"><span class="btn__label">Save changes</span></button>
+              <button class="btn btn--ghost" type="button" data-toast="info" data-layer="Live — Toast" data-type="Component">Show a toast</button>
+              <button class="icon-btn cm-tip" type="button" data-tip="Tooltips appear on hover and focus" aria-label="About tooltips" data-layer="Live — Tooltip" data-type="Component"><svg class="ic"><use href="#i-info"/></svg></button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Inputs & controls -->
+        <div class="frame-wrap">
+          <button class="frame-title" type="button" data-select="cm-inputs"><svg class="ic"><use href="#i-frame"/></svg><span>Components / Inputs</span><em class="dim"></em></button>
+          <div class="frame cm-block" id="cm-inputs" data-layer="Inputs and controls" data-type="Frame">
+            <h2 class="frame-h" data-layer="Section title" data-type="Text">Inputs &amp; controls</h2>
+            <p class="ab-sub" data-layer="Section intro" data-type="Text">Form fields in every state, plus selection controls you can use.</p>
+
+            <div class="cm-fields" data-layer="Text fields" data-type="Frame">
+              <div class="cm-field" data-layer="Field — Default" data-type="Component"><label for="cm-f1">Default</label><input class="cm-inp" id="cm-f1" placeholder="Your name"><small>Helper text</small></div>
+              <div class="cm-field" data-layer="Field — Focus" data-type="Component"><label for="cm-f2">Focus</label><input class="cm-inp is-focus" id="cm-f2" placeholder="Your name" tabindex="-1"><small>Accent ring, no layout shift</small></div>
+              <div class="cm-field" data-layer="Field — Filled" data-type="Component"><label for="cm-f3">Filled</label><input class="cm-inp" id="cm-f3" value="Bala" tabindex="-1"><small>Value entered</small></div>
+              <div class="cm-field" data-layer="Field — Error" data-type="Component"><label for="cm-f4">Error</label><input class="cm-inp is-error" id="cm-f4" value="bala@" aria-invalid="true" aria-describedby="cm-f4m" tabindex="-1"><small class="is-error" id="cm-f4m">Enter a valid email address</small></div>
+              <div class="cm-field" data-layer="Field — Disabled" data-type="Component"><label for="cm-f5">Disabled</label><input class="cm-inp" id="cm-f5" value="Not available" disabled><small>Can’t be edited right now</small></div>
+              <div class="cm-field cm-field--live" data-layer="Field — Live validation" data-type="Component"><label for="cm-f6">Live validation <span class="cm-badge">Live</span></label><input class="cm-inp" id="cm-f6" type="email" placeholder="you@company.com" autocomplete="off" data-cm-email aria-describedby="cm-f6m"><small id="cm-f6m" aria-live="polite">Type an email to try it</small></div>
+            </div>
+
+            <div class="cm-controls" data-layer="Selection controls" data-type="Frame">
+              <div class="cm-ctl" data-layer="Switches" data-type="Component"><b>Switch</b>
+                <div class="cm-row"><button class="cm-switch" type="button" role="switch" aria-checked="false" aria-label="Off"><i></i></button><span>Off</span></div>
+                <div class="cm-row"><button class="cm-switch" type="button" role="switch" aria-checked="true" aria-label="On"><i></i></button><span>On <span class="cm-badge">Live</span></span></div>
+                <div class="cm-row"><button class="cm-switch" type="button" role="switch" aria-checked="true" aria-label="Disabled" disabled><i></i></button><span>Disabled</span></div>
+              </div>
+              <div class="cm-ctl" data-layer="Checkboxes" data-type="Component"><b>Checkbox</b>
+                <div class="cm-row"><button class="cm-check" type="button" role="checkbox" aria-checked="false" aria-label="Unchecked"><svg class="ic"><use href="#i-check"/></svg></button><span>Unchecked</span></div>
+                <div class="cm-row"><button class="cm-check" type="button" role="checkbox" aria-checked="true" aria-label="Checked"><svg class="ic"><use href="#i-check"/></svg></button><span>Checked <span class="cm-badge">Live</span></span></div>
+                <div class="cm-row"><button class="cm-check" type="button" role="checkbox" aria-checked="false" aria-label="Disabled" disabled><svg class="ic"><use href="#i-check"/></svg></button><span>Disabled</span></div>
+              </div>
+              <div class="cm-ctl" data-layer="Segmented control" data-type="Component"><b>Segmented <span class="cm-badge">Live</span></b>
+                <div class="cm-seg" role="group" aria-label="Range"><button type="button" aria-pressed="true">Day</button><button type="button" aria-pressed="false">Week</button><button type="button" aria-pressed="false">Month</button></div>
+                <b class="cm-mt">Tabs <span class="cm-badge">Live</span></b>
+                <div class="cm-tabs" role="tablist" aria-label="Sections"><button type="button" role="tab" aria-selected="true">Overview</button><button type="button" role="tab" aria-selected="false">Details</button><button type="button" role="tab" aria-selected="false" disabled>Locked</button></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Feedback & loading -->
+        <div class="frame-wrap">
+          <button class="frame-title" type="button" data-select="cm-feedback"><svg class="ic"><use href="#i-frame"/></svg><span>Components / Feedback</span><em class="dim"></em></button>
+          <div class="frame cm-block" id="cm-feedback" data-layer="Feedback and loading" data-type="Frame">
+            <h2 class="frame-h" data-layer="Section title" data-type="Text">Feedback &amp; loading</h2>
+            <p class="ab-sub" data-layer="Section intro" data-type="Text">Toasts, skeletons, progress and the empty, error and loading states every screen needs.</p>
+
+            <h3 class="cm-h" data-layer="Toast label" data-type="Text">Toasts</h3>
+            <div class="cm-toasts" data-layer="Toast specimens" data-type="Frame">
+              <div class="cm-toast cm-toast--ok"><span class="cm-toast__ic"><svg class="ic"><use href="#i-check"/></svg></span><div><b>Saved</b><p>Your changes are up to date.</p></div></div>
+              <div class="cm-toast cm-toast--err"><span class="cm-toast__ic"><svg class="ic"><use href="#i-alert"/></svg></span><div><b>Couldn’t save</b><p>Check your connection and try again.</p></div></div>
+              <div class="cm-toast cm-toast--info"><span class="cm-toast__ic"><svg class="ic"><use href="#i-info"/></svg></span><div><b>Heads up</b><p>A newer version is available.</p></div></div>
+            </div>
+            <div class="cm-live" data-layer="Live toasts" data-type="Frame">
+              <span class="cm-badge">Live</span>
+              <button class="btn btn--ghost" type="button" data-toast="ok">Success</button>
+              <button class="btn btn--ghost" type="button" data-toast="err">Error</button>
+              <button class="btn btn--ghost" type="button" data-toast="info">Info</button>
+            </div>
+
+            <h3 class="cm-h" data-layer="Loading label" data-type="Text">Skeleton &amp; progress</h3>
+            <div class="cm-load" data-layer="Loading patterns" data-type="Frame">
+              <div class="cm-skel" aria-hidden="true"><i class="cm-sk cm-sk--av"></i><div><i class="cm-sk cm-sk--l1"></i><i class="cm-sk cm-sk--l2"></i></div><i class="cm-sk cm-sk--block"></i></div>
+              <div class="cm-prog"><small>Determinate</small><div class="cm-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="64" aria-label="Upload progress"><i style="width:64%"></i></div><small>Indeterminate</small><div class="cm-bar cm-bar--ind" role="progressbar" aria-label="Loading"><i></i></div><div class="cm-row cm-mt"><span class="cm-spin" aria-hidden="true"></span><span>Spinner</span></div></div>
+            </div>
+
+            <h3 class="cm-h" data-layer="States label" data-type="Text">Empty, error &amp; loading states</h3>
+            <div class="cm-states" data-layer="State cards" data-type="Frame">
+              <div class="cm-state" data-layer="State — Empty" data-type="Component">
+                <span class="cm-state__ic"><svg class="ic"><use href="#i-inbox"/></svg></span>
+                <b>No projects match</b><p>Try another filter to see more work.</p>
+                <button class="btn btn--ghost" type="button" data-toast="info">Clear filters</button>
+              </div>
+              <div class="cm-state" data-state="error" data-layer="State — Error" data-type="Component">
+                <div data-s="error"><span class="cm-state__ic cm-state__ic--err"><svg class="ic"><use href="#i-alert"/></svg></span><b>Couldn’t load preview</b><p>Something went wrong on our side.</p><button class="btn btn--primary" type="button" data-retry>Try again</button></div>
+                <div data-s="loading"><div class="cm-skel cm-skel--sm" aria-hidden="true"><i class="cm-sk cm-sk--l1"></i><i class="cm-sk cm-sk--l2"></i><i class="cm-sk cm-sk--l2"></i></div><b>Loading…</b></div>
+                <div data-s="ok"><span class="cm-state__ic cm-state__ic--ok"><svg class="ic"><use href="#i-check"/></svg></span><b>Loaded</b><p>Back to normal.</p><button class="btn btn--ghost" type="button" data-retry="reset">Reset demo</button></div>
+              </div>
+              <div class="cm-state" data-layer="State — Loading" data-type="Component">
+                <div class="cm-skel cm-skel--sm" aria-hidden="true"><i class="cm-sk cm-sk--l1"></i><i class="cm-sk cm-sk--l2"></i><i class="cm-sk cm-sk--l2"></i></div>
+                <b>Loading skeleton</b><p>Shown while content is on its way.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- CONTACT -->
+      <section class="page" data-page="contact" aria-label="Contact">
+
+        <div class="frame-wrap">
+          <button class="frame-title" type="button" data-select="contact-frame"><svg class="ic"><use href="#i-frame"/></svg><span>Contact / Reach out</span><em class="dim"></em></button>
+          <div class="frame ct-frame" id="contact-frame" data-layer="Reach out" data-type="Frame">
+
+            <div class="ct-stage" id="ctStage" data-layer="Sticky note stage" data-type="Frame">
+              <span class="ct-hud" data-layer="Dodge counter" data-type="Component"><i></i>Dodges <b id="ctCount">0</b></span>
+              <span class="ct-tag" aria-hidden="true">sticky-note.fig</span>
+              <button class="ct-note" id="ctNote" type="button" data-layer="Sticky note" data-type="Component" aria-live="polite" title="Try to catch it">
+                <span class="ct-note__paper" aria-hidden="true"></span>
+                <span class="ct-note__curl" aria-hidden="true"></span>
+                <span class="ct-note__txt" id="ctText">Catch this note if you can!</span>
+              </button>
+              <p class="ct-hint" id="ctHint">Psst… my contact details are on the right →</p>
+            </div>
+
+            <div class="ct-copy" data-layer="Contact details" data-type="Frame">
+              <p class="eyebrow" data-layer="Section label" data-type="Text">04 — Contact</p>
+              <h2 class="ct-title" data-layer="Title" data-type="Text">Couldn’t catch me there?</h2>
+              <p class="ct-sub" data-layer="Subtitle" data-type="Text"><span>Reach out to me here</span><svg class="ic" aria-hidden="true"><use href="#i-spark"/></svg><i aria-hidden="true"></i></p>
+
+              <div class="ct-tray" data-layer="Contact tray" data-type="Frame">
+                <div class="ct-row" data-layer="Social links" data-type="Frame">
+                  <a class="ct-pill" href="https://www.instagram.com/bala.diwa" target="_blank" rel="noopener" data-layer="Link — Instagram" data-type="Component"><span class="ct-pill__ic"><svg class="ic"><use href="#i-insta"/></svg></span>Instagram</a>
+                  <a class="ct-pill" href="https://www.behance.net/balasubramani4" target="_blank" rel="noopener" data-layer="Link — Behance" data-type="Component"><span class="ct-pill__ic">Bē</span>Behance</a>
+                  <a class="ct-pill" href="https://www.linkedin.com/in/bala-subramani-9271ab220" target="_blank" rel="noopener" data-layer="Link — LinkedIn" data-type="Component"><span class="ct-pill__ic">in</span>LinkedIn</a>
+                </div>
+                <hr aria-hidden="true">
+                <div class="ct-row ct-row--2" data-layer="Direct contact" data-type="Frame">
+                  <div class="ct-pill ct-pill--split" data-layer="Email" data-type="Component">
+                    <a class="ct-pill__main" href="mailto:bala.diwa@gmail.com"><span class="ct-pill__ic"><svg class="ic"><use href="#i-mail"/></svg></span>bala.diwa@gmail.com</a>
+                    <button class="icon-btn" type="button" data-copy="bala.diwa@gmail.com" aria-label="Copy email address" title="Copy email"><svg class="ic"><use href="#i-copy"/></svg></button>
+                  </div>
+                  <div class="ct-pill ct-pill--split" data-layer="Phone" data-type="Component">
+                    <a class="ct-pill__main" href="tel:+918248614263"><span class="ct-pill__ic"><svg class="ic"><use href="#i-phone"/></svg></span>+91 82486 14263</a>
+                    <button class="icon-btn" type="button" data-copy="+91 8248614263" aria-label="Copy phone number" title="Copy number"><svg class="ic"><use href="#i-copy"/></svg></button>
+                  </div>
+                </div>
+                <div class="ct-row ct-row--2" data-layer="More links" data-type="Frame">
+                  <a class="ct-pill" href="https://github.com/baladiwa-hub" target="_blank" rel="noopener" data-layer="Link — GitHub" data-type="Component"><span class="ct-pill__ic">Gh</span>GitHub</a>
+                  <a class="ct-pill" href="resume.pdf" target="_blank" rel="noopener" data-layer="Link — Resume" data-type="Component"><span class="ct-pill__ic"><svg class="ic"><use href="#i-page"/></svg></span>Resume ↗</a>
+                </div>
+              </div>
+              <p class="ct-note-line" data-layer="Availability" data-type="Text"><i class="pulse"></i>Open to senior UX/UI roles, contract projects and product design consulting.</p>
+            </div>
+
+          </div>
+        </div>
+
+      </section>
+
+    </div>
+
+    <div class="overlay" id="overlay" aria-hidden="true">
+      <div class="box box--hover" id="hoverBox" hidden><span class="box__tag"></span></div>
+      <div class="box box--select" id="selBox" hidden>
+        <i class="h tl"></i><i class="h tm"></i><i class="h tr"></i>
+        <i class="h ml"></i><i class="h mr"></i>
+        <i class="h bl"></i><i class="h bm"></i><i class="h br"></i>
+        <span class="box__tag"></span>
+      </div>
+    </div>
+
+    <div class="dock" role="toolbar" aria-label="Canvas tools">
+      <button class="tool is-active" type="button" data-tool="move" aria-pressed="true" aria-label="Move tool" title="Move (V)"><svg class="ic"><use href="#i-move"/></svg></button>
+      <button class="tool" type="button" data-tool="hand" aria-pressed="false" aria-label="Hand tool" title="Hand (H)"><svg class="ic"><use href="#i-hand"/></svg></button>
+      <span class="dock-sep"></span>
+      <button type="button" id="zOut" aria-label="Zoom out" title="Zoom out (−)"><svg class="ic"><use href="#i-minus"/></svg></button>
+      <button type="button" id="zVal" class="zoom-val" aria-label="Reset zoom to 100%" title="Reset zoom (Shift+0)">100%</button>
+      <button type="button" id="zIn" aria-label="Zoom in" title="Zoom in (+)"><svg class="ic"><use href="#i-plus"/></svg></button>
+      <button type="button" id="zFit" aria-label="Fit to screen" title="Fit to screen (Shift+1)"><svg class="ic"><use href="#i-fit"/></svg></button>
+      <button type="button" id="zMap" class="map-btn" aria-label="Show minimap" aria-pressed="false" title="Minimap (M)"><svg class="ic"><use href="#i-map"/></svg></button>
+    </div>
+
+    <div class="map" id="map" hidden>
+      <div class="map__head"><span>Minimap</span><button class="map__x" id="mapClose" type="button" aria-label="Hide minimap" title="Hide minimap (M)"><svg class="ic"><use href="#i-x"/></svg></button></div>
+      <div class="map__view" id="mapView" tabindex="0" role="application" aria-label="Minimap. Drag or use arrow keys to move around the canvas">
+        <div class="map__world" id="mapWorld"></div>
+        <div class="map__vp" id="mapVp"></div>
+      </div>
+    </div>
+
+    <div class="case" id="case" role="dialog" aria-label="Case study" hidden></div>
+    <div class="toasts" id="toasts" aria-live="polite"></div>
+  </main>
+
+  <!-- Right: inspector -->
+  <aside class="right part" id="right" aria-label="Inspector">
+    <div class="right__head">
+      <span class="panel-title">Design</span>
+      <button class="icon-btn" id="collapseRight" type="button" aria-label="Collapse right panel" aria-expanded="true" aria-controls="rightBody" title="Collapse panel (Alt+2)"><svg class="ic"><use href="#i-panel-right"/></svg></button>
+    </div>
+    <div class="panel-body" id="rightBody">
+      <div class="inspector" id="inspector"></div>
+    </div>
+  </aside>
+
+  <!-- Status bar -->
+  <footer class="status part" id="status">
+    <span class="live"></span><span>Ready</span>
+    <span class="sep"></span>
+    <span id="stSel">No selection</span>
+    <span class="st-dev" id="stDev" hidden><i></i>Dev Mode</span>
+    <span class="spacer"></span>
+    <button class="st-btn" id="openKeys" type="button" aria-haspopup="dialog" aria-controls="keys" title="Keyboard shortcuts (?)"><svg class="ic"><use href="#i-keys"/></svg><span>Shortcuts</span></button>
+    <span class="sep st-sep"></span>
+    <span id="stXY">x 0 · y 0</span>
+    <span class="sep"></span>
+    <span id="stZoom">100%</span>
+  </footer>
+  <div class="scrim" id="scrim" aria-hidden="true"></div>
+
+  <!-- Command palette -->
+  <div class="modal" id="pal" hidden>
+    <div class="modal__back" data-close></div>
+    <div class="pal" role="dialog" aria-modal="true" aria-label="Command palette">
+      <div class="pal__in">
+        <svg class="ic"><use href="#i-search"/></svg>
+        <input id="palIn" type="text" role="combobox" aria-expanded="true" aria-controls="palList" aria-autocomplete="list" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Search pages, layers, actions…" aria-label="Search commands">
+        <kbd>Esc</kbd>
+      </div>
+      <div class="pal__list" id="palList" role="listbox" aria-label="Results"></div>
+      <div class="pal__foot"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>↵</kbd> select</span><span><kbd>Esc</kbd> close</span><span class="pal__count" id="palCount"></span></div>
+    </div>
+  </div>
+
+  <!-- Keyboard shortcuts -->
+  <div class="modal" id="keys" hidden>
+    <div class="modal__back" data-close></div>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="keysT">
+      <div class="sheet__head"><h2 id="keysT">Keyboard shortcuts</h2><button class="icon-btn" id="keysX" type="button" aria-label="Close shortcuts"><svg class="ic"><use href="#i-x"/></svg></button></div>
+      <div class="sheet__body" id="keysBody"></div>
+    </div>
+  </div>
+</div>
+
+<script src="cases.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
