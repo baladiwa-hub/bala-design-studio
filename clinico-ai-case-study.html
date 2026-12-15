@@ -3,794 +3,1908 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Clinico AI — Interactive Prototype</title>
+<title>Clinico AI — UX Case Study</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Serif+Display:ital@0;1&family=IBM+Plex+Mono:wght@300;400;500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
+  :root {
+    --bg: #0A0C0F;
+    --bg2: #0F1115;
+    --bg3: #141720;
+    --surface: #1A1E27;
+    --surface2: #222736;
+    --border: rgba(255,255,255,0.07);
+    --border2: rgba(255,255,255,0.12);
+    --text: #E8ECF4;
+    --text2: #9BA4B8;
+    --text3: #5F6880;
+    --accent: #4DFFA0;
+    --accent2: #00D4FF;
+    --accent3: #7B5CF8;
+    --red: #FF4D6A;
+    --amber: #FFB84D;
+    --mono: 'IBM Plex Mono', monospace;
+    --display: 'DM Serif Display', serif;
+    --sans: 'Instrument Sans', sans-serif;
+    --head: 'Syne', sans-serif;
+  }
+
   * { margin: 0; padding: 0; box-sizing: border-box; }
-  html, body { background: #0A0C0F; }
-  #root { min-height: 100vh; }
-  input:focus, textarea:focus { outline: none; }
-  ::-webkit-scrollbar { width: 8px; height: 8px; }
-  ::-webkit-scrollbar-thumb { background: #222736; border-radius: 8px; }
-  ::-webkit-scrollbar-track { background: transparent; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 17px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ─── NAV ─────────────────────────────── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 48px;
+    background: rgba(10,12,15,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: var(--head); font-weight: 800; font-size: 16px;
+    letter-spacing: 0.08em; color: var(--accent);
+  }
+  .nav-links { display: flex; gap: 32px; }
+  .nav-links a {
+    font-family: var(--mono); font-size: 12px; font-weight: 400;
+    color: var(--text3); text-decoration: none; letter-spacing: 0.06em;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--text); }
+
+  /* ─── LAYOUT ──────────────────────────── */
+  .container { max-width: 880px; margin: 0 auto; padding: 0 32px; }
+  .container-wide { max-width: 1100px; margin: 0 auto; padding: 0 32px; }
+
+  section { padding: 100px 0; }
+  section + section { border-top: 1px solid var(--border); }
+
+  /* ─── HERO ────────────────────────────── */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 140px 0 80px;
+    position: relative; overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(ellipse 70% 50% at 60% 40%, rgba(77,255,160,0.05) 0%, transparent 70%),
+                radial-gradient(ellipse 50% 60% at 20% 70%, rgba(0,212,255,0.04) 0%, transparent 60%);
+  }
+  .hero-grid {
+    position: absolute; inset: 0; pointer-events: none; opacity: 0.03;
+    background-image: linear-gradient(var(--border2) 1px, transparent 1px),
+                      linear-gradient(90deg, var(--border2) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  .hero-eyebrow {
+    font-family: var(--mono); font-size: 11px; letter-spacing: 0.18em;
+    color: var(--accent); text-transform: uppercase; margin-bottom: 28px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .hero-eyebrow::before {
+    content: ''; display: block; width: 32px; height: 1px; background: var(--accent);
+  }
+  h1 {
+    font-family: var(--display); font-size: clamp(52px, 7vw, 92px);
+    line-height: 1.05; letter-spacing: -0.01em;
+    color: var(--text); margin-bottom: 24px;
+  }
+  h1 em { font-style: italic; color: var(--accent); }
+  .hero-sub {
+    font-size: 20px; color: var(--text2); max-width: 560px;
+    margin-bottom: 48px; line-height: 1.6;
+  }
+  .tags { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 56px; }
+  .tag {
+    font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em;
+    padding: 6px 14px; border: 1px solid var(--border2);
+    border-radius: 2px; color: var(--text3); background: var(--surface);
+  }
+  .tag.accent { border-color: rgba(77,255,160,0.3); color: var(--accent); background: rgba(77,255,160,0.06); }
+  .meta-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 0; border: 1px solid var(--border);
+    border-radius: 4px; overflow: hidden;
+  }
+  .meta-cell {
+    padding: 20px 24px; border-right: 1px solid var(--border);
+  }
+  .meta-cell:last-child { border-right: none; }
+  .meta-label { font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em; color: var(--text3); text-transform: uppercase; margin-bottom: 6px; }
+  .meta-value { font-family: var(--head); font-size: 14px; font-weight: 600; color: var(--text); }
+
+  /* ─── SECTION HEADERS ─────────────────── */
+  .section-label {
+    font-family: var(--mono); font-size: 11px; letter-spacing: 0.2em;
+    color: var(--accent); text-transform: uppercase; margin-bottom: 16px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .section-label span { color: var(--text3); }
+  h2 {
+    font-family: var(--head); font-size: clamp(30px, 4vw, 46px);
+    font-weight: 700; line-height: 1.15; margin-bottom: 24px;
+    letter-spacing: -0.02em; color: var(--text);
+  }
+  h3 {
+    font-family: var(--head); font-size: 20px; font-weight: 600;
+    margin-bottom: 12px; color: var(--text); letter-spacing: -0.01em;
+  }
+  h4 {
+    font-family: var(--head); font-size: 15px; font-weight: 600;
+    color: var(--accent2); margin-bottom: 8px; letter-spacing: 0.02em;
+  }
+  p { color: var(--text2); margin-bottom: 18px; }
+  p:last-child { margin-bottom: 0; }
+  strong { color: var(--text); font-weight: 600; }
+
+  /* ─── QUOTE ───────────────────────────── */
+  blockquote {
+    border-left: 3px solid var(--accent);
+    padding: 20px 28px; margin: 36px 0;
+    background: var(--surface);
+    border-radius: 0 4px 4px 0;
+  }
+  blockquote p {
+    font-family: var(--display); font-size: 22px; font-style: italic;
+    color: var(--text); line-height: 1.5; margin-bottom: 12px;
+  }
+  blockquote cite {
+    font-family: var(--mono); font-size: 11px; color: var(--text3); letter-spacing: 0.1em;
+  }
+
+  /* ─── CALLOUT ─────────────────────────── */
+  .callout {
+    background: var(--surface); border: 1px solid var(--border2);
+    border-radius: 6px; padding: 32px; margin: 36px 0;
+  }
+  .callout.green { border-color: rgba(77,255,160,0.2); background: rgba(77,255,160,0.04); }
+  .callout.blue { border-color: rgba(0,212,255,0.2); background: rgba(0,212,255,0.04); }
+  .callout.purple { border-color: rgba(123,92,248,0.2); background: rgba(123,92,248,0.04); }
+  .callout.red { border-color: rgba(255,77,106,0.2); background: rgba(255,77,106,0.04); }
+  .callout-icon { font-size: 22px; margin-bottom: 12px; }
+  .callout h3 { color: var(--text); margin-bottom: 8px; }
+
+  /* ─── GRID LAYOUTS ────────────────────── */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin: 32px 0; }
+  .three-col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; margin: 32px 0; }
+  .card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 6px; padding: 28px;
+    transition: border-color 0.2s;
+  }
+  .card:hover { border-color: var(--border2); }
+  .card-num {
+    font-family: var(--mono); font-size: 11px; color: var(--text3);
+    margin-bottom: 12px; letter-spacing: 0.1em;
+  }
+
+  /* ─── DIVIDER ─────────────────────────── */
+  .divider { height: 1px; background: var(--border); margin: 48px 0; }
+  .divider-text {
+    display: flex; align-items: center; gap: 16px; margin: 48px 0; color: var(--text3);
+  }
+  .divider-text::before, .divider-text::after {
+    content: ''; flex: 1; height: 1px; background: var(--border);
+  }
+  .divider-text span { font-family: var(--mono); font-size: 11px; letter-spacing: 0.12em; white-space: nowrap; }
+
+  /* ─── SCREEN FRAMES ───────────────────── */
+  .screen-frame {
+    background: var(--bg3); border: 1px solid var(--border2);
+    border-radius: 12px; overflow: hidden; margin: 36px 0;
+    box-shadow: 0 32px 80px rgba(0,0,0,0.5);
+  }
+  .screen-bar {
+    background: var(--surface); padding: 12px 20px;
+    display: flex; align-items: center; gap: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+  .dot { width: 10px; height: 10px; border-radius: 50%; }
+  .dot.r { background: #FF5F57; }
+  .dot.y { background: #FEBC2E; }
+  .dot.g { background: #28C840; }
+  .screen-title-bar {
+    margin-left: 16px; font-family: var(--mono); font-size: 11px; color: var(--text3); letter-spacing: 0.1em;
+  }
+  .screen-body { padding: 28px; }
+
+  /* ─── MOCK UI COMPONENTS ──────────────── */
+  .mock-topbar {
+    display: flex; align-items: center; justify-content: space-between;
+    padding-bottom: 20px; border-bottom: 1px solid var(--border); margin-bottom: 20px;
+  }
+  .mock-logo { font-family: var(--head); font-weight: 800; font-size: 15px; color: var(--accent); }
+  .mock-breadcrumb { font-family: var(--mono); font-size: 11px; color: var(--text3); }
+  .mock-user { width: 28px; height: 28px; border-radius: 50%; background: var(--accent3); display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; color: white; }
+  .mock-layout { display: grid; gap: 20px; }
+  .mock-layout.sidebar { grid-template-columns: 220px 1fr 280px; }
+  .mock-layout.two { grid-template-columns: 1fr 280px; }
+
+  .mock-sidebar {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 8px; padding: 16px;
+  }
+  .mock-nav-item {
+    padding: 9px 12px; border-radius: 6px; margin-bottom: 2px;
+    font-family: var(--mono); font-size: 11px; color: var(--text3);
+    display: flex; align-items: center; gap: 8px; cursor: pointer;
+  }
+  .mock-nav-item.active { background: rgba(77,255,160,0.08); color: var(--accent); }
+  .mock-nav-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+
+  .mock-main { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 20px; }
+  .mock-panel { background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 16px; }
+
+  .mock-patient-card {
+    background: var(--bg); border: 1px solid var(--border);
+    border-radius: 8px; padding: 16px; margin-bottom: 12px;
+    display: flex; align-items: center; gap: 14px;
+  }
+  .mock-avatar {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent3), var(--accent2));
+    flex-shrink: 0; display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 700; color: white;
+  }
+  .mock-patient-name { font-family: var(--head); font-size: 13px; font-weight: 600; color: var(--text); }
+  .mock-patient-sub { font-family: var(--mono); font-size: 10px; color: var(--text3); }
+  .mock-badge {
+    margin-left: auto; font-family: var(--mono); font-size: 10px; letter-spacing: 0.08em;
+    padding: 4px 10px; border-radius: 2px; font-weight: 500;
+  }
+  .badge-red { background: rgba(255,77,106,0.15); color: var(--red); border: 1px solid rgba(255,77,106,0.25); }
+  .badge-amber { background: rgba(255,184,77,0.12); color: var(--amber); border: 1px solid rgba(255,184,77,0.2); }
+  .badge-green { background: rgba(77,255,160,0.1); color: var(--accent); border: 1px solid rgba(77,255,160,0.2); }
+
+  .ai-panel {
+    background: var(--bg); border: 1px solid rgba(77,255,160,0.15);
+    border-radius: 8px; padding: 16px;
+  }
+  .ai-panel-header {
+    display: flex; align-items: center; gap: 8px; margin-bottom: 14px;
+    font-family: var(--mono); font-size: 11px; color: var(--accent); letter-spacing: 0.1em;
+  }
+  .ai-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
+
+  .ai-insight {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 6px; padding: 12px 14px; margin-bottom: 8px;
+  }
+  .ai-insight-label {
+    font-family: var(--mono); font-size: 9px; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--text3); margin-bottom: 4px;
+  }
+  .ai-insight-text { font-size: 13px; color: var(--text); line-height: 1.5; }
+  .confidence-bar {
+    display: flex; align-items: center; gap: 8px; margin-top: 8px;
+  }
+  .confidence-label { font-family: var(--mono); font-size: 10px; color: var(--text3); }
+  .confidence-track { flex: 1; height: 3px; background: var(--border2); border-radius: 2px; }
+  .confidence-fill { height: 100%; border-radius: 2px; background: var(--accent); }
+  .confidence-pct { font-family: var(--mono); font-size: 10px; color: var(--accent); }
+
+  .mock-chat-bubble {
+    padding: 10px 14px; border-radius: 8px; margin-bottom: 8px; font-size: 13px; max-width: 85%;
+  }
+  .bubble-user { background: var(--surface2); color: var(--text); margin-left: auto; border-radius: 12px 12px 2px 12px; }
+  .bubble-ai { background: rgba(77,255,160,0.07); border: 1px solid rgba(77,255,160,0.15); color: var(--text); border-radius: 2px 12px 12px 12px; }
+  .bubble-label { font-family: var(--mono); font-size: 10px; color: var(--text3); margin-bottom: 3px; }
+
+  .risk-alert {
+    border: 1px solid rgba(255,77,106,0.3); border-radius: 8px;
+    padding: 16px; background: rgba(255,77,106,0.05); margin-bottom: 10px;
+  }
+  .risk-header { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .risk-icon { font-size: 16px; }
+  .risk-title { font-family: var(--head); font-size: 14px; font-weight: 600; color: var(--red); }
+  .risk-time { margin-left: auto; font-family: var(--mono); font-size: 10px; color: var(--text3); }
+  .risk-body { font-size: 13px; color: var(--text2); }
+  .risk-action { margin-top: 10px; display: flex; gap: 8px; }
+  .btn-sm {
+    font-family: var(--mono); font-size: 10px; letter-spacing: 0.08em;
+    padding: 6px 14px; border-radius: 3px; cursor: pointer; border: none;
+  }
+  .btn-primary { background: var(--accent); color: #000; font-weight: 600; }
+  .btn-ghost { background: transparent; color: var(--text3); border: 1px solid var(--border2); }
+
+  /* ─── MOBILE FRAME ────────────────────── */
+  .phone-frame {
+    width: 280px; margin: 0 auto;
+    background: var(--bg3); border: 2px solid var(--border2);
+    border-radius: 36px; overflow: hidden;
+    box-shadow: 0 40px 100px rgba(0,0,0,0.6);
+  }
+  .phone-notch {
+    height: 32px; background: var(--surface);
+    display: flex; align-items: center; justify-content: center;
+    border-bottom: 1px solid var(--border);
+  }
+  .phone-notch-pill { width: 80px; height: 10px; background: var(--bg); border-radius: 5px; }
+  .phone-body { padding: 20px; min-height: 540px; }
+
+  .timeline-event {
+    display: flex; gap: 14px; margin-bottom: 20px; position: relative;
+  }
+  .timeline-event::before {
+    content: ''; position: absolute; left: 11px; top: 24px;
+    width: 2px; height: calc(100% + 8px); background: var(--border);
+  }
+  .timeline-event:last-child::before { display: none; }
+  .timeline-dot {
+    width: 24px; height: 24px; border-radius: 50%; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center; font-size: 11px;
+    z-index: 1;
+  }
+  .timeline-dot.done { background: rgba(77,255,160,0.15); border: 2px solid var(--accent); }
+  .timeline-dot.alert { background: rgba(255,77,106,0.15); border: 2px solid var(--red); }
+  .timeline-dot.upcoming { background: var(--surface); border: 2px solid var(--border2); }
+  .timeline-content { flex: 1; }
+  .timeline-title { font-family: var(--head); font-size: 13px; font-weight: 600; color: var(--text); }
+  .timeline-sub { font-family: var(--mono); font-size: 10px; color: var(--text3); }
+
+  /* ─── METRICS ─────────────────────────── */
+  .metric-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin: 36px 0; }
+  .metric-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 6px; padding: 28px 24px; text-align: center;
+  }
+  .metric-num {
+    font-family: var(--display); font-size: 44px; color: var(--accent);
+    line-height: 1; margin-bottom: 8px;
+  }
+  .metric-label { font-family: var(--mono); font-size: 11px; color: var(--text3); letter-spacing: 0.1em; }
+
+  /* ─── PRINCIPLES ──────────────────────── */
+  .principle { display: flex; gap: 20px; padding: 24px 0; border-bottom: 1px solid var(--border); }
+  .principle:last-child { border-bottom: none; }
+  .principle-num {
+    font-family: var(--mono); font-size: 12px; color: var(--accent); letter-spacing: 0.1em;
+    flex-shrink: 0; padding-top: 4px;
+  }
+  .principle-title { font-family: var(--head); font-size: 18px; font-weight: 700; color: var(--text); margin-bottom: 8px; }
+
+  /* ─── ARCH DIAGRAM ────────────────────── */
+  .arch-row {
+    display: flex; align-items: center; gap: 0; margin: 8px 0;
+  }
+  .arch-node {
+    background: var(--surface); border: 1px solid var(--border2);
+    border-radius: 6px; padding: 12px 20px; text-align: center;
+    flex: 1; font-family: var(--mono); font-size: 12px; color: var(--text2);
+  }
+  .arch-node.highlight { border-color: rgba(77,255,160,0.3); background: rgba(77,255,160,0.06); color: var(--accent); }
+  .arch-node.ai { border-color: rgba(123,92,248,0.3); background: rgba(123,92,248,0.06); color: var(--accent3); }
+  .arch-arrow {
+    width: 40px; text-align: center; color: var(--text3); font-size: 16px; flex-shrink: 0;
+  }
+
+  /* ─── FOOTER ──────────────────────────── */
+  footer {
+    border-top: 1px solid var(--border); padding: 60px 0;
+    text-align: center;
+  }
+  footer p { font-family: var(--mono); font-size: 12px; color: var(--text3); }
+
+  /* ─── ANIMATIONS ──────────────────────── */
+  .fade-in { opacity: 0; transform: translateY(24px); animation: fadeUp 0.8s forwards; }
+  @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+  .delay-1 { animation-delay: 0.1s; }
+  .delay-2 { animation-delay: 0.2s; }
+  .delay-3 { animation-delay: 0.3s; }
+  .delay-4 { animation-delay: 0.4s; }
+
+  ul.list { padding-left: 0; list-style: none; }
+  ul.list li {
+    padding: 10px 0; border-bottom: 1px solid var(--border);
+    display: flex; gap: 12px; color: var(--text2); font-size: 16px;
+  }
+  ul.list li::before { content: '→'; color: var(--accent); flex-shrink: 0; font-family: var(--mono); }
+  ul.list li:last-child { border-bottom: none; }
+
+  .highlight-box {
+    border: 1px solid rgba(77,255,160,0.25); background: rgba(77,255,160,0.04);
+    border-radius: 8px; padding: 24px 32px; margin: 32px 0;
+    text-align: center;
+  }
+  .highlight-box p {
+    font-family: var(--display); font-size: 24px; font-style: italic;
+    color: var(--text); margin: 0;
+  }
+
+  .punchline {
+    font-family: var(--display); font-size: 28px; font-style: italic;
+    color: var(--accent); border-left: 3px solid var(--accent);
+    padding-left: 20px; margin: 40px 0; line-height: 1.4;
+  }
+
+  .screen-caption {
+    font-family: var(--mono); font-size: 11px; color: var(--text3);
+    letter-spacing: 0.08em; margin-top: -20px; margin-bottom: 36px;
+    padding: 10px 16px; text-align: center;
+  }
+
+  .ai-reasoning-block {
+    background: var(--bg); border: 1px solid rgba(123,92,248,0.2);
+    border-radius: 8px; padding: 16px; margin-top: 12px;
+  }
+  .ai-reasoning-header {
+    font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em;
+    color: var(--accent3); text-transform: uppercase; margin-bottom: 10px;
+  }
+  .reasoning-step {
+    display: flex; gap: 10px; margin-bottom: 8px; font-size: 12px; color: var(--text2);
+  }
+  .step-num {
+    font-family: var(--mono); font-size: 10px; color: var(--accent3);
+    flex-shrink: 0; padding-top: 2px;
+  }
+
+  @media (max-width: 768px) {
+    nav { padding: 14px 20px; }
+    .nav-links { display: none; }
+    .container { padding: 0 20px; }
+    .meta-grid { grid-template-columns: 1fr 1fr; }
+    .metric-grid { grid-template-columns: 1fr 1fr; }
+    .two-col, .three-col { grid-template-columns: 1fr; }
+    .mock-layout.sidebar { grid-template-columns: 1fr; }
+    .mock-layout.two { grid-template-columns: 1fr; }
+  }
+
+  /* ─── INTERACTIVE PROTOTYPE ───────────── */
+  .proto-try { margin: 28px 0 24px; }
+  .proto-frame { border: 1px solid var(--border2); border-radius: 14px; overflow: hidden; background: var(--bg2); box-shadow: 0 24px 60px rgba(0,0,0,0.35); }
+  .proto-bar { display: flex; align-items: center; gap: 14px; padding: 10px 14px; background: var(--surface); border-bottom: 1px solid var(--border); }
+  .proto-dots { display: flex; gap: 6px; }
+  .proto-dots i { width: 9px; height: 9px; border-radius: 50%; background: var(--text3); opacity: .6; }
+  .proto-url { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--mono); font-size: 12px; color: var(--text3); }
+  .proto-open { font-family: var(--mono); font-size: 12px; color: var(--accent); text-decoration: none; white-space: nowrap; }
+  .proto-open:hover { text-decoration: underline; }
+  .proto-frame iframe { display: block; width: 100%; height: 720px; border: 0; background: var(--bg2); }
+  .proto-note { margin-top: 14px; font-family: var(--mono); font-size: 12px; color: var(--text3); }
+  @media (max-width: 700px) { .proto-frame iframe { height: 560px; } .proto-url { display: none; } .proto-bar { justify-content: space-between; } }
 </style>
 </head>
 <body>
-<div id="root"></div>
 
-<script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
-<script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
-<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
-
-<script type="text/babel">
-const { useState, useEffect, useMemo, useRef } = React;
-
-/* TOKENS */
-const C = {
-  bg: "#0A0C0F", bg2: "#0F1115", bg3: "#141720",
-  surface: "#1A1E27", surface2: "#222736",
-  border: "rgba(255,255,255,0.08)", border2: "rgba(255,255,255,0.14)",
-  text: "#E8ECF4", text2: "#9BA4B8", text3: "#5F6880",
-  mint: "#4DFFA0", cyan: "#00D4FF", violet: "#7B5CF8", red: "#FF4D6A", amber: "#FFB84D",
-};
-const mono = "'IBM Plex Mono', ui-monospace, monospace";
-const head = "'Syne', sans-serif";
-const sans = "'Instrument Sans', sans-serif";
-
-/* DEMO DATA */
-const initialPatients = () => ([
-  {
-    id: "rajan", name: "Rajan Krishnan", initials: "RK", age: 62, sex: "M",
-    diagnosis: "Heart Failure · Stage II", visits: 7, visitType: "Cardio", visitTime: "9:30 AM", risk: "HIGH RISK",
-    vitals: {
-      bp: { sys: 178, dia: 102, delta: "+18pts since last visit" },
-      ef: { val: "41%", note: "Borderline reduced" },
-      weight: { val: "82kg", delta: "+1.5kg" },
-    },
-    bnpSeries: [{ date: "Aug 3", val: 210 }, { date: "Sep 14", val: 287 }, { date: "Oct 28", val: 341 }],
-    egfrSeries: [{ date: "60d ago", val: 72 }, { date: "Today", val: 64 }],
-    adherence: { med: "Metoprolol", dose: "100mg", pct: 34, lastRefillGapDays: 11, source: "app-verified" },
-    lastVisitNote: "Patient presenting with mild dyspnea on exertion. Adjusted metoprolol to 100mg. Advised low-sodium diet. Follow-up in 6 weeks. No acute distress at time of visit.",
-    insights: [
-      { id: "i1", type: "critical", headline: "CRITICAL PATTERN",
-        text: "Medication adherence dropped sharply 11 days ago — coinciding with the refill date. Likely unfilled prescription.",
-        confidence: 89, status: "active",
-        reasoning: {
-          conclusion: "89% likely unfilled prescription",
-          steps: ["Detected adherence drop from 91% baseline to 34% over 14 days", "Drop onset aligns exactly with scheduled refill date", "No pharmacy fill record found in the trailing window", "Cross-checked against patient app check-in logs — consistent gap"],
-          signals: [{ label: "Adherence drop — app-verified", weight: "×0.46", tier: "HIGH" }, { label: "Refill-date alignment", weight: "×0.31", tier: "HIGH" }, { label: "No pharmacy fill record", weight: "×0.15", tier: "MED" }, { label: "Prior similar gap (Feb)", weight: "×0.08", tier: "LOW" }],
-          counterfactual: "A confirmed pharmacy fill in the next 48h would drop this to ~20%.",
-        } },
-      { id: "i2", type: "trend", headline: "TREND DETECTED",
-        text: "BP rise correlates with reduced adherence. If pattern continues, 68% probability of hospitalization within 30 days.",
-        confidence: 72, status: "active",
-        reasoning: {
-          conclusion: "68% probability",
-          steps: ["Detected BNP increase of 62% over 90 days — exceeds 40% threshold for HF decompensation risk model", "Cross-referenced medication adherence logs: 34% adherence in last 14 days vs. 91% baseline", "Compared to prior episode: similar adherence pattern preceded prior hospitalization", "Applied population model: 68% of patients with this profile were hospitalized within 30 days (n=1,204)", "Confidence adjusted for data recency — last vitals 3 days old, minor uncertainty applied"],
-          signals: [{ label: "BNP trend — lab-verified, 3 data points", weight: "×0.42", tier: "HIGH" }, { label: "Medication adherence drop — app-verified", weight: "×0.38", tier: "HIGH" }, { label: "Prior hospitalization, same pattern", weight: "×0.14", tier: "MED" }, { label: "Borderline EF (41%) — baseline factor", weight: "×0.06", tier: "LOW" }],
-          counterfactual: "Medication restart + BP <140 sustained for 7 days → risk drops to ~28%.",
-        } },
-      { id: "i3", type: "suggestion", headline: "SUGGESTION",
-        text: "Consider pharmacy delivery enrollment. Low-friction adherence support shown to improve 40% in HF patients.",
-        confidence: 61, status: "active",
-        reasoning: {
-          conclusion: "61% confidence this intervention helps",
-          steps: ["Root cause of the adherence gap is access, not refusal, per patient app engagement history", "Pharmacy delivery programs show a 40% adherence improvement in comparable HF cohorts", "Patient has no logged transportation-related complaints, but refill timing is consistently late"],
-          signals: [{ label: "Cohort intervention outcome data", weight: "×0.51", tier: "HIGH" }, { label: "Late-refill pattern, 3 cycles", weight: "×0.33", tier: "MED" }, { label: "No stated refusal in records", weight: "×0.16", tier: "LOW" }],
-          counterfactual: "Confirmed enrollment would raise this to ~80% projected adherence recovery.",
-        } },
-    ],
-    alerts: [{ id: "a1", severity: "critical", title: "Hospitalization Risk — Rajan Krishnan", time: "Today · 08:47",
-      text: "68% probability of heart failure hospitalization within 30 days based on BNP trend, declining adherence, and prior episode history. Appointment is today — flagged for priority review.",
-      status: "active", insightId: "i2" }],
-    chat: [],
-    timeline: [
-      { type: "done", label: "Cardiology Visit", date: "Sep 14", sub: "Dr. Anand · Completed" },
-      { type: "done", label: "Echocardiogram", date: "Oct 2", sub: "Results shared" },
-      { type: "gap", label: "Medication Gap Detected", date: "Oct 28", sub: "11 days missed" },
-      { type: "upcoming", label: "Today's Visit", date: "9:30 AM", sub: "Priority appointment · Follow-up" },
-    ],
-    checklist: [{ id: "c1", label: "Took morning metoprolol", done: true }, { id: "c2", label: "Blood pressure reading", done: false }, { id: "c3", label: "Confirm appointment", done: false }],
-    note: {
-      status: "draft", signedAt: null,
-      subjective: { text: "62M presenting for follow-up. Patient reports mild exertional dyspnea over the past 2 weeks. Denies chest pain or syncope. Medication adherence noted as poor per patient report — metoprolol not refilled for approximately 11 days.", source: "From visit audio" },
-      objective: { text: "BP 178/102 (elevated from 160/94 at last visit). HR 88. Weight 82kg (+1.5kg). BNP 341 pg/mL (↑ from 287 six weeks ago). EF 41% per recent echo.", source: "From EHR / labs" },
-      assessment: { text: "Heart failure Stage II with suboptimal medication adherence driving clinical deterioration. BP and BNP trending in concerning direction.", source: "From reasoning engine" },
-      plan: { text: "1) Restart metoprolol 100mg QD — verify pharmacy refill. 2) Increase furosemide to 80mg pending creatinine result. 3) Enroll in pharmacy delivery program. 4) Follow-up in 2 weeks. 5) Patient counseled on dietary sodium restriction.", source: "From doctor verbal" },
-    },
-  },
-  {
-    id: "sunita", name: "Sunita Mehta", initials: "SM", age: 54, sex: "F",
-    diagnosis: "Post-discharge Follow-up", visits: 3, visitType: "Follow-up", visitTime: "10:00 AM", risk: "STABLE",
-    vitals: { bp: { sys: 122, dia: 78, delta: "stable vs last visit" }, ef: { val: "58%", note: "Normal range" }, weight: { val: "64kg", delta: "no change" } },
-    bnpSeries: [{ date: "Aug 3", val: 95 }, { date: "Sep 14", val: 98 }, { date: "Oct 28", val: 90 }],
-    egfrSeries: [{ date: "60d ago", val: 88 }, { date: "Today", val: 87 }],
-    adherence: { med: "Lisinopril", dose: "10mg", pct: 96, lastRefillGapDays: 0, source: "app-verified" },
-    lastVisitNote: "Recovering well post-discharge. No new symptoms reported. Continue current regimen.",
-    insights: [{ id: "i4", type: "info", headline: "STATUS", text: "Recovery trajectory on track. No anomalies detected in the last 14 days of monitoring.", confidence: 94, status: "active",
-      reasoning: { conclusion: "94% confidence — stable", steps: ["All vitals within expected post-discharge range", "Adherence consistently above 90%", "No missed check-ins in 14 days"],
-        signals: [{ label: "Adherence — app-verified", weight: "×0.6", tier: "HIGH" }, { label: "Vitals within range", weight: "×0.4", tier: "MED" }],
-        counterfactual: "No action needed to maintain this trajectory." } }],
-    alerts: [{ id: "a2", severity: "warning", title: "Missed Follow-up — Sunita Mehta", time: "2 days ago",
-      text: "Patient missed 6-week post-discharge follow-up. No contact logged. Automated reminder sent twice — unread. Recommend nurse outreach.", status: "active", insightId: null }],
-    chat: [],
-    timeline: [
-      { type: "done", label: "Discharge", date: "Sep 20", sub: "Completed" },
-      { type: "gap", label: "Follow-up Missed", date: "Nov 1", sub: "No contact logged" },
-      { type: "upcoming", label: "Today's Visit", date: "10:00 AM", sub: "Rescheduled follow-up" },
-    ],
-    checklist: [{ id: "c4", label: "Took morning lisinopril", done: true }, { id: "c5", label: "Confirm appointment", done: true }],
-    note: { status: "draft", signedAt: null,
-      subjective: { text: "54F presenting for rescheduled post-discharge follow-up. Reports feeling well, no new symptoms.", source: "From visit audio" },
-      objective: { text: "BP 122/78. Weight stable at 64kg. BNP 90 pg/mL, within normal range.", source: "From EHR / labs" },
-      assessment: { text: "Stable recovery. No indication of decompensation.", source: "From reasoning engine" },
-      plan: { text: "1) Continue current regimen. 2) Routine follow-up in 8 weeks.", source: "From doctor verbal" } },
-  },
-  {
-    id: "arvind", name: "Arvind Kumar", initials: "AK", age: 48, sex: "M",
-    diagnosis: "Type 2 Diabetes", visits: 5, visitType: "Cardio", visitTime: "10:30 AM", risk: "WATCH",
-    vitals: { bp: { sys: 134, dia: 86, delta: "+4pts since last visit" }, ef: { val: "55%", note: "Normal range" }, weight: { val: "79kg", delta: "+0.5kg" } },
-    bnpSeries: [{ date: "Aug 3", val: 60 }, { date: "Sep 14", val: 64 }, { date: "Oct 28", val: 66 }],
-    egfrSeries: [{ date: "60d ago", val: 80 }, { date: "Today", val: 78 }],
-    adherence: { med: "Metformin", dose: "500mg", pct: 88, lastRefillGapDays: 1, source: "app-verified" },
-    lastVisitNote: "Routine diabetes management visit. HbA1c trending in target range.",
-    insights: [{ id: "i5", type: "info", headline: "LAB RESULT READY", text: "HbA1c result: 7.2% — within target range. No action required.", confidence: 97, status: "acknowledged",
-      reasoning: { conclusion: "97% — no action needed", steps: ["HbA1c 7.2% is within the 6.5–7.5% target band for this patient profile", "Consistent with prior 3 readings"],
-        signals: [{ label: "Lab result — verified", weight: "×1.0", tier: "HIGH" }], counterfactual: "N/A — result already within target." } }],
-    alerts: [{ id: "a3", severity: "info", title: "Lab Result Ready — Arvind Kumar", time: "1h ago",
-      text: "HbA1c result: 7.2% — within target range. No action required.", status: "acknowledged", insightId: "i5" }],
-    chat: [],
-    timeline: [
-      { type: "done", label: "Diabetes Check-in", date: "Sep 2", sub: "Completed" },
-      { type: "done", label: "HbA1c Lab Drawn", date: "Oct 26", sub: "Results shared" },
-      { type: "upcoming", label: "Today's Visit", date: "10:30 AM", sub: "Routine follow-up" },
-    ],
-    checklist: [{ id: "c6", label: "Took morning metformin", done: true }, { id: "c7", label: "Blood glucose reading", done: true }, { id: "c8", label: "Confirm appointment", done: false }],
-    note: { status: "draft", signedAt: null,
-      subjective: { text: "48M routine diabetes management visit. No new complaints.", source: "From visit audio" },
-      objective: { text: "BP 134/86. HbA1c 7.2%, within target range. Weight 79kg (+0.5kg).", source: "From EHR / labs" },
-      assessment: { text: "Type 2 diabetes, well controlled. Mild BP elevation to monitor.", source: "From reasoning engine" },
-      plan: { text: "1) Continue metformin 500mg. 2) Recheck BP next visit. 3) Routine follow-up in 3 months.", source: "From doctor verbal" } },
-  },
-]);
-
-const riskColor = (r) => (r === "HIGH RISK" ? C.red : r === "WATCH" ? C.amber : C.mint);
-const sevColor = (s) => (s === "critical" ? C.red : s === "warning" ? C.amber : C.cyan);
-const confColor = (c) => (c >= 80 ? C.mint : c >= 60 ? C.cyan : C.text3);
-
-/* PRIMITIVES */
-const Pill = ({ children, color, style }) => (
-  <span style={{ fontFamily: mono, fontSize: 11, letterSpacing: 0.4, padding: "3px 9px", borderRadius: 20,
-    border: `1px solid ${color}55`, color, background: `${color}14`, whiteSpace: "nowrap", ...style }}>{children}</span>
-);
-
-const Card = ({ children, style, onClick, hover }) => {
-  const [h, setH] = useState(false);
-  return (
-    <div onClick={onClick} onMouseEnter={() => hover && setH(true)} onMouseLeave={() => hover && setH(false)}
-      style={{ background: C.surface, border: `1px solid ${h ? C.border2 : C.border}`, borderRadius: 10, padding: 16,
-        cursor: onClick ? "pointer" : "default", transition: "border-color .15s, transform .15s",
-        transform: h ? "translateY(-1px)" : "none", ...style }}>{children}</div>
-  );
-};
-
-const Btn = ({ children, onClick, variant = "ghost", style, small }) => {
-  const base = { fontFamily: sans, fontSize: small ? 12.5 : 13.5, fontWeight: 600, padding: small ? "6px 10px" : "9px 14px",
-    borderRadius: 7, cursor: "pointer", display: "inline-flex", alignItems: "center", gap: 6,
-    border: "1px solid transparent", transition: "opacity .15s", whiteSpace: "nowrap" };
-  const variants = {
-    primary: { background: C.mint, color: "#04140C" },
-    secondary: { background: C.surface2, color: C.text, border: `1px solid ${C.border2}` },
-    ghost: { background: "transparent", color: C.text2, border: `1px solid ${C.border}` },
-    danger: { background: `${C.red}18`, color: C.red, border: `1px solid ${C.red}44` },
-  };
-  return (
-    <button onClick={onClick} onMouseEnter={(e) => (e.currentTarget.style.opacity = 0.85)}
-      onMouseLeave={(e) => (e.currentTarget.style.opacity = 1)} style={{ ...base, ...variants[variant], ...style }}>
-      {children}
-    </button>
-  );
-};
-
-const ConfBar = ({ value }) => (
-  <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-    <div style={{ flex: 1, height: 4, borderRadius: 4, background: C.surface2, overflow: "hidden" }}>
-      <div style={{ width: `${value}%`, height: "100%", background: confColor(value), borderRadius: 4 }} />
-    </div>
-    <span style={{ fontFamily: mono, fontSize: 11, color: confColor(value) }}>{value}%</span>
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">CLINICO AI</div>
+  <div class="nav-links">
+    <a href="#problem">Problem</a>
+    <a href="#system">System</a>
+    <a href="#screens">Screens</a>
+    <a href="#prototype">Prototype</a>
+    <a href="#iterations">Iterations</a>
+    <a href="#tradeoffs">Trade-offs</a>
+    <a href="#constraints">Constraints</a>
+    <a href="#impact">Impact</a>
+    <a href="#principles">Principles</a>
   </div>
-);
+</nav>
 
-const SectionLabel = ({ children }) => (
-  <div style={{ fontFamily: mono, fontSize: 11, color: C.text3, letterSpacing: 0.5, marginBottom: 10 }}>{children}</div>
-);
-
-/* TOP NAV */
-function TopNav({ role, setRole, screen, setScreen, alertCount }) {
-  const doctorTabs = [
-    { id: "dashboard", label: "Dashboard" },
-    { id: "alerts", label: "Alerts", badge: alertCount },
-    { id: "chat", label: "AI Chat" },
-    { id: "note", label: "Note" },
-  ];
-  return (
-    <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "12px 20px",
-      borderBottom: `1px solid ${C.border}`, background: "rgba(10,12,15,0.9)", backdropFilter: "blur(10px)",
-      position: "sticky", top: 0, zIndex: 40, flexWrap: "wrap", gap: 10 }}>
-      <div style={{ display: "flex", alignItems: "center", gap: 24, flexWrap: "wrap" }}>
-        <div style={{ fontFamily: head, fontWeight: 800, fontSize: 15, color: C.mint, letterSpacing: 1 }}>CLINICO</div>
-        {role === "doctor" && (
-          <div style={{ display: "flex", gap: 4, flexWrap: "wrap" }}>
-            {doctorTabs.map((t) => {
-              const active = screen === t.id;
-              return (
-                <button key={t.id} onClick={() => setScreen(t.id)} style={{ display: "flex", alignItems: "center", gap: 6,
-                  padding: "7px 12px", borderRadius: 7, background: active ? C.surface2 : "transparent",
-                  border: `1px solid ${active ? C.border2 : "transparent"}`, color: active ? C.text : C.text2,
-                  fontFamily: sans, fontSize: 13, fontWeight: 600, cursor: "pointer" }}>
-                  {t.label}
-                  {!!t.badge && <span style={{ fontFamily: mono, fontSize: 10, background: C.red, color: "#fff", borderRadius: 20, padding: "0 5px", marginLeft: 2 }}>{t.badge}</span>}
-                </button>
-              );
-            })}
-          </div>
-        )}
+<!-- ═══════════════════════════════════════ -->
+<!-- HERO -->
+<!-- ═══════════════════════════════════════ -->
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="container">
+    <div class="hero-eyebrow fade-in">Case Study — Healthcare AI</div>
+    <h1 class="fade-in delay-1">Clinico <em>AI</em><br>Intelligent Care<br>Copilot System</h1>
+    <p class="hero-sub fade-in delay-2">A continuous intelligence layer between patients and doctors — built to prevent the silent failures that happen <em>between</em> appointments.</p>
+    <div class="tags fade-in delay-3">
+      <span class="tag accent">AI UX</span>
+      <span class="tag">Healthcare SaaS</span>
+      <span class="tag">System Design</span>
+      <span class="tag">Multi-user Experience</span>
+      <span class="tag">Explainable AI</span>
+      <span class="tag">Clinical Decision Support</span>
+    </div>
+    <div class="meta-grid fade-in delay-4">
+      <div class="meta-cell">
+        <div class="meta-label">Role</div>
+        <div class="meta-value">Staff Product Designer</div>
       </div>
-      <div style={{ display: "flex", gap: 4, background: C.bg3, padding: 3, borderRadius: 8, border: `1px solid ${C.border}` }}>
-        <button onClick={() => setRole("doctor")} style={{ padding: "6px 12px", borderRadius: 6,
-          background: role === "doctor" ? C.surface2 : "transparent", color: role === "doctor" ? C.text : C.text3,
-          border: "none", fontFamily: sans, fontSize: 12.5, fontWeight: 600, cursor: "pointer" }}>Doctor</button>
-        <button onClick={() => setRole("patient")} style={{ padding: "6px 12px", borderRadius: 6,
-          background: role === "patient" ? C.surface2 : "transparent", color: role === "patient" ? C.text : C.text3,
-          border: "none", fontFamily: sans, fontSize: 12.5, fontWeight: 600, cursor: "pointer" }}>Patient</button>
+      <div class="meta-cell">
+        <div class="meta-label">Timeline</div>
+        <div class="meta-value">14 months</div>
+      </div>
+      <div class="meta-cell">
+        <div class="meta-label">Team</div>
+        <div class="meta-value">3 designers, 8 engineers, 2 clinicians</div>
+      </div>
+      <div class="meta-cell">
+        <div class="meta-label">Platform</div>
+        <div class="meta-value">Web · iOS · Android</div>
       </div>
     </div>
-  );
-}
+  </div>
+</div>
 
-/* SCREEN 1 — DASHBOARD */
-function Dashboard({ patients, selectedId, setSelectedId, openReasoning, setScreen, setChatDraft }) {
-  const [tab, setTab] = useState("labs");
-  const p = patients.find((x) => x.id === selectedId);
-  const [ask, setAsk] = useState("");
+<!-- ═══════════════════════════════════════ -->
+<!-- PROBLEM -->
+<!-- ═══════════════════════════════════════ -->
+<section id="problem">
+  <div class="container">
+    <div class="section-label"><span>01</span> The Problem</div>
+    <h2>Healthcare doesn't fail in the operating room. It fails in the silence between visits.</h2>
 
-  return (
-    <div style={{ display: "grid", gridTemplateColumns: "230px 1fr 300px", gap: 1, background: C.border, minHeight: "calc(100vh - 53px)" }}>
-      <div style={{ background: C.bg2, padding: 14, overflowY: "auto" }}>
-        <SectionLabel>PATIENT QUEUE · {patients.length}</SectionLabel>
-        <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
-          {patients.map((pt) => {
-            const active = pt.id === selectedId;
-            return (
-              <Card key={pt.id} hover onClick={() => setSelectedId(pt.id)} style={{ padding: 12,
-                background: active ? C.surface2 : C.surface, border: `1px solid ${active ? C.mint + "66" : C.border}` }}>
-                <div style={{ display: "flex", gap: 10, alignItems: "center" }}>
-                  <div style={{ width: 32, height: 32, borderRadius: 8, background: C.bg3, color: C.text2,
-                    display: "flex", alignItems: "center", justifyContent: "center", fontFamily: mono, fontSize: 11.5, flexShrink: 0 }}>{pt.initials}</div>
-                  <div style={{ minWidth: 0 }}>
-                    <div style={{ fontFamily: sans, fontSize: 13.5, fontWeight: 600, color: C.text, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{pt.name}</div>
-                    <div style={{ fontFamily: mono, fontSize: 10.5, color: C.text3 }}>{pt.visitType} · {pt.visitTime}</div>
-                  </div>
-                </div>
-                <div style={{ marginTop: 8 }}><Pill color={riskColor(pt.risk)}>{pt.risk}</Pill></div>
-              </Card>
-            );
-          })}
-        </div>
+    <p>A patient leaves their cardiologist with a new prescription, a follow-up in six weeks, and instructions they half-understood in a rushed 12-minute consultation. The doctor sees 30 more patients that afternoon. The EHR records the visit. Nobody watches what happens next.</p>
+
+    <p>Three weeks later, that patient stops taking their medication. Their blood pressure climbs. They feel unwell but aren't sure if it's serious enough to call. They don't call. They show up to their follow-up sicker than they needed to be — or they don't show up at all.</p>
+
+    <p>This isn't negligence. It's a structural gap. Healthcare was built around <strong>moments of care</strong>, not continuity of care. And that gap is where outcomes deteriorate.</p>
+
+    <blockquote>
+      <p>"I had no idea she'd stopped taking the ACE inhibitor. Her chart was clean. Nothing flagged. I found out when she came in with a BP of 180."</p>
+      <cite>— Dr. Meera K., Cardiologist, 11 years experience</cite>
+    </blockquote>
+
+    <div class="two-col">
+      <div class="callout red">
+        <div class="callout-icon">🔴</div>
+        <h3>The Patient's Reality</h3>
+        <p>They're navigating a complex care journey with no map. Discharge summaries are jargon-heavy. Reminders are generic. Nobody tells them what to watch for — or why it matters. They disengage not from apathy, but from confusion.</p>
       </div>
+      <div class="callout">
+        <div class="callout-icon">⚡</div>
+        <h3>The Doctor's Reality</h3>
+        <p>Twelve minutes per patient. 200-row dashboards. Alert fatigue so severe that 96% of critical alerts are dismissed. Doctors want context, not data. They want the story of a patient, not a dump of lab values.</p>
+      </div>
+    </div>
 
-      <div style={{ background: C.bg2, padding: "20px 24px", overflowY: "auto" }}>
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 18, flexWrap: "wrap", gap: 10 }}>
+    <blockquote>
+      <p>"By the time a problem surfaces in the chart, it's already become a crisis."</p>
+      <cite>— Nursing Director, 450-bed urban hospital</cite>
+    </blockquote>
+
+    <p>The data exists. The EHR has the labs, the prescriptions, the appointment history. The problem isn't data collection — it's <strong>data interpretation, at the right moment, for the right person.</strong></p>
+
+    <div class="punchline">
+      The system captures everything and understands nothing.
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- OPPORTUNITY -->
+<!-- ═══════════════════════════════════════ -->
+<section>
+  <div class="container">
+    <div class="section-label"><span>02</span> The Opportunity</div>
+    <h2>What if healthcare had a continuous intelligence layer?</h2>
+
+    <p>Not an alert bot. Not another dashboard. A genuine intelligence layer that reads the full picture of a patient's care journey, synthesizes it in real time, and surfaces the right insight to the right person before a problem becomes a crisis.</p>
+
+    <div class="highlight-box">
+      <p>The gap between appointments shouldn't be a blackout. It should be the most monitored stretch of a patient's care.</p>
+    </div>
+
+    <p>The breakthrough insight wasn't "let's use AI in healthcare." Everyone's doing that. The insight was more specific: <strong>the failure mode isn't at the point of care, it's in the transitions.</strong> Between doctor visit and home. Between diagnosis and behavior change. Between symptom onset and the patient deciding to call.</p>
+
+    <p>Clinico AI was designed to collapse those transitions — not by adding more touchpoints, but by making the existing ones dramatically smarter.</p>
+
+    <div class="three-col">
+      <div class="card">
+        <div class="card-num">PATIENT LAYER</div>
+        <h3>Care Flow System</h3>
+        <p>A continuous, personalized journey map that adapts to the patient — not the protocol. Proactive without being intrusive.</p>
+      </div>
+      <div class="card">
+        <div class="card-num">INTELLIGENCE LAYER</div>
+        <h3>AI Engine</h3>
+        <p>Reads structured and unstructured data. Builds a dynamic patient context model that updates continuously, not just at appointments.</p>
+      </div>
+      <div class="card">
+        <div class="card-num">CLINICIAN LAYER</div>
+        <h3>AI Copilot</h3>
+        <p>A genuine thinking partner embedded in the clinical workflow. Not another inbox — an intelligent presence that surfaces what matters.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- USERS -->
+<!-- ═══════════════════════════════════════ -->
+<section>
+  <div class="container">
+    <div class="section-label"><span>03</span> Dual-User System</div>
+    <h2>Two users. Opposite mental models. One system.</h2>
+
+    <p>The design challenge here wasn't purely technical — it was philosophical. The patient wants simplicity, reassurance, and forward motion. The doctor wants speed, precision, and control. These are not just different preferences; they're conflicting design requirements.</p>
+
+    <div class="two-col">
+      <div class="card">
+        <div class="card-num">USER TYPE A</div>
+        <h3>The Patient</h3>
+        <p style="margin-bottom:16px">38–72 years old. Managing one or more chronic conditions. Moderate health literacy. Anxious about the unknown. Trust-sensitive.</p>
+        <ul class="list">
+          <li>Needs to understand what's happening in plain language</li>
+          <li>Needs to feel held, not overwhelmed</li>
+          <li>Loses trust the moment the system feels robotic</li>
+          <li>Disengages when pushed too hard or too little</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-num">USER TYPE B</div>
+        <h3>The Physician</h3>
+        <p style="margin-bottom:16px">10–25 years experience. EMR-fatigued. Pressed for time. High skepticism toward AI. Values clinical authority above all.</p>
+        <ul class="list">
+          <li>Needs to review a patient in under 90 seconds</li>
+          <li>Will not use AI that can't explain its reasoning</li>
+          <li>Treats alert-heavy UIs as noise — ignores them</li>
+          <li>Needs to feel in control, not assisted</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="callout purple">
+      <div class="callout-icon">⚡</div>
+      <h3>The Core Design Tension</h3>
+      <p>Patients need continuous nudging and emotional warmth. Doctors need ruthless information hierarchy and zero friction. The AI needs to speak two completely different languages, from the same underlying model. This forced us to build a <strong>context-aware rendering engine</strong> — same intelligence, two entirely different surface expressions.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- SYSTEM ARCHITECTURE -->
+<!-- ═══════════════════════════════════════ -->
+<section id="system">
+  <div class="container">
+    <div class="section-label"><span>04</span> System Architecture</div>
+    <h2>The intelligence layer that makes it real.</h2>
+
+    <p>The architecture wasn't designed by engineers alone. Every layer was a design decision. What data do we ingest? How do we represent uncertainty? When does the AI speak, and when does it stay quiet? These are UX decisions disguised as technical ones.</p>
+
+    <div style="margin: 40px 0;">
+      <div style="font-family: var(--mono); font-size: 10px; color: var(--text3); letter-spacing: 0.12em; margin-bottom: 12px; text-transform: uppercase;">Data Flow Architecture</div>
+
+      <div class="arch-row">
+        <div class="arch-node highlight">Patient Inputs<br><span style="font-size:10px;color:var(--text3)">EHR · App Signals · Wearables</span></div>
+        <div class="arch-arrow">→</div>
+        <div class="arch-node ai">AI Engine<br><span style="font-size:10px;color:var(--text3)">NLP · Risk Models · Anomaly Detection</span></div>
+        <div class="arch-arrow">→</div>
+        <div class="arch-node">Context Layer<br><span style="font-size:10px;color:var(--text3)">Patient Story · Risk Score · Confidence</span></div>
+        <div class="arch-arrow">→</div>
+        <div class="arch-node highlight">Rendering Layer<br><span style="font-size:10px;color:var(--text3)">Copilot UI · Patient App</span></div>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div>
+        <h3>Why a Context Layer?</h3>
+        <p>Raw AI outputs are not UX. A model that says "BP trending up" needs to be translated into "when, by how much, in relation to what, with what confidence." The context layer is where AI output becomes clinical narrative — a patient story, not a feature vector.</p>
+        <p>The context layer also handles <strong>confidence propagation</strong>. Every insight has an associated certainty score. The UI knows this, and renders accordingly — a 94% confidence alert looks and feels different from a 61% one.</p>
+      </div>
+      <div>
+        <h3>Constraints We Designed Around</h3>
+        <ul class="list">
+          <li>HIPAA-compliant data handling at every node</li>
+          <li>AI must never make final clinical decisions</li>
+          <li>Latency budget: copilot must load in &lt;1.2s</li>
+          <li>Offline-capable patient app for low-connectivity cases</li>
+          <li>Explainability required for every AI surface</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- AI INTERACTION MODEL -->
+<!-- ═══════════════════════════════════════ -->
+<section>
+  <div class="container">
+    <div class="section-label"><span>05</span> AI Interaction Model</div>
+    <h2>Three modes. Each earned, not assumed.</h2>
+
+    <p>One of the most consequential design decisions in Clinico AI was defining <em>when</em> the AI speaks and <em>how</em>. We mapped three distinct interaction patterns, each suited to a different cognitive context.</p>
+
+    <div class="three-col">
+      <div class="card">
+        <div class="card-num">MODE 01</div>
+        <h3>Copilot</h3>
+        <h4>Proactive Surfacing</h4>
+        <p>AI surfaces relevant insights without being prompted. Used when the clinician opens a patient record. The AI has already read the chart.</p>
+        <p><strong>When:</strong> Passive load states, context switches</p>
+        <p><strong>Design rule:</strong> Surface max 3 insights. Never interrupt active workflows.</p>
+      </div>
+      <div class="card">
+        <div class="card-num">MODE 02</div>
+        <h3>Chat</h3>
+        <h4>Query-Driven Reasoning</h4>
+        <p>Doctor asks a specific clinical question. AI answers with citations from the patient's own record, not generic medical knowledge.</p>
+        <p><strong>When:</strong> Formulating differential, pre-visit prep</p>
+        <p><strong>Design rule:</strong> Always show source data. Never answer without evidence.</p>
+      </div>
+      <div class="card">
+        <div class="card-num">MODE 03</div>
+        <h3>Agent</h3>
+        <h4>Action Execution</h4>
+        <p>AI performs a specific task: generating a visit note, drafting a follow-up plan, creating a patient summary letter.</p>
+        <p><strong>When:</strong> End of consultation, documentation phase</p>
+        <p><strong>Design rule:</strong> Always in draft state. Doctor reviews, edits, approves.</p>
+      </div>
+    </div>
+
+    <div class="callout green">
+      <div class="callout-icon">💡</div>
+      <h3>The Mode Selection Philosophy</h3>
+      <p>We debated extensively whether to let users switch modes explicitly or have the AI infer context. We landed on <strong>ambient mode detection with explicit override</strong> — the AI reads context clues (what screen you're on, what time of day, how fast you're moving through records) to select the right mode, but the doctor can always switch. Trust is built by the AI getting mode selection right 90% of the time.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- SCREENS -->
+<!-- ═══════════════════════════════════════ -->
+<section id="screens">
+  <div class="container-wide">
+    <div class="container" style="padding:0">
+      <div class="section-label"><span>06</span> UI Screens</div>
+      <h2>Six screens. Each one a deliberate argument.</h2>
+      <p style="margin-bottom:48px">These aren't wireframes. Every component, every microcopy choice, every information hierarchy decision was made with a specific clinical scenario in mind.</p>
+    </div>
+
+    <!-- SCREEN 1: Doctor Dashboard -->
+    <div class="screen-frame">
+      <div class="screen-bar">
+        <div class="dot r"></div><div class="dot y"></div><div class="dot g"></div>
+        <div class="screen-title-bar">SCREEN 01 — Doctor Dashboard + AI Copilot Panel</div>
+      </div>
+      <div class="screen-body">
+        <div class="mock-topbar">
+          <div class="mock-logo">CLINICO</div>
+          <div class="mock-breadcrumb">Dr. Priya Anand · Cardiology · Tuesday, 09:14</div>
+          <div class="mock-user">PA</div>
+        </div>
+        <div class="mock-layout sidebar">
+          <!-- Sidebar -->
+          <div class="mock-sidebar">
+            <div style="font-family:var(--mono);font-size:10px;color:var(--text3);letter-spacing:0.1em;margin-bottom:12px">PATIENT QUEUE <span style="background:rgba(255,77,106,0.15);color:var(--red);padding:2px 6px;border-radius:2px">3 urgent</span></div>
+            <div class="mock-patient-card">
+              <div class="mock-avatar">RK</div>
+              <div>
+                <div class="mock-patient-name">Rajan Krishnan</div>
+                <div class="mock-patient-sub">Cardio · 9:30 AM</div>
+              </div>
+              <span class="mock-badge badge-red">HIGH RISK</span>
+            </div>
+            <div class="mock-patient-card" style="background:rgba(77,255,160,0.03);border-color:rgba(77,255,160,0.15)">
+              <div class="mock-avatar" style="background:linear-gradient(135deg,var(--accent3),var(--accent))">SM</div>
+              <div>
+                <div class="mock-patient-name">Sunita Mehta</div>
+                <div class="mock-patient-sub">Follow-up · 10:00 AM</div>
+              </div>
+              <span class="mock-badge badge-green">STABLE</span>
+            </div>
+            <div class="mock-patient-card">
+              <div class="mock-avatar" style="background:linear-gradient(135deg,#FF4D6A,#FFB84D)">AK</div>
+              <div>
+                <div class="mock-patient-name">Arvind Kumar</div>
+                <div class="mock-patient-sub">Cardio · 10:30 AM</div>
+              </div>
+              <span class="mock-badge badge-amber">WATCH</span>
+            </div>
+          </div>
+
+          <!-- Main -->
+          <div class="mock-main">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
+              <div>
+                <div style="font-family:var(--head);font-size:18px;font-weight:700;color:var(--text)">Rajan Krishnan</div>
+                <div style="font-family:var(--mono);font-size:11px;color:var(--text3)">62M · HF Stage II · 7 prior visits</div>
+              </div>
+              <div style="display:flex;gap:8px">
+                <button class="btn-sm btn-ghost">Labs</button>
+                <button class="btn-sm btn-ghost">History</button>
+                <button class="btn-sm btn-primary">Start Visit</button>
+              </div>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px">
+              <div style="background:var(--bg);border:1px solid var(--border);border-radius:6px;padding:12px">
+                <div style="font-family:var(--mono);font-size:10px;color:var(--text3);margin-bottom:4px">LAST BP</div>
+                <div style="font-family:var(--head);font-size:20px;font-weight:700;color:var(--red)">178/102</div>
+                <div style="font-family:var(--mono);font-size:10px;color:var(--text3)">↑ 18pts since last visit</div>
+              </div>
+              <div style="background:var(--bg);border:1px solid var(--border);border-radius:6px;padding:12px">
+                <div style="font-family:var(--mono);font-size:10px;color:var(--text3);margin-bottom:4px">EJECTION FRACTION</div>
+                <div style="font-family:var(--head);font-size:20px;font-weight:700;color:var(--amber)">41%</div>
+                <div style="font-family:var(--mono);font-size:10px;color:var(--text3)">Borderline reduced</div>
+              </div>
+              <div style="background:var(--bg);border:1px solid var(--border);border-radius:6px;padding:12px">
+                <div style="font-family:var(--mono);font-size:10px;color:var(--text3);margin-bottom:4px">MEDICATION ADH.</div>
+                <div style="font-family:var(--head);font-size:20px;font-weight:700;color:var(--red)">34%</div>
+                <div style="font-family:var(--mono);font-size:10px;color:var(--text3)">App-verified, last 14d</div>
+              </div>
+            </div>
+            <div style="background:var(--bg);border:1px solid var(--border);border-radius:6px;padding:16px;font-size:13px;color:var(--text2)">
+              <div style="font-family:var(--mono);font-size:10px;color:var(--text3);margin-bottom:8px">VISIT NOTES — Last visit (Sep 14)</div>
+              Patient presenting with mild dyspnea on exertion. Adjusted metoprolol to 100mg. Advised low-sodium diet. Follow-up in 6 weeks. No acute distress at time of visit.
+            </div>
+          </div>
+
+          <!-- AI Panel -->
           <div>
-            <div style={{ fontFamily: head, fontSize: 22, fontWeight: 700, color: C.text }}>{p.name}</div>
-            <div style={{ fontFamily: mono, fontSize: 12, color: C.text3, marginTop: 4 }}>{p.age}{p.sex} · {p.diagnosis} · {p.visits} prior visits</div>
-          </div>
-          <Btn variant="primary" small>Start Visit</Btn>
-        </div>
-
-        <div style={{ display: "flex", gap: 4, borderBottom: `1px solid ${C.border}`, marginBottom: 18 }}>
-          {["labs", "history"].map((t) => (
-            <button key={t} onClick={() => setTab(t)} style={{ padding: "8px 4px", marginRight: 20, background: "none",
-              border: "none", cursor: "pointer", fontFamily: sans, fontSize: 13, fontWeight: 600,
-              color: tab === t ? C.text : C.text3, borderBottom: `2px solid ${tab === t ? C.mint : "transparent"}` }}>
-              {t === "labs" ? "Labs" : "History"}
-            </button>
-          ))}
-        </div>
-
-        {tab === "labs" ? (
-          <>
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 12, marginBottom: 20 }}>
-              <Card>
-                <SectionLabel>LAST BP</SectionLabel>
-                <div style={{ fontFamily: head, fontSize: 24, color: C.text }}>{p.vitals.bp.sys}/{p.vitals.bp.dia} <span style={{ color: C.red, fontSize: 15 }}>↗</span></div>
-                <div style={{ fontFamily: mono, fontSize: 11, color: C.text3, marginTop: 4 }}>{p.vitals.bp.delta}</div>
-              </Card>
-              <Card>
-                <SectionLabel>EJECTION FRACTION</SectionLabel>
-                <div style={{ fontFamily: head, fontSize: 24, color: C.text }}>{p.vitals.ef.val}</div>
-                <div style={{ fontFamily: mono, fontSize: 11, color: C.text3, marginTop: 4 }}>{p.vitals.ef.note}</div>
-              </Card>
-              <Card>
-                <SectionLabel>MEDICATION ADH.</SectionLabel>
-                <div style={{ fontFamily: head, fontSize: 24, color: p.adherence.pct < 60 ? C.red : C.mint }}>{p.adherence.pct}%</div>
-                <div style={{ fontFamily: mono, fontSize: 11, color: C.text3, marginTop: 4 }}>{p.adherence.source}, last 14d</div>
-              </Card>
-            </div>
-            <SectionLabel>BNP TREND (90d)</SectionLabel>
-            <div style={{ display: "flex", alignItems: "flex-end", gap: 18, height: 90, marginBottom: 24, padding: "0 6px" }}>
-              {p.bnpSeries.map((pt, i) => {
-                const max = Math.max(...p.bnpSeries.map((x) => x.val));
-                return (
-                  <div key={i} style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 6 }}>
-                    <div style={{ fontFamily: mono, fontSize: 10.5, color: C.text2 }}>{pt.val}</div>
-                    <div style={{ width: 26, height: `${(pt.val / max) * 60}px`, background: `linear-gradient(180deg, ${C.cyan}, ${C.cyan}33)`, borderRadius: 4 }} />
-                    <div style={{ fontFamily: mono, fontSize: 10, color: C.text3 }}>{pt.date}</div>
-                  </div>
-                );
-              })}
-            </div>
-          </>
-        ) : (
-          <Card><SectionLabel>LAST VISIT NOTES</SectionLabel>
-            <div style={{ fontFamily: sans, fontSize: 14, lineHeight: 1.7, color: C.text2 }}>{p.lastVisitNote}</div>
-          </Card>
-        )}
-      </div>
-
-      <div style={{ background: C.bg2, padding: 16, display: "flex", flexDirection: "column" }}>
-        <div style={{ display: "flex", alignItems: "center", gap: 6, marginBottom: 14 }}>
-          <span style={{ color: C.mint, fontSize: 13 }}>✦</span>
-          <span style={{ fontFamily: mono, fontSize: 11, color: C.mint, letterSpacing: 0.5 }}>AI COPILOT · LIVE</span>
-        </div>
-        <div style={{ display: "flex", flexDirection: "column", gap: 10, flex: 1, overflowY: "auto" }}>
-          {p.insights.filter((i) => i.confidence >= 55).slice(0, 3).map((ins) => (
-            <Card key={ins.id} hover onClick={() => openReasoning(p.id, ins.id)} style={{ opacity: ins.confidence >= 60 ? 1 : 0.65 }}>
-              <div style={{ display: "flex", alignItems: "center", gap: 6, marginBottom: 8 }}>
-                <span style={{ fontSize: 12, color: ins.type === "critical" ? C.red : ins.type === "trend" ? C.amber : ins.type === "suggestion" ? C.cyan : C.mint }}>
-                  {ins.type === "critical" ? "▲" : ins.type === "trend" ? "↗" : ins.type === "suggestion" ? "✦" : "✓"}
-                </span>
-                <span style={{ fontFamily: mono, fontSize: 10.5, color: C.text2, letterSpacing: 0.4 }}>{ins.headline}</span>
+            <div class="ai-panel">
+              <div class="ai-panel-header">
+                <div class="ai-dot"></div>
+                AI COPILOT · LIVE
               </div>
-              <div style={{ fontFamily: sans, fontSize: 12.5, lineHeight: 1.55, color: C.text, marginBottom: 10 }}>{ins.text}</div>
-              <ConfBar value={ins.confidence} />
-              <div style={{ marginTop: 8, display: "flex", alignItems: "center", gap: 4, color: C.text3, fontFamily: sans, fontSize: 11.5 }}>View reasoning ›</div>
-            </Card>
-          ))}
-          {p.insights.filter((i) => i.confidence < 55).length > 0 && (
-            <div style={{ fontFamily: mono, fontSize: 10.5, color: C.text3, textAlign: "center", padding: "6px 0" }}>
-              {p.insights.filter((i) => i.confidence < 55).length} low-signal insight(s) quarantined
-            </div>
-          )}
-        </div>
-        <div style={{ marginTop: 12, borderTop: `1px solid ${C.border}`, paddingTop: 12 }}>
-          <div style={{ display: "flex", gap: 6 }}>
-            <input value={ask} onChange={(e) => setAsk(e.target.value)} placeholder="Ask about this patient"
-              style={{ flex: 1, background: C.surface, border: `1px solid ${C.border}`, borderRadius: 7, padding: "8px 10px",
-                color: C.text, fontFamily: sans, fontSize: 12.5 }}
-              onKeyDown={(e) => { if (e.key === "Enter" && ask.trim()) { setChatDraft(ask.trim()); setAsk(""); setScreen("chat"); } }} />
-            <button onClick={() => { if (ask.trim()) { setChatDraft(ask.trim()); setAsk(""); setScreen("chat"); } }}
-              style={{ background: C.mint, border: "none", borderRadius: 7, width: 32, display: "flex", alignItems: "center",
-                justifyContent: "center", cursor: "pointer", color: "#04140C", fontSize: 14 }}>➤</button>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
 
-/* SCREEN 2 — AI CHAT */
-function buildAiReply(text, p) {
-  const t = text.toLowerCase();
-  if (t.includes("bnp")) {
-    return { text: `BNP values for ${p.name.split(" ")[0]} over the past 90 days show a progressive increase: ${p.bnpSeries.map((s) => `${s.val} pg/mL (${s.date})`).join(" → ")}. This is clinically significant in the context of ${p.vitals.ef.note.toLowerCase()} EF and declining medication adherence.`,
-      sources: ["Lab results " + p.bnpSeries.map((s) => s.date).join(" · "), "Adherence logs (app-verified)"], action: null };
-  }
-  if (t.includes("diuretic") || t.includes("furosemide") || t.includes("dose")) {
-    return { text: `Given the BNP trend, fluid retention signs, and current furosemide dose, an increase may be warranted. However, eGFR has shown mild decline (${p.egfrSeries[0].val} → ${p.egfrSeries[1].val} in 60 days). Suggest checking today's creatinine before adjusting.`,
-      sources: ["Renal function — eGFR trend, 60-day window", "Medication log — app-verified"], action: "Pre-populate order" };
-  }
-  return { text: `Based on ${p.name.split(" ")[0]}'s current record: BP is ${p.vitals.bp.sys}/${p.vitals.bp.dia} (${p.vitals.bp.delta}), medication adherence is ${p.adherence.pct}% over the last 14 days, and EF is ${p.vitals.ef.val}. Let me know if you'd like the reasoning behind any specific insight.`,
-    sources: ["Vitals — latest reading", "Medication log — app-verified"], action: null };
-}
-
-function ChatScreen({ patients, selectedId, updatePatient, chatDraft, setChatDraft }) {
-  const p = patients.find((x) => x.id === selectedId);
-  const [input, setInput] = useState("");
-  const [expandedEgfr, setExpandedEgfr] = useState({});
-  const endRef = useRef(null);
-
-  useEffect(() => { if (chatDraft) { setInput(chatDraft); setChatDraft(""); } }, [chatDraft]);
-  useEffect(() => { endRef.current?.scrollIntoView({ behavior: "smooth" }); }, [p.chat.length]);
-
-  const send = () => {
-    if (!input.trim()) return;
-    const q = input.trim();
-    const reply = buildAiReply(q, p);
-    updatePatient(p.id, { chat: [...p.chat, { sender: "doctor", text: q }, { sender: "ai", ...reply, id: Date.now() }] });
-    setInput("");
-  };
-
-  const allSources = useMemo(() => {
-    const s = new Set();
-    p.chat.forEach((m) => m.sources?.forEach((x) => s.add(x)));
-    return [...s];
-  }, [p.chat]);
-
-  return (
-    <div style={{ display: "grid", gridTemplateColumns: "1fr 260px", minHeight: "calc(100vh - 53px)", background: C.bg2 }}>
-      <div style={{ display: "flex", flexDirection: "column", padding: "18px 24px" }}>
-        <div>
-          <div style={{ fontFamily: head, fontSize: 18, fontWeight: 700, color: C.text }}>Clinical AI Chat</div>
-          <div style={{ fontFamily: mono, fontSize: 11.5, color: C.text3 }}>Grounded in {p.name}'s record · Read-only mode</div>
-        </div>
-        <div style={{ margin: "12px 0", padding: "8px 12px", background: `${C.amber}0f`, border: `1px solid ${C.amber}33`, borderRadius: 7, fontFamily: sans, fontSize: 11.5, color: C.amber }}>
-          All suggestions require physician review. AI does not write final orders.
-        </div>
-        <div style={{ flex: 1, overflowY: "auto", display: "flex", flexDirection: "column", gap: 14, padding: "12px 0" }}>
-          {p.chat.length === 0 && (
-            <div style={{ fontFamily: sans, fontSize: 13, color: C.text3, textAlign: "center", marginTop: 40 }}>
-              Ask a clinical question — try "What's his BNP trend?" or "Should I increase the diuretic dose?"
-            </div>
-          )}
-          {p.chat.map((m, i) => (
-            <div key={i} style={{ alignSelf: m.sender === "doctor" ? "flex-end" : "flex-start", maxWidth: "78%" }}>
-              {m.sender === "ai" && <div style={{ fontFamily: mono, fontSize: 10.5, color: C.mint, marginBottom: 4 }}>CLINICO AI</div>}
-              <div style={{ background: m.sender === "doctor" ? C.surface2 : C.surface, border: `1px solid ${C.border}`, borderRadius: 10,
-                padding: "10px 13px", fontFamily: sans, fontSize: 13.5, lineHeight: 1.6, color: C.text }}>
-                {m.text}
-                {m.sources && (
-                  <div style={{ marginTop: 8, paddingTop: 8, borderTop: `1px solid ${C.border}`, fontFamily: mono, fontSize: 10.5, color: C.text3 }}>
-                    Sources: {m.sources.join(" · ")}
-                  </div>
-                )}
-                {m.action && (
-                  <div style={{ marginTop: 10, display: "flex", gap: 8, flexWrap: "wrap" }}>
-                    <Btn small variant="secondary">{m.action}</Btn>
-                    <Btn small variant="secondary" onClick={() => setExpandedEgfr((e) => ({ ...e, [i]: !e[i] }))}>
-                      {expandedEgfr[i] ? "Hide eGFR history" : "Show eGFR history"}
-                    </Btn>
-                  </div>
-                )}
-                {expandedEgfr[i] && (
-                  <div style={{ marginTop: 10, display: "flex", gap: 16 }}>
-                    {p.egfrSeries.map((e, idx) => (
-                      <div key={idx} style={{ textAlign: "center" }}>
-                        <div style={{ fontFamily: mono, fontSize: 13, color: C.cyan }}>{e.val}</div>
-                        <div style={{ fontFamily: mono, fontSize: 10, color: C.text3 }}>{e.date}</div>
-                      </div>
-                    ))}
-                  </div>
-                )}
-              </div>
-            </div>
-          ))}
-          <div ref={endRef} />
-        </div>
-        <div style={{ display: "flex", gap: 8, marginTop: 10 }}>
-          <input value={input} onChange={(e) => setInput(e.target.value)} onKeyDown={(e) => e.key === "Enter" && send()}
-            placeholder="Ask a clinical question about this patient..."
-            style={{ flex: 1, background: C.surface, border: `1px solid ${C.border}`, borderRadius: 8, padding: "11px 14px", color: C.text, fontFamily: sans, fontSize: 13.5 }} />
-          <Btn variant="primary" onClick={send}>Send</Btn>
-        </div>
-      </div>
-      <div style={{ padding: 16, borderLeft: `1px solid ${C.border}` }}>
-        <SectionLabel>REFERENCED DATA</SectionLabel>
-        {allSources.length === 0 && <div style={{ fontFamily: sans, fontSize: 12, color: C.text3 }}>No sources cited yet.</div>}
-        {allSources.map((s, i) => (
-          <Card key={i} style={{ marginBottom: 8, padding: 10 }}><div style={{ fontFamily: sans, fontSize: 12, color: C.text }}>{s}</div></Card>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-/* SCREEN 3 — ALERTS */
-function AlertsScreen({ patients, updatePatient, openReasoning, setScreen, setSelectedId }) {
-  const [filter, setFilter] = useState("all");
-  const allAlerts = patients.flatMap((p) => p.alerts.map((a) => ({ ...a, patient: p })));
-  const visible = filter === "all" ? allAlerts : allAlerts.filter((a) => a.severity === filter);
-  const activeCount = allAlerts.filter((a) => a.status === "active").length;
-  const suppressed = allAlerts.filter((a) => a.status === "snoozed").length;
-
-  const setAlertStatus = (patientId, alertId, status) => {
-    const p = patients.find((x) => x.id === patientId);
-    updatePatient(patientId, { alerts: p.alerts.map((a) => (a.id === alertId ? { ...a, status } : a)) });
-  };
-
-  return (
-    <div style={{ padding: "20px 28px", maxWidth: 820, margin: "0 auto" }}>
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 4, flexWrap: "wrap", gap: 10 }}>
-        <div>
-          <div style={{ fontFamily: head, fontSize: 20, fontWeight: 700, color: C.text }}>Clinical Alerts</div>
-          <div style={{ fontFamily: mono, fontSize: 11.5, color: C.text3, marginTop: 2 }}>Filtered · {activeCount} active · {suppressed} suppressed today</div>
-        </div>
-        <div style={{ display: "flex", gap: 6 }}>
-          {["all", "critical", "warning", "info"].map((f) => (
-            <button key={f} onClick={() => setFilter(f)} style={{ padding: "6px 11px", borderRadius: 7, fontFamily: sans, fontSize: 12,
-              fontWeight: 600, cursor: "pointer", background: filter === f ? C.surface2 : "transparent", color: filter === f ? C.text : C.text3,
-              border: `1px solid ${filter === f ? C.border2 : C.border}`, textTransform: "capitalize" }}>{f}</button>
-          ))}
-        </div>
-      </div>
-      <div style={{ display: "flex", flexDirection: "column", gap: 12, marginTop: 20 }}>
-        {visible.map((a) => {
-          const dim = a.status !== "active";
-          return (
-            <Card key={a.id} style={{ opacity: dim ? 0.55 : 1 }}>
-              <div style={{ display: "flex", gap: 10 }}>
-                <div style={{ width: 8, height: 8, borderRadius: 8, background: sevColor(a.severity), marginTop: 6, flexShrink: 0 }} />
-                <div style={{ flex: 1 }}>
-                  <div style={{ display: "flex", justifyContent: "space-between", flexWrap: "wrap", gap: 6 }}>
-                    <div style={{ fontFamily: sans, fontSize: 14, fontWeight: 700, color: C.text }}>{a.title}</div>
-                    <div style={{ fontFamily: mono, fontSize: 10.5, color: C.text3 }}>{a.time}</div>
-                  </div>
-                  <div style={{ fontFamily: sans, fontSize: 13, color: C.text2, lineHeight: 1.55, margin: "6px 0 10px" }}>{a.text}</div>
-                  {a.insightId && (
-                    <div onClick={() => openReasoning(a.patient.id, a.insightId)} style={{ display: "inline-flex", alignItems: "center", gap: 4,
-                      color: C.cyan, fontFamily: sans, fontSize: 12, cursor: "pointer", marginBottom: 10 }}>Why this alert? View reasoning ›</div>
-                  )}
-                  <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-                    {a.status === "active" && a.severity === "critical" && (
-                      <>
-                        <Btn small variant="secondary" onClick={() => { setSelectedId(a.patient.id); setScreen("dashboard"); }}>Review patient</Btn>
-                        <Btn small variant="ghost" onClick={() => setAlertStatus(a.patient.id, a.id, "acknowledged")}>Acknowledge</Btn>
-                        <Btn small variant="ghost" onClick={() => setAlertStatus(a.patient.id, a.id, "snoozed")}>Snooze 24h</Btn>
-                      </>
-                    )}
-                    {a.status === "active" && a.severity === "warning" && (
-                      <>
-                        <Btn small variant="secondary">Assign to nurse</Btn>
-                        <Btn small variant="ghost" onClick={() => setAlertStatus(a.patient.id, a.id, "acknowledged")}>Log contact</Btn>
-                      </>
-                    )}
-                    {a.status !== "active" && <Pill color={C.text3}>{a.status === "acknowledged" ? "Acknowledged" : "Snoozed"}</Pill>}
-                  </div>
+              <div class="ai-insight">
+                <div class="ai-insight-label">⚠ CRITICAL PATTERN</div>
+                <div class="ai-insight-text">Medication adherence dropped sharply 11 days ago — coinciding with the refill date. Likely unfilled prescription.</div>
+                <div class="confidence-bar">
+                  <span class="confidence-label">Confidence</span>
+                  <div class="confidence-track"><div class="confidence-fill" style="width:89%"></div></div>
+                  <span class="confidence-pct">89%</span>
                 </div>
               </div>
-            </Card>
-          );
-        })}
-      </div>
-      <div style={{ marginTop: 24, padding: 14, background: C.bg3, borderRadius: 10, border: `1px solid ${C.border}` }}>
-        <div style={{ fontFamily: mono, fontSize: 10.5, color: C.mint, marginBottom: 4 }}>ALERT PHILOSOPHY</div>
-        <div style={{ fontFamily: sans, fontSize: 12.5, color: C.text2, lineHeight: 1.6 }}>
-          Clinico AI generates ~3 alerts per doctor per day on average. Low-confidence signals are deliberately suppressed — alert fatigue is treated as a system failure, not a user problem.
+
+              <div class="ai-insight">
+                <div class="ai-insight-label">📈 TREND DETECTED</div>
+                <div class="ai-insight-text">BP rise correlates with reduced adherence. If pattern continues, 68% probability of hospitalization within 30 days.</div>
+                <div class="confidence-bar">
+                  <span class="confidence-label">Confidence</span>
+                  <div class="confidence-track"><div class="confidence-fill" style="width:72%"></div></div>
+                  <span class="confidence-pct">72%</span>
+                </div>
+              </div>
+
+              <div class="ai-insight">
+                <div class="ai-insight-label">💊 SUGGESTION</div>
+                <div class="ai-insight-text">Consider pharmacy delivery enrollment. Low-friction adherence support shown to improve 40% in HF patients.</div>
+                <div class="confidence-bar">
+                  <span class="confidence-label">Confidence</span>
+                  <div class="confidence-track"><div class="confidence-fill" style="width:61%"></div></div>
+                  <span class="confidence-pct">61%</span>
+                </div>
+              </div>
+
+              <div style="margin-top:14px;padding-top:14px;border-top:1px solid var(--border)">
+                <div style="font-family:var(--mono);font-size:10px;color:var(--text3);margin-bottom:8px">ASK ABOUT THIS PATIENT</div>
+                <div style="background:var(--bg);border:1px solid var(--border2);border-radius:6px;padding:10px 12px;font-family:var(--mono);font-size:11px;color:var(--text3)">What does his BNP trend look like? ↵</div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
-  );
-}
+    <div class="screen-caption">↑ Screen 01: Doctor Dashboard with embedded AI Copilot — 3-column layout separates patient queue, clinical data, and AI context panel. Confidence scores render as visual bars, not numbers alone.</div>
 
-/* SCREEN 5 — REASONING MODAL */
-function ReasoningModal({ patients, target, close, updatePatient }) {
-  if (!target) return null;
-  const p = patients.find((x) => x.id === target.patientId);
-  const insight = p.insights.find((i) => i.id === target.insightId);
-  if (!insight) return null;
-  const r = insight.reasoning;
+    <!-- SCREEN 2: AI Chat -->
+    <div class="screen-frame">
+      <div class="screen-bar">
+        <div class="dot r"></div><div class="dot y"></div><div class="dot g"></div>
+        <div class="screen-title-bar">SCREEN 02 — AI Chat (Clinical Reasoning)</div>
+      </div>
+      <div class="screen-body">
+        <div class="mock-layout two">
+          <div class="mock-main">
+            <div style="margin-bottom:20px;padding-bottom:14px;border-bottom:1px solid var(--border)">
+              <div style="font-family:var(--head);font-size:15px;font-weight:700;color:var(--text)">Clinical AI Chat</div>
+              <div style="font-family:var(--mono);font-size:11px;color:var(--text3)">Grounded in Rajan Krishnan's record · Read-only mode</div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:4px;min-height:280px">
+              <div class="mock-chat-bubble bubble-user">
+                <div class="bubble-label">DR. ANAND</div>
+                What's his BNP trend over the last 3 months?
+              </div>
+              <div class="mock-chat-bubble bubble-ai">
+                <div class="bubble-label">CLINICO AI · Based on lab records</div>
+                BNP values for Rajan over the past 90 days show a progressive increase: 210 pg/mL (Aug 3) → 287 pg/mL (Sep 14) → 341 pg/mL (Oct 28). This 62% rise over 90 days is clinically significant in the context of his reduced EF and declining medication adherence.
+                <div style="margin-top:8px;padding:8px 10px;background:var(--bg);border-radius:4px;font-family:var(--mono);font-size:10px;color:var(--text3);border:1px solid var(--border)">
+                  📂 Sources: Lab results Aug 3 · Sep 14 · Oct 28 · Adherence logs (app-verified)
+                </div>
+              </div>
+              <div class="mock-chat-bubble bubble-user">
+                <div class="bubble-label">DR. ANAND</div>
+                Should I consider increasing his diuretic dose today?
+              </div>
+              <div class="mock-chat-bubble bubble-ai">
+                <div class="bubble-label">CLINICO AI · Clinical suggestion — your call</div>
+                Given the BNP trend, fluid retention signs, and current furosemide dose of 40mg QD, an increase to 80mg may be warranted. However, his eGFR has shown mild decline (72 → 64 in 60 days). Suggest checking today's creatinine before adjusting. I can pre-populate the order if you confirm.
+                <div style="margin-top:8px;display:flex;gap:8px">
+                  <button class="btn-sm btn-primary">Pre-populate order</button>
+                  <button class="btn-sm btn-ghost">Show eGFR history</button>
+                </div>
+              </div>
+            </div>
+            <div style="margin-top:20px;padding-top:16px;border-top:1px solid var(--border);display:flex;gap:10px">
+              <div style="flex:1;background:var(--bg);border:1px solid var(--border2);border-radius:6px;padding:12px 14px;font-family:var(--mono);font-size:12px;color:var(--text3)">Ask a clinical question about this patient...</div>
+              <button class="btn-sm btn-primary" style="padding:10px 20px;font-size:12px">Send</button>
+            </div>
+          </div>
+          <div class="mock-panel">
+            <div style="font-family:var(--mono);font-size:10px;color:var(--text3);letter-spacing:0.1em;margin-bottom:12px">REFERENCED DATA</div>
+            <div class="ai-insight">
+              <div class="ai-insight-label">BNP LABS</div>
+              <div class="ai-insight-text">3 results cited · Lab system verified</div>
+            </div>
+            <div class="ai-insight">
+              <div class="ai-insight-label">MEDICATION LOG</div>
+              <div class="ai-insight-text">App-logged, 14-day window</div>
+            </div>
+            <div class="ai-insight">
+              <div class="ai-insight-label">RENAL FUNCTION</div>
+              <div class="ai-insight-text">eGFR trend — 60-day window</div>
+            </div>
+            <div style="margin-top:16px;padding:12px;background:rgba(77,255,160,0.05);border:1px solid rgba(77,255,160,0.15);border-radius:6px;font-size:12px;color:var(--text2)">
+              <strong style="color:var(--accent);font-family:var(--mono);font-size:10px">IMPORTANT</strong><br>
+              All suggestions require physician review. AI does not write final orders.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="screen-caption">↑ Screen 02: AI Chat grounded in patient's own record. Every response cites its source data. The AI never gives generic clinical advice — it reasons from the patient's actual history.</div>
 
-  const flagIncorrect = () => updatePatient(p.id, { insights: p.insights.map((i) => (i.id === insight.id ? { ...i, status: "flagged" } : i)) });
-  const markReviewed = () => updatePatient(p.id, { insights: p.insights.map((i) => (i.id === insight.id ? { ...i, status: "reviewed" } : i)) });
-
-  return (
-    <div style={{ position: "fixed", inset: 0, background: "rgba(5,6,8,0.7)", backdropFilter: "blur(3px)", display: "flex",
-      alignItems: "center", justifyContent: "center", zIndex: 100, padding: 20 }} onClick={close}>
-      <div onClick={(e) => e.stopPropagation()} style={{ background: C.bg2, border: `1px solid ${C.border2}`, borderRadius: 14,
-        maxWidth: 560, width: "100%", maxHeight: "85vh", overflowY: "auto", padding: 24 }}>
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 4 }}>
+    <!-- SCREEN 3: Risk Alerts -->
+    <div class="screen-frame">
+      <div class="screen-bar">
+        <div class="dot r"></div><div class="dot y"></div><div class="dot g"></div>
+        <div class="screen-title-bar">SCREEN 03 — Risk Alert System</div>
+      </div>
+      <div class="screen-body">
+        <div style="margin-bottom:20px;padding-bottom:14px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between">
           <div>
-            <div style={{ fontFamily: head, fontSize: 18, fontWeight: 700, color: C.text }}>Why did the AI flag this?</div>
-            <div style={{ fontFamily: mono, fontSize: 11, color: C.text3, marginTop: 3 }}>{insight.headline} · {p.name}</div>
+            <div style="font-family:var(--head);font-size:15px;font-weight:700;color:var(--text)">Clinical Alerts</div>
+            <div style="font-family:var(--mono);font-size:11px;color:var(--text3)">Filtered · 3 active · 0 suppressed today</div>
           </div>
-          <button onClick={close} style={{ background: "none", border: "none", cursor: "pointer", color: C.text3, fontSize: 16 }}>✕</button>
+          <div style="display:flex;gap:8px">
+            <button class="btn-sm btn-ghost">Suppress rules</button>
+            <button class="btn-sm btn-ghost">Filter</button>
+          </div>
         </div>
-        {insight.status !== "active" && (
-          <Pill color={insight.status === "flagged" ? C.red : C.mint} style={{ marginTop: 10, display: "inline-block" }}>
-            {insight.status === "flagged" ? "Flagged as incorrect" : "Marked reviewed"}
-          </Pill>
-        )}
-        <div style={{ margin: "18px 0", padding: 16, background: C.surface, borderRadius: 10, textAlign: "center" }}>
-          <div style={{ fontFamily: head, fontSize: 34, fontWeight: 700, color: confColor(insight.confidence) }}>{insight.confidence}%</div>
-          <div style={{ fontFamily: sans, fontSize: 12.5, color: C.text2, marginTop: 2 }}>{r.conclusion}</div>
+
+        <div class="risk-alert">
+          <div class="risk-header">
+            <div class="risk-icon">🔴</div>
+            <div class="risk-title">Hospitalization Risk — Rajan Krishnan</div>
+            <div class="risk-time">Today · 08:47</div>
+          </div>
+          <div class="risk-body">
+            68% probability of heart failure hospitalization within 30 days based on BNP trend, declining adherence, and prior episode history. Appointment is today — flagged for priority review.
+          </div>
+          <div style="margin-top:10px;font-family:var(--mono);font-size:10px;color:var(--text3)">Why this alert? <span style="color:var(--accent2);cursor:pointer">View reasoning →</span></div>
+          <div class="risk-action">
+            <button class="btn-sm btn-primary">Review patient</button>
+            <button class="btn-sm btn-ghost">Acknowledge</button>
+            <button class="btn-sm btn-ghost">Snooze 24h</button>
+          </div>
         </div>
-        <SectionLabel>HOW THE AI REASONED</SectionLabel>
-        <div style={{ display: "flex", flexDirection: "column", gap: 8, marginBottom: 20 }}>
-          {r.steps.map((s, i) => (
-            <div key={i} style={{ display: "flex", gap: 10 }}>
-              <div style={{ fontFamily: mono, fontSize: 11, color: C.text3, flexShrink: 0, width: 18 }}>{String(i + 1).padStart(2, "0")}</div>
-              <div style={{ fontFamily: sans, fontSize: 13, color: C.text2, lineHeight: 1.55 }}>{s}</div>
+
+        <div style="border:1px solid rgba(255,184,77,0.25);border-radius:8px;padding:16px;background:rgba(255,184,77,0.04);margin-bottom:10px">
+          <div class="risk-header">
+            <div class="risk-icon">🟡</div>
+            <div style="font-family:var(--head);font-size:14px;font-weight:600;color:var(--amber)">Missed Follow-up — Sunita Mehta</div>
+            <div class="risk-time">2 days ago</div>
+          </div>
+          <div class="risk-body">
+            Patient missed 6-week post-discharge follow-up. No contact logged. Automated reminder sent twice — unread. Recommend nurse outreach.
+          </div>
+          <div class="risk-action">
+            <button class="btn-sm btn-ghost">Assign to nurse</button>
+            <button class="btn-sm btn-ghost">Log contact</button>
+          </div>
+        </div>
+
+        <div style="border:1px solid var(--border);border-radius:8px;padding:16px;background:var(--surface);opacity:0.6">
+          <div class="risk-header">
+            <div class="risk-icon">ℹ️</div>
+            <div style="font-family:var(--head);font-size:14px;font-weight:600;color:var(--text2)">Lab Result Ready — Arvind Kumar</div>
+            <div class="risk-time">1h ago</div>
+          </div>
+          <div class="risk-body" style="font-size:12px">HbA1c result: 7.2% — within target range. No action required. Acknowledged.</div>
+        </div>
+
+        <div style="margin-top:20px;padding:16px;background:var(--surface);border-radius:8px;border:1px solid var(--border)">
+          <div style="font-family:var(--mono);font-size:11px;color:var(--text3);margin-bottom:8px">ALERT PHILOSOPHY</div>
+          <div style="font-size:13px;color:var(--text2)">Clinico AI generates <strong style="color:var(--text)">3 alerts per doctor per day on average</strong>. We deliberately suppress low-confidence signals. Alert fatigue is treated as a system failure, not a user problem.</div>
+        </div>
+      </div>
+    </div>
+    <div class="screen-caption">↑ Screen 03: Risk Alert System. Every alert has a severity tier, a "why this alert" reasoning link, and explicit snooze/suppress controls. Acknowledged alerts dim, not disappear — audit trail intact.</div>
+
+    <!-- SCREEN 4: Patient Mobile -->
+    <div class="screen-frame">
+      <div class="screen-bar">
+        <div class="dot r"></div><div class="dot y"></div><div class="dot g"></div>
+        <div class="screen-title-bar">SCREEN 04 — Patient Mobile Care Timeline (iOS)</div>
+      </div>
+      <div class="screen-body" style="display:flex;justify-content:center;padding:40px">
+        <div class="phone-frame">
+          <div class="phone-notch"><div class="phone-notch-pill"></div></div>
+          <div class="phone-body">
+            <div style="font-family:var(--head);font-weight:800;font-size:11px;color:var(--accent);letter-spacing:0.1em;margin-bottom:4px">GOOD MORNING</div>
+            <div style="font-family:var(--display);font-size:22px;color:var(--text);margin-bottom:4px">Rajan</div>
+            <div style="font-family:var(--mono);font-size:10px;color:var(--text3);margin-bottom:20px">Next visit: Today, 9:30 AM · Dr. Anand</div>
+
+            <div style="background:rgba(255,77,106,0.08);border:1px solid rgba(255,77,106,0.2);border-radius:8px;padding:12px;margin-bottom:16px">
+              <div style="font-family:var(--mono);font-size:9px;color:var(--red);letter-spacing:0.12em;margin-bottom:4px">⚠ ACTION NEEDED</div>
+              <div style="font-size:13px;color:var(--text)">Your metoprolol prescription may need a refill. Dr. Anand will check this today.</div>
             </div>
-          ))}
-        </div>
-        <SectionLabel>CONTRIBUTING SIGNALS</SectionLabel>
-        <div style={{ display: "flex", flexDirection: "column", gap: 10, marginBottom: 20 }}>
-          {r.signals.map((s, i) => (
-            <div key={i}>
-              <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 4 }}>
-                <span style={{ fontFamily: sans, fontSize: 12, color: C.text2 }}>{s.label}</span>
-                <span style={{ fontFamily: mono, fontSize: 10.5, color: C.text3 }}>{s.tier} WEIGHT ({s.weight})</span>
-              </div>
-              <div style={{ height: 4, borderRadius: 4, background: C.surface2 }}>
-                <div style={{ height: "100%", borderRadius: 4, width: s.tier === "HIGH" ? "85%" : s.tier === "MED" ? "50%" : "25%",
-                  background: s.tier === "HIGH" ? C.mint : s.tier === "MED" ? C.cyan : C.text3 }} />
+
+            <div style="font-family:var(--mono);font-size:10px;color:var(--text3);margin-bottom:12px;letter-spacing:0.1em">YOUR CARE JOURNEY</div>
+
+            <div class="timeline-event">
+              <div class="timeline-dot done">✓</div>
+              <div class="timeline-content">
+                <div class="timeline-title">Cardiology Visit</div>
+                <div class="timeline-sub">Sep 14 · Dr. Anand · Completed</div>
               </div>
             </div>
-          ))}
-        </div>
-        <div style={{ padding: 12, background: `${C.cyan}0d`, border: `1px solid ${C.cyan}33`, borderRadius: 8, marginBottom: 20 }}>
-          <div style={{ fontFamily: mono, fontSize: 10, color: C.cyan, marginBottom: 4 }}>WHAT WOULD LOWER THIS RISK</div>
-          <div style={{ fontFamily: sans, fontSize: 12.5, color: C.text2 }}>{r.counterfactual}</div>
-        </div>
-        <div style={{ display: "flex", gap: 8, justifyContent: "flex-end", flexWrap: "wrap" }}>
-          <Btn variant="danger" onClick={flagIncorrect}>Flag as incorrect</Btn>
-          <Btn variant="secondary" onClick={markReviewed}>Mark reviewed</Btn>
-          <Btn variant="primary" onClick={close}>Act on this</Btn>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-/* SCREEN 6 — NOTE GENERATION */
-function NoteScreen({ patients, selectedId, updatePatient }) {
-  const p = patients.find((x) => x.id === selectedId);
-  const [editing, setEditing] = useState(null);
-  const [draft, setDraft] = useState("");
-  const sections = ["subjective", "objective", "assessment", "plan"];
-  const labels = { subjective: "Subjective", objective: "Objective", assessment: "Assessment", plan: "Plan" };
-  const locked = p.note.status === "signed";
-
-  const startEdit = (key) => { setEditing(key); setDraft(p.note[key].text); };
-  const saveEdit = () => { updatePatient(p.id, { note: { ...p.note, [editing]: { ...p.note[editing], text: draft } } }); setEditing(null); };
-  const regenerate = (key) => updatePatient(p.id, { note: { ...p.note, [key]: { ...p.note[key], text: p.note[key].text + " [regenerated]" } } });
-  const sign = () => updatePatient(p.id, { note: { ...p.note, status: "signed", signedAt: new Date().toLocaleString() } });
-
-  return (
-    <div style={{ padding: "20px 28px", maxWidth: 720, margin: "0 auto" }}>
-      <div style={{ display: "flex", alignItems: "center", gap: 8, padding: "8px 14px", borderRadius: 8,
-        background: locked ? `${C.mint}12` : `${C.violet}12`, border: `1px solid ${locked ? C.mint + "44" : C.violet + "44"}`,
-        marginBottom: 18, fontFamily: mono, fontSize: 11.5, color: locked ? C.mint : C.violet }}>
-        {locked ? "🔒" : "✦"} {locked ? `SIGNED · Locked · ${p.note.signedAt}` : "DRAFT — AI-generated. Review, edit, and sign before saving."}
-      </div>
-      <div style={{ fontFamily: head, fontSize: 19, fontWeight: 700, color: C.text, marginBottom: 2 }}>Visit Note — Cardiology</div>
-      <div style={{ fontFamily: mono, fontSize: 11.5, color: C.text3, marginBottom: 20 }}>{p.name} · Review required</div>
-      {sections.map((key) => (
-        <div key={key} style={{ marginBottom: 16 }}>
-          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 6 }}>
-            <SectionLabel>{labels[key].toUpperCase()}</SectionLabel>
-            <Pill color={C.text3}>{p.note[key].source}</Pill>
-          </div>
-          <Card>
-            {editing === key ? (
-              <>
-                <textarea value={draft} onChange={(e) => setDraft(e.target.value)} rows={4} style={{ width: "100%", background: C.bg3,
-                  border: `1px solid ${C.border}`, borderRadius: 6, padding: 10, color: C.text, fontFamily: sans, fontSize: 13, lineHeight: 1.6, resize: "vertical" }} />
-                <div style={{ display: "flex", gap: 8, marginTop: 8 }}>
-                  <Btn small variant="primary" onClick={saveEdit}>Save section</Btn>
-                  <Btn small variant="ghost" onClick={() => setEditing(null)}>Cancel</Btn>
-                </div>
-              </>
-            ) : (
-              <>
-                <div style={{ fontFamily: sans, fontSize: 13.5, lineHeight: 1.65, color: C.text2, whiteSpace: "pre-line" }}>{p.note[key].text}</div>
-                {!locked && (
-                  <div style={{ display: "flex", gap: 8, marginTop: 10 }}>
-                    <Btn small variant="ghost" onClick={() => startEdit(key)}>✎ Edit</Btn>
-                    <Btn small variant="ghost" onClick={() => regenerate(key)}>↻ Regenerate</Btn>
-                  </div>
-                )}
-              </>
-            )}
-          </Card>
-        </div>
-      ))}
-      <div style={{ display: "flex", justifyContent: "flex-end", gap: 10, marginTop: 10 }}>
-        {locked ? <Pill color={C.mint}>Note locked · saved to EHR</Pill> : <Btn variant="primary" onClick={sign}>Sign & Save to EHR</Btn>}
-      </div>
-      {!locked && <div style={{ fontFamily: sans, fontSize: 11, color: C.text3, textAlign: "right", marginTop: 6 }}>Signing saves to Epic. Patient record updated. Note locks after 24h.</div>}
-    </div>
-  );
-}
-
-/* SCREEN 4 — PATIENT TIMELINE */
-function PatientScreen({ patients, selectedId, setSelectedId, updatePatient }) {
-  const p = patients.find((x) => x.id === selectedId);
-  const nextVisit = p.timeline.find((e) => e.type === "upcoming");
-  const toggleCheck = (id) => updatePatient(p.id, { checklist: p.checklist.map((c) => (c.id === id ? { ...c, done: !c.done } : c)) });
-
-  return (
-    <div style={{ display: "flex", justifyContent: "center", padding: "24px 16px", background: C.bg }}>
-      <div style={{ width: 380, maxWidth: "100%", background: C.bg2, borderRadius: 26, border: `1px solid ${C.border2}`, overflow: "hidden", boxShadow: "0 30px 60px rgba(0,0,0,.4)" }}>
-        <div style={{ padding: "20px 20px 6px" }}>
-          <div style={{ display: "flex", gap: 6, marginBottom: 14 }}>
-            {patients.map((pt) => (
-              <button key={pt.id} onClick={() => setSelectedId(pt.id)} style={{ fontFamily: mono, fontSize: 10, padding: "4px 8px",
-                borderRadius: 20, cursor: "pointer", background: pt.id === p.id ? C.surface2 : "transparent",
-                color: pt.id === p.id ? C.text : C.text3, border: `1px solid ${pt.id === p.id ? C.border2 : C.border}` }}>{pt.initials}</button>
-            ))}
-          </div>
-          <div style={{ fontFamily: sans, fontSize: 13, color: C.text2 }}>Good morning,</div>
-          <div style={{ fontFamily: head, fontSize: 22, fontWeight: 700, color: C.text }}>{p.name.split(" ")[0]}</div>
-          {nextVisit && <div style={{ fontFamily: mono, fontSize: 11.5, color: C.text3, marginTop: 4 }}>Next visit: Today, {p.visitTime} · Dr. Anand</div>}
-        </div>
-        {p.adherence.pct < 60 && (
-          <div style={{ margin: "14px 20px", padding: 14, background: `${C.amber}14`, border: `1px solid ${C.amber}40`, borderRadius: 12 }}>
-            <div style={{ fontFamily: sans, fontSize: 12.5, fontWeight: 700, color: C.amber, marginBottom: 3 }}>⚠ Action needed</div>
-            <div style={{ fontFamily: sans, fontSize: 12.5, color: C.text2, lineHeight: 1.5 }}>Your {p.adherence.med.toLowerCase()} prescription may need a refill. Dr. Anand will check this today.</div>
-          </div>
-        )}
-        <div style={{ padding: "18px 20px" }}>
-          <SectionLabel>YOUR CARE JOURNEY</SectionLabel>
-          <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
-            {p.timeline.map((e, i) => (
-              <div key={i} style={{ display: "flex", gap: 12 }}>
-                <div style={{ width: 22, height: 22, borderRadius: 20, flexShrink: 0, display: "flex", alignItems: "center", justifyContent: "center",
-                  background: e.type === "done" ? `${C.mint}22` : e.type === "gap" ? `${C.amber}22` : e.type === "upcoming" ? `${C.cyan}22` : C.surface2,
-                  color: e.type === "done" ? C.mint : e.type === "gap" ? C.amber : e.type === "upcoming" ? C.cyan : C.text3, fontFamily: mono, fontSize: 11 }}>
-                  {e.type === "done" ? "✓" : e.type === "gap" ? "!" : e.type === "upcoming" ? "→" : ""}
-                </div>
-                <div>
-                  <div style={{ fontFamily: sans, fontSize: 13, fontWeight: 600, color: C.text }}>{e.label}</div>
-                  <div style={{ fontFamily: mono, fontSize: 10.5, color: C.text3 }}>{e.date} · {e.sub}</div>
-                </div>
+            <div class="timeline-event">
+              <div class="timeline-dot done">✓</div>
+              <div class="timeline-content">
+                <div class="timeline-title">Echocardiogram</div>
+                <div class="timeline-sub">Oct 2 · Results shared</div>
               </div>
-            ))}
-          </div>
-        </div>
-        <div style={{ padding: "6px 20px 22px" }}>
-          <SectionLabel>TODAY'S CHECKLIST</SectionLabel>
-          <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
-            {p.checklist.map((c) => (
-              <div key={c.id} onClick={() => toggleCheck(c.id)} style={{ display: "flex", alignItems: "center", gap: 10, padding: "9px 12px",
-                borderRadius: 10, background: C.surface, border: `1px solid ${C.border}`, cursor: "pointer" }}>
-                <div style={{ width: 18, height: 18, borderRadius: 5, border: `1.5px solid ${c.done ? C.mint : C.text3}`,
-                  background: c.done ? C.mint : "transparent", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0, color: "#04140C", fontSize: 11 }}>
-                  {c.done && "✓"}
-                </div>
-                <div style={{ fontFamily: sans, fontSize: 13, color: c.done ? C.text3 : C.text, textDecoration: c.done ? "line-through" : "none" }}>{c.label}</div>
+            </div>
+            <div class="timeline-event">
+              <div class="timeline-dot alert">!</div>
+              <div class="timeline-content">
+                <div class="timeline-title" style="color:var(--red)">Medication Gap Detected</div>
+                <div class="timeline-sub" style="color:var(--red)">Oct 28 · 11 days missed</div>
               </div>
-            ))}
+            </div>
+            <div class="timeline-event">
+              <div class="timeline-dot upcoming">→</div>
+              <div class="timeline-content">
+                <div class="timeline-title">Today's Visit</div>
+                <div class="timeline-sub">9:30 AM · Priority appointment</div>
+              </div>
+            </div>
+            <div class="timeline-event">
+              <div class="timeline-dot upcoming">·</div>
+              <div class="timeline-content">
+                <div class="timeline-title" style="color:var(--text3)">Follow-up Labs</div>
+                <div class="timeline-sub">Scheduled post-visit</div>
+              </div>
+            </div>
+
+            <div style="margin-top:16px;background:var(--surface);border-radius:8px;padding:12px">
+              <div style="font-family:var(--mono);font-size:9px;color:var(--text3);margin-bottom:6px">TODAY'S CHECKLIST</div>
+              <div style="font-size:12px;color:var(--text2);display:flex;align-items:center;gap:8px;margin-bottom:6px"><span style="color:var(--accent)">✓</span> Took morning metoprolol</div>
+              <div style="font-size:12px;color:var(--text2);display:flex;align-items:center;gap:8px;margin-bottom:6px"><span style="color:var(--amber)">○</span> Blood pressure reading</div>
+              <div style="font-size:12px;color:var(--text2);display:flex;align-items:center;gap:8px"><span style="color:var(--text3)">○</span> Confirm appointment</div>
+            </div>
           </div>
         </div>
       </div>
     </div>
-  );
-}
+    <div class="screen-caption">↑ Screen 04: Patient Care Timeline. Plain language throughout. The "medication gap detected" event appears on the patient's timeline — not as blame, but as context. The patient arrives to the visit already informed.</div>
 
-/* ROOT APP */
-function ClinicoAIPrototype() {
-  const [patients, setPatients] = useState(initialPatients());
-  const [role, setRole] = useState("doctor");
-  const [selectedId, setSelectedId] = useState("rajan");
-  const [screen, setScreen] = useState("dashboard");
-  const [reasoningTarget, setReasoningTarget] = useState(null);
-  const [chatDraft, setChatDraft] = useState("");
+    <!-- SCREEN 5: AI Reasoning -->
+    <div class="screen-frame">
+      <div class="screen-bar">
+        <div class="dot r"></div><div class="dot y"></div><div class="dot g"></div>
+        <div class="screen-title-bar">SCREEN 05 — AI Reasoning / Explainability View</div>
+      </div>
+      <div class="screen-body">
+        <div style="margin-bottom:20px;padding-bottom:14px;border-bottom:1px solid var(--border)">
+          <div style="font-family:var(--head);font-size:15px;font-weight:700;color:var(--text)">Why did the AI flag this?</div>
+          <div style="font-family:var(--mono);font-size:11px;color:var(--text3)">Hospitalization Risk Alert · Rajan Krishnan · Generated 08:47</div>
+        </div>
 
-  const updatePatient = (id, patch) => setPatients((prev) => prev.map((p) => (p.id === id ? { ...p, ...patch } : p)));
-  const openReasoning = (patientId, insightId) => setReasoningTarget({ patientId, insightId });
-  const alertCount = patients.flatMap((p) => p.alerts).filter((a) => a.status === "active").length;
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
+          <div>
+            <h4 style="margin-bottom:12px">Risk Conclusion</h4>
+            <div style="background:rgba(255,77,106,0.06);border:1px solid rgba(255,77,106,0.2);border-radius:8px;padding:16px;margin-bottom:16px">
+              <div style="font-family:var(--display);font-size:20px;color:var(--red);margin-bottom:4px">68% probability</div>
+              <div style="font-size:13px;color:var(--text2)">Heart failure hospitalization within 30 days</div>
+            </div>
 
-  return (
-    <div style={{ fontFamily: sans, background: C.bg, minHeight: "100vh", color: C.text }}>
-      <TopNav role={role} setRole={setRole} screen={screen} setScreen={setScreen} alertCount={alertCount} />
-      {role === "doctor" ? (
-        <>
-          {screen === "dashboard" && <Dashboard patients={patients} selectedId={selectedId} setSelectedId={setSelectedId} openReasoning={openReasoning} setScreen={setScreen} setChatDraft={setChatDraft} />}
-          {screen === "chat" && <ChatScreen patients={patients} selectedId={selectedId} updatePatient={updatePatient} chatDraft={chatDraft} setChatDraft={setChatDraft} />}
-          {screen === "alerts" && <AlertsScreen patients={patients} updatePatient={updatePatient} openReasoning={openReasoning} setScreen={setScreen} setSelectedId={setSelectedId} />}
-          {screen === "note" && <NoteScreen patients={patients} selectedId={selectedId} updatePatient={updatePatient} />}
-        </>
-      ) : (
-        <PatientScreen patients={patients} selectedId={selectedId} setSelectedId={setSelectedId} updatePatient={updatePatient} />
-      )}
-      <ReasoningModal patients={patients} target={reasoningTarget} close={() => setReasoningTarget(null)} updatePatient={updatePatient} />
+            <div class="ai-reasoning-block">
+              <div class="ai-reasoning-header">HOW THE AI REASONED</div>
+              <div class="reasoning-step">
+                <div class="step-num">01</div>
+                <div>Detected BNP increase of 62% over 90 days — exceeds 40% threshold for HF decompensation risk model</div>
+              </div>
+              <div class="reasoning-step">
+                <div class="step-num">02</div>
+                <div>Cross-referenced medication adherence logs: 34% adherence in last 14 days vs. 91% baseline</div>
+              </div>
+              <div class="reasoning-step">
+                <div class="step-num">03</div>
+                <div>Compared to prior episode: similar adherence pattern preceded Oct 2022 hospitalization</div>
+              </div>
+              <div class="reasoning-step">
+                <div class="step-num">04</div>
+                <div>Applied population model: 68% of patients with this profile were hospitalized within 30 days (n=1,204)</div>
+              </div>
+              <div class="reasoning-step">
+                <div class="step-num">05</div>
+                <div>Confidence adjusted for data recency — last vitals 3 days old, minor uncertainty applied</div>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <h4 style="margin-bottom:12px">Contributing Signals</h4>
+            <div style="display:flex;flex-direction:column;gap:8px">
+              <div class="ai-insight">
+                <div class="ai-insight-label" style="color:var(--red)">HIGH WEIGHT (×0.42)</div>
+                <div class="ai-insight-text">BNP trend — lab-verified, 3 data points</div>
+              </div>
+              <div class="ai-insight">
+                <div class="ai-insight-label" style="color:var(--red)">HIGH WEIGHT (×0.38)</div>
+                <div class="ai-insight-text">Medication adherence drop — app-verified</div>
+              </div>
+              <div class="ai-insight">
+                <div class="ai-insight-label" style="color:var(--amber)">MED WEIGHT (×0.14)</div>
+                <div class="ai-insight-text">Prior hospitalization in same pattern</div>
+              </div>
+              <div class="ai-insight">
+                <div class="ai-insight-label">LOW WEIGHT (×0.06)</div>
+                <div class="ai-insight-text">Borderline EF (41%) — baseline factor</div>
+              </div>
+            </div>
+            <div style="margin-top:12px;padding:12px;background:rgba(77,255,160,0.04);border:1px solid rgba(77,255,160,0.15);border-radius:6px">
+              <div style="font-family:var(--mono);font-size:10px;color:var(--text3);margin-bottom:4px">WHAT WOULD LOWER THIS RISK</div>
+              <div style="font-size:12px;color:var(--text2)">Medication restart + BP &lt;140 sustained for 7 days → risk drops to ~28%</div>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:20px;padding-top:16px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center">
+          <div style="font-family:var(--mono);font-size:11px;color:var(--text3)">Disagree with this assessment?</div>
+          <div style="display:flex;gap:8px">
+            <button class="btn-sm btn-ghost">Flag as incorrect</button>
+            <button class="btn-sm btn-ghost">Mark reviewed</button>
+            <button class="btn-sm btn-primary">Act on this</button>
+          </div>
+        </div>
+      </div>
     </div>
-  );
-}
+    <div class="screen-caption">↑ Screen 05: AI Reasoning View. Doctors can drill into any AI output and see the exact chain of reasoning, weighted signals, and population statistics. "Flag as incorrect" creates a feedback loop that retrains the model.</div>
 
-ReactDOM.createRoot(document.getElementById("root")).render(<ClinicoAIPrototype />);
-</script>
+    <!-- SCREEN 6: Note Generation -->
+    <div class="screen-frame">
+      <div class="screen-bar">
+        <div class="dot r"></div><div class="dot y"></div><div class="dot g"></div>
+        <div class="screen-title-bar">SCREEN 06 — AI Agent (Clinical Note Generation)</div>
+      </div>
+      <div class="screen-body">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
+          <div>
+            <div style="margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid var(--border)">
+              <div style="font-family:var(--head);font-size:15px;font-weight:700;color:var(--text)">AI-Generated Visit Note</div>
+              <div style="font-family:var(--mono);font-size:11px;color:var(--text3)">Draft · Rajan Krishnan · Oct 29 · Review required</div>
+            </div>
+
+            <div style="background:rgba(255,184,77,0.05);border:1px solid rgba(255,184,77,0.2);border-radius:6px;padding:10px 14px;margin-bottom:16px;font-family:var(--mono);font-size:11px;color:var(--amber)">
+              ✦ DRAFT — AI-generated. Review, edit, and sign before saving.
+            </div>
+
+            <div style="background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:18px;font-size:13px;color:var(--text2);line-height:1.7">
+              <strong style="color:var(--text);font-family:var(--mono);font-size:11px;display:block;margin-bottom:10px">VISIT NOTE — CARDIOLOGY</strong>
+              <strong style="color:var(--text)">Subjective:</strong> 62M presenting for follow-up. Patient reports mild exertional dyspnea over the past 2 weeks. Denies chest pain or syncope. Medication adherence noted as poor per patient report — metoprolol not refilled for approximately 11 days.<br><br>
+              <strong style="color:var(--text)">Objective:</strong> BP 178/102 (elevated from 160/94 at last visit). HR 88. Weight 82kg (+1.5kg). BNP 341 pg/mL (↑ from 287 six weeks ago). EF 41% per recent echo.<br><br>
+              <strong style="color:var(--text)">Assessment:</strong> Heart failure Stage II with suboptimal medication adherence driving clinical deterioration. BP and BNP trending in concerning direction.<br><br>
+              <strong style="color:var(--text)">Plan:</strong> 1) Restart metoprolol 100mg QD — verify pharmacy refill. 2) Increase furosemide to 80mg pending creatinine result. 3) Enroll in pharmacy delivery program. 4) Follow-up in 2 weeks. 5) Patient counseled on dietary sodium restriction.
+            </div>
+          </div>
+
+          <div>
+            <div style="font-family:var(--mono);font-size:10px;color:var(--text3);margin-bottom:12px;letter-spacing:0.1em">NOTE CONSTRUCTION</div>
+            <div class="ai-insight" style="margin-bottom:8px">
+              <div class="ai-insight-label">FROM VISIT AUDIO</div>
+              <div class="ai-insight-text">Subjective section — transcribed and structured from consultation recording</div>
+            </div>
+            <div class="ai-insight" style="margin-bottom:8px">
+              <div class="ai-insight-label">FROM EHR / LABS</div>
+              <div class="ai-insight-text">Objective section — pulled from today's BP log, BNP result, last echo</div>
+            </div>
+            <div class="ai-insight" style="margin-bottom:8px">
+              <div class="ai-insight-label">FROM REASONING ENGINE</div>
+              <div class="ai-insight-text">Assessment — synthesized from copilot risk analysis + physician input</div>
+            </div>
+            <div class="ai-insight" style="margin-bottom:16px">
+              <div class="ai-insight-label">FROM DOCTOR VERBAL</div>
+              <div class="ai-insight-text">Plan — items 1-5 captured from spoken orders during visit</div>
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:8px">
+              <button class="btn-sm btn-ghost" style="width:100%;text-align:left;padding:12px 14px">✎ Edit note</button>
+              <button class="btn-sm btn-ghost" style="width:100%;text-align:left;padding:12px 14px">↻ Regenerate section</button>
+              <button class="btn-sm btn-primary" style="width:100%;text-align:center;padding:12px">Sign & Save to EHR</button>
+            </div>
+
+            <div style="margin-top:12px;font-family:var(--mono);font-size:10px;color:var(--text3)">
+              Signing saves to Epic. Patient record updated. Note locked after 24h.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="screen-caption">↑ Screen 06: AI Note Generation. The note is always a draft. Every section cites its source — audio, labs, or reasoning engine. The doctor edits and signs. The AI never has final authority.</div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- INTERACTIVE PROTOTYPE -->
+<!-- ═══════════════════════════════════════ -->
+<section id="prototype">
+  <div class="container">
+    <div class="section-label"><span>07</span> Interactive Prototype</div>
+    <h2>Try the interaction model, not just the screens.</h2>
+
+    <p>Everything below is a real, clickable build of the core interaction model: demo patients, and the same underlying data rendered two ways, one for the doctor and one for the patient. It runs entirely in your browser.</p>
+
+    <div class="callout green proto-try">
+      <div class="callout-icon">👉</div>
+      <h3>Where to start</h3>
+      <p>Open <strong>Rajan Krishnan</strong> (flagged high-risk), then open the <strong>“Critical Pattern”</strong> AI insight. Use “Why this alert?” to see the reasoning behind it.</p>
+    </div>
+
+    <div class="proto-frame">
+      <div class="proto-bar">
+        <span class="proto-dots"><i></i><i></i><i></i></span>
+        <span class="proto-url">clinico-ai-prototype-standalone.html</span>
+        <a class="proto-open" href="clinico-ai-prototype-standalone.html" target="_blank" rel="noopener">Open in a new tab ↗</a>
+      </div>
+      <iframe src="clinico-ai-prototype-standalone.html" title="Clinico AI interactive prototype" loading="lazy" allow="fullscreen"></iframe>
+    </div>
+    <p class="proto-note">Live prototype. Best viewed on a desktop screen; on a phone, open it in a new tab.</p>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- UX INNOVATIONS -->
+<!-- ═══════════════════════════════════════ -->
+<section>
+  <div class="container">
+    <div class="section-label"><span>08</span> UX Innovations</div>
+    <h2>The decisions that made this system trustworthy.</h2>
+
+    <p>The technical capabilities were largely achievable from day one. What took 14 months was building the UX layer that made doctors actually use them.</p>
+
+    <div class="two-col">
+      <div class="callout green">
+        <div class="callout-icon">📊</div>
+        <h3>Confidence-Aware UI</h3>
+        <p>Every AI output renders differently based on its confidence score. A 90%+ insight appears with full visual weight. A 60% insight renders with a subtle transparency treatment and an explicit "lower confidence" label. The UI itself communicates epistemic state — the doctor doesn't have to interpret a number, they read the visual.</p>
+        <p><strong>Why it matters:</strong> Doctors stopped over-trusting the AI once they could see when the AI wasn't sure. Paradoxically, it increased trust overall.</p>
+      </div>
+      <div class="callout blue">
+        <div class="callout-icon">🔍</div>
+        <h3>Explainability by Default</h3>
+        <p>"Why this alert?" is never buried in settings. It's one click from every AI surface. The reasoning view shows the specific data points, their weights, and the population data the model is referencing.</p>
+        <p><strong>Design principle:</strong> If a doctor can't explain the AI's reasoning to a patient in plain language, the AI hasn't done its job. The explainability layer is designed for that exact handoff.</p>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="callout purple">
+        <div class="callout-icon">🤝</div>
+        <h3>Human-in-the-Loop Architecture</h3>
+        <p>The AI never completes a consequential action without a human review step. Notes are always drafts. Orders are always pre-populated, not confirmed. The approve/edit/reject flow is designed to be fast — never more than one interaction — but it's always there.</p>
+        <p>This isn't just liability management. It's cognitive design. When doctors feel in control, they engage more deeply with AI suggestions rather than dismissing them defensively.</p>
+      </div>
+      <div class="callout">
+        <div class="callout-icon">🔇</div>
+        <h3>Silence as a Feature</h3>
+        <p>The most counterintuitive product decision: we built a system that deliberately generates fewer alerts. We set an internal metric of "3 alerts per doctor per day maximum." Low-confidence signals are suppressed. Redundant alerts are merged. The system would rather miss a 55% confidence alert than burn out a doctor with noise.</p>
+        <p><strong>Result:</strong> Alert acknowledgment rates went from 12% (industry average) to 78% in pilot.</p>
+      </div>
+    </div>
+
+    <div class="callout red">
+      <div class="callout-icon">⚠️</div>
+      <h3>Graceful Failure Design</h3>
+      <p>What happens when the AI is wrong? We designed for this deliberately. Every AI surface has a "Flag as incorrect" action that creates a feedback loop. Flagged outputs are reviewed by our clinical team within 48 hours. The model retrains on confirmed errors. The UX communicates this loop to the doctor — "your feedback improved the model." Failure becomes a trust-building moment, not a trust-destroying one.</p>
+      <p>Missing data is surfaced explicitly: <strong>"AI analysis limited — lab values from 18 days ago. Result may not reflect current state."</strong> The system admits its blind spots.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- EDGE CASES -->
+<!-- ═══════════════════════════════════════ -->
+<section>
+  <div class="container">
+    <div class="section-label"><span>09</span> Edge Cases</div>
+    <h2>What we designed for that we hoped we'd never need.</h2>
+
+    <div class="three-col">
+      <div class="card">
+        <h4>Wrong AI Output</h4>
+        <h3>The Model Is Wrong</h3>
+        <p>Doctor flags the insight. A yellow warning chip appears: <em>"Under review — use clinical judgment."</em> The insight doesn't disappear — it's marked uncertain. Future doctors on the same patient see the flag. The model is retrained on confirmed errors within 2 retraining cycles.</p>
+      </div>
+      <div class="card">
+        <h4>Incomplete Data</h4>
+        <h3>Missing Patient Data</h3>
+        <p>Instead of generating a low-quality insight silently, the AI surfaces a specific data gap: <em>"BNP trend unavailable — last result 47 days ago. Consider ordering labs before this analysis."</em> The system knows what it doesn't know.</p>
+      </div>
+      <div class="card">
+        <h4>Low Confidence</h4>
+        <h3>Uncertain Signals</h3>
+        <p>Insights below 55% confidence are quarantined. They appear in a separate "Low-signal review" tray accessible on demand — not in the main copilot panel. Doctors can opt into reviewing them, but they're never surfaced automatically.</p>
+      </div>
+    </div>
+
+    <div class="callout">
+      <div class="callout-icon">😮‍💨</div>
+      <h3>Alert Fatigue Prevention</h3>
+      <p>We monitor per-doctor alert acknowledgment rates weekly. If a doctor's rate drops below 60%, the system automatically raises the confidence threshold for that user — showing fewer, higher-quality alerts — until engagement recovers. The system adapts to the human, not the other way around. This was the single most-praised feature in pilot feedback.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- IMPACT -->
+<!-- ═══════════════════════════════════════ -->
+<section id="impact">
+  <div class="container">
+    <div class="section-label"><span>10</span> Impact</div>
+    <h2>Numbers that came from a system built to earn them.</h2>
+
+    <div class="metric-grid">
+      <div class="metric-card">
+        <div class="metric-num">11min</div>
+        <div class="metric-label">Saved per patient visit on documentation</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-num">78%</div>
+        <div class="metric-label">Alert acknowledgment rate (vs 12% baseline)</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-num">34%</div>
+        <div class="metric-label">Reduction in missed follow-up appointments</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-num">91%</div>
+        <div class="metric-label">Physician trust score after 60 days of use</div>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="callout green">
+        <h3>Patient Outcomes</h3>
+        <ul class="list" style="margin-top:12px">
+          <li>Medication adherence +29% in monitored cohort</li>
+          <li>No-show rate down 41% (care timeline engagement)</li>
+          <li>Patient-reported anxiety about care journey: significantly reduced in exit surveys</li>
+        </ul>
+      </div>
+      <div class="callout blue">
+        <h3>Clinical Team Outcomes</h3>
+        <ul class="list" style="margin-top:12px">
+          <li>Clinician burnout score improved after 90 days of use</li>
+          <li>Early risk identification: 68% of flagged patients avoided hospitalization with intervention</li>
+          <li>0 incidents of unreviewed AI note being signed in pilot</li>
+        </ul>
+      </div>
+    </div>
+
+    <blockquote>
+      <p>"I've used three AI tools in my practice. This is the first one I'd actually miss if it was taken away."</p>
+      <cite>— Pilot participant, Internal Medicine, San Francisco</cite>
+    </blockquote>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- PRINCIPLES -->
+<!-- ═══════════════════════════════════════ -->
+<section id="principles">
+  <div class="container">
+    <div class="section-label"><span>11</span> Design Principles</div>
+    <h2>The beliefs that made every hard decision easier.</h2>
+
+    <div class="principle">
+      <div class="principle-num">P.01</div>
+      <div>
+        <div class="principle-title">Trust > Intelligence</div>
+        <p>A brilliant AI that nobody uses is worth nothing. Every feature decision was filtered through one question: does this build or erode trust? We regularly removed capabilities that were technically impressive but UX-threatening. Showing your work matters more than having the right answer.</p>
+      </div>
+    </div>
+    <div class="principle">
+      <div class="principle-num">P.02</div>
+      <div>
+        <div class="principle-title">The AI is a collaborator, not an authority</div>
+        <p>Language matters. Every AI surface uses "consider," "may," "suggests" — never "should," "must," or "is." This isn't legal hedging; it's the correct frame. The doctor is the decision-maker. The AI is the analyst who did the prep work. The UI enforces this relationship at every touchpoint.</p>
+      </div>
+    </div>
+    <div class="principle">
+      <div class="principle-num">P.03</div>
+      <div>
+        <div class="principle-title">Show your reasoning, every time</div>
+        <p>Opacity is the original sin of AI UX. If a doctor can't see why the AI is saying something, they have no rational basis for trusting or questioning it. Explainability isn't a feature — it's the minimum bar for operating in a high-stakes domain.</p>
+      </div>
+    </div>
+    <div class="principle">
+      <div class="principle-num">P.04</div>
+      <div>
+        <div class="principle-title">Design for failure first</div>
+        <p>We spent more time designing error states than success states. What does the UI say when data is stale? When confidence is low? When the AI was wrong? These aren't edge cases — in healthcare, they're the moments that determine whether the system is safe to deploy at all.</p>
+      </div>
+    </div>
+    <div class="principle">
+      <div class="principle-num">P.05</div>
+      <div>
+        <div class="principle-title">Silence is a signal, not a failure</div>
+        <p>The AI choosing not to surface an insight is as important as the insights it does surface. We built explicit suppression logic, threshold controls, and per-user calibration. The goal is maximum signal-to-noise — not maximum signal.</p>
+      </div>
+    </div>
+    <div class="principle">
+      <div class="principle-num">P.06</div>
+      <div>
+        <div class="principle-title">Both patients and doctors are experts</div>
+        <p>Patients are experts in their own lives and symptoms. Doctors are experts in clinical interpretation. The system respects both. It doesn't dumb down the patient experience — it translates it. It doesn't lecture the doctor — it informs them. Condescension in either direction destroys trust faster than any technical failure.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- DESIGN ITERATIONS -->
+<!-- ═══════════════════════════════════════ -->
+<section id="iterations">
+  <div class="container">
+    <div class="section-label"><span>12</span> Design Iterations</div>
+    <h2>What changed, what broke, and why we changed it.</h2>
+
+    <p>The gap between the first prototype and what shipped is where the real design thinking lives. Every major surface in Clinico AI went through at least two significant structural changes — not cosmetic tweaks, but fundamental rethinks driven by clinical feedback, usage data, and a willingness to admit we were wrong.</p>
+
+    <!-- ITERATION 1 -->
+    <div style="margin-top:52px">
+      <div style="display:flex;align-items:center;gap:14px;margin-bottom:28px">
+        <div style="font-family:var(--mono);font-size:11px;letter-spacing:0.16em;color:var(--accent3);text-transform:uppercase">Iteration 01</div>
+        <div style="flex:1;height:1px;background:var(--border)"></div>
+        <div style="font-family:var(--mono);font-size:10px;color:var(--text3)">AI Copilot Panel</div>
+      </div>
+
+      <div class="two-col">
+        <div style="background:rgba(255,77,106,0.04);border:1px solid rgba(255,77,106,0.18);border-radius:8px;padding:24px">
+          <div style="font-family:var(--mono);font-size:10px;letter-spacing:0.14em;color:var(--red);margin-bottom:14px">✗ &nbsp;BEFORE — V1 Copilot</div>
+          <h3 style="margin-bottom:12px">The AI said everything it knew</h3>
+          <p>The first version of the copilot panel surfaced every insight the model generated — an average of 11 per patient. We treated completeness as correctness. The panel had tabs: Risks, Medications, Labs, Trends, Suggestions. Doctors could see everything.</p>
+          <p>In the first usability session, Dr. Anand — our sharpest pilot participant — scrolled through the panel, said "this is more work than the chart," and closed it.</p>
+          <div style="margin-top:16px;padding:12px 14px;background:var(--bg);border-radius:6px;border:1px solid var(--border)">
+            <div style="font-family:var(--mono);font-size:10px;color:var(--text3);margin-bottom:6px">WHY IT FAILED</div>
+            <div style="font-size:13px;color:var(--text2)">Cognitive load scales with the number of decisions required, not the number of facts presented. 11 insights means 11 micro-decisions: relevant or not? Trust or dismiss? Act or note? We'd built an AI that created more work, not less.</div>
+          </div>
+        </div>
+        <div style="background:rgba(77,255,160,0.04);border:1px solid rgba(77,255,160,0.18);border-radius:8px;padding:24px">
+          <div style="font-family:var(--mono);font-size:10px;letter-spacing:0.14em;color:var(--accent);margin-bottom:14px">✓ &nbsp;AFTER — V3 Copilot</div>
+          <h3 style="margin-bottom:12px">Maximum 3 insights. Ranked, not listed.</h3>
+          <p>We introduced a server-side prioritization layer that scores every insight against the patient's current visit context — why they're here today, what's most clinically urgent, what's most time-sensitive. Only the top 3 surface in the panel.</p>
+          <p>The remaining insights don't disappear — they're accessible in a collapsed "More signals" tray for doctors who want depth. But the default state is ruthlessly edited.</p>
+          <div style="margin-top:16px;padding:12px 14px;background:var(--bg);border-radius:6px;border:1px solid var(--border)">
+            <div style="font-family:var(--mono);font-size:10px;color:var(--accent);margin-bottom:6px">OUTCOME</div>
+            <div style="font-size:13px;color:var(--text2)">Copilot engagement went from 31% to 74% of patient opens. Doctors stopped closing the panel. The AI became the analyst who had done the pre-work, not a second inbox to manage.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ITERATION 2 -->
+    <div style="margin-top:52px">
+      <div style="display:flex;align-items:center;gap:14px;margin-bottom:28px">
+        <div style="font-family:var(--mono);font-size:11px;letter-spacing:0.16em;color:var(--accent3);text-transform:uppercase">Iteration 02</div>
+        <div style="flex:1;height:1px;background:var(--border)"></div>
+        <div style="font-family:var(--mono);font-size:10px;color:var(--text3)">Alert System</div>
+      </div>
+
+      <div class="two-col">
+        <div style="background:rgba(255,77,106,0.04);border:1px solid rgba(255,77,106,0.18);border-radius:8px;padding:24px">
+          <div style="font-family:var(--mono);font-size:10px;letter-spacing:0.14em;color:var(--red);margin-bottom:14px">✗ &nbsp;BEFORE — V1 Alerts</div>
+          <h3 style="margin-bottom:12px">Every flag was an alert</h3>
+          <p>The first alert system was essentially a pass-through from the risk model. If the model flagged it, the doctor saw it. We generated an average of 17 alerts per doctor per shift across their patient panel. We thought this was thoroughness. Doctors called it noise.</p>
+          <p>By week three of the pilot, we had a 9% acknowledgment rate. Doctors had developed a reflex: see alert, click dismiss, move on. The system was training exactly the wrong behavior.</p>
+          <div style="margin-top:16px;padding:12px 14px;background:var(--bg);border-radius:6px;border:1px solid var(--border)">
+            <div style="font-family:var(--mono);font-size:10px;color:var(--text3);margin-bottom:6px">WHY IT FAILED</div>
+            <div style="font-size:13px;color:var(--text2)">Alert fatigue isn't a personality flaw. It's a rational response to a system with a bad signal-to-noise ratio. When 16 of 17 alerts require no meaningful action, the 17th becomes invisible. We'd accidentally built a system that would fail exactly when it mattered most.</div>
+          </div>
+        </div>
+        <div style="background:rgba(77,255,160,0.04);border:1px solid rgba(77,255,160,0.18);border-radius:8px;padding:24px">
+          <div style="font-family:var(--mono);font-size:10px;letter-spacing:0.14em;color:var(--accent);margin-bottom:14px">✓ &nbsp;AFTER — V4 Alerts</div>
+          <h3 style="margin-bottom:12px">Confident suppression. Earned attention.</h3>
+          <p>We rebuilt the alert layer with an explicit philosophy: the system would rather miss a borderline signal than burn a doctor's attention on noise. Confidence threshold for automatic surfacing was raised to 70%. Anything below goes to a quarantined review tray.</p>
+          <p>We also introduced per-doctor calibration: if acknowledgment rates drop below 60% for any user, the threshold auto-raises until the doctor's engagement recovers. The system adapts to each physician's attention budget.</p>
+          <div style="margin-top:16px;padding:12px 14px;background:var(--bg);border-radius:6px;border:1px solid var(--border)">
+            <div style="font-family:var(--mono);font-size:10px;color:var(--accent);margin-bottom:6px">OUTCOME</div>
+            <div style="font-size:13px;color:var(--text2)">Acknowledgment rate: 9% → 78%. Average alerts per doctor per day: 17 → 3. In post-pilot interviews, "the alerts are actually useful now" was the single most common unprompted comment.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ITERATION 3 -->
+    <div style="margin-top:52px">
+      <div style="display:flex;align-items:center;gap:14px;margin-bottom:28px">
+        <div style="font-family:var(--mono);font-size:11px;letter-spacing:0.16em;color:var(--accent3);text-transform:uppercase">Iteration 03</div>
+        <div style="flex:1;height:1px;background:var(--border)"></div>
+        <div style="font-family:var(--mono);font-size:10px;color:var(--text3)">Patient Care Timeline</div>
+      </div>
+
+      <div class="two-col">
+        <div style="background:rgba(255,77,106,0.04);border:1px solid rgba(255,77,106,0.18);border-radius:8px;padding:24px">
+          <div style="font-family:var(--mono);font-size:10px;letter-spacing:0.14em;color:var(--red);margin-bottom:14px">✗ &nbsp;BEFORE — V1 Timeline</div>
+          <h3 style="margin-bottom:12px">A chart the patient was supposed to read</h3>
+          <p>The original patient timeline mirrored the clinical record — a structured log of visits, labs, medications, and results. We showed values: BNP 287, eGFR 64, metoprolol 100mg QD. We thought transparency meant access to the same data the doctor sees.</p>
+          <p>User testing with 12 patients across age groups revealed the core flaw: people didn't understand most of it, and what they did understand made them anxious without context. Three participants stopped checking the app entirely after seeing "ejection fraction: 41%."</p>
+          <div style="margin-top:16px;padding:12px 14px;background:var(--bg);border-radius:6px;border:1px solid var(--border)">
+            <div style="font-family:var(--mono);font-size:10px;color:var(--text3);margin-bottom:6px">WHY IT FAILED</div>
+            <div style="font-size:13px;color:var(--text2)">Data without interpretation isn't information — it's anxiety fuel. Showing clinical values to patients without clinical framing violates a basic information design principle: the medium must match the recipient's context and literacy level. We'd built a chart, not a communication.</div>
+          </div>
+        </div>
+        <div style="background:rgba(77,255,160,0.04);border:1px solid rgba(77,255,160,0.18);border-radius:8px;padding:24px">
+          <div style="font-family:var(--mono);font-size:10px;letter-spacing:0.14em;color:var(--accent);margin-bottom:14px">✓ &nbsp;AFTER — V3 Timeline</div>
+          <h3 style="margin-bottom:12px">A narrative, not a record</h3>
+          <p>We replaced data display with interpreted milestones. "BNP 287" became "Your heart function test — results shared with Dr. Anand." "Medication gap detected" replaced "metoprolol adherence: 34%." The system translates clinical reality into patient language without hiding the truth.</p>
+          <p>Critically, every timeline event links to a plain-language explanation: "What does this mean?" and "What happens next?" Patient context, not patient data.</p>
+          <div style="margin-top:16px;padding:12px 14px;background:var(--bg);border-radius:6px;border:1px solid var(--border)">
+            <div style="font-family:var(--mono);font-size:10px;color:var(--accent);margin-bottom:6px">OUTCOME</div>
+            <div style="font-size:13px;color:var(--text2)">7-day retention on the patient app went from 34% to 61%. Patients arrived to appointments more informed. Clinicians reported fewer "what does this mean?" questions consuming visit time.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ITERATION 4 -->
+    <div style="margin-top:52px">
+      <div style="display:flex;align-items:center;gap:14px;margin-bottom:28px">
+        <div style="font-family:var(--mono);font-size:11px;letter-spacing:0.16em;color:var(--accent3);text-transform:uppercase">Iteration 04</div>
+        <div style="flex:1;height:1px;background:var(--border)"></div>
+        <div style="font-family:var(--mono);font-size:10px;color:var(--text3)">AI Clinical Chat</div>
+      </div>
+
+      <div class="two-col">
+        <div style="background:rgba(255,77,106,0.04);border:1px solid rgba(255,77,106,0.18);border-radius:8px;padding:24px">
+          <div style="font-family:var(--mono);font-size:10px;letter-spacing:0.14em;color:var(--red);margin-bottom:14px">✗ &nbsp;BEFORE — V1 Chat</div>
+          <h3 style="margin-bottom:12px">The AI answered questions. Not this patient's questions.</h3>
+          <p>The first chat implementation was built on a general clinical LLM. Ask it about furosemide dosing and it would return a well-sourced, medically accurate, utterly useless answer based on general guidelines — not Rajan's renal function, not his weight trend, not his prior adverse reactions.</p>
+          <p>Doctors tried it twice, recognized it as a clinical search engine, and stopped using it. One pilot physician said: "I can Google that. What I can't Google is my patient."</p>
+          <div style="margin-top:16px;padding:12px 14px;background:var(--bg);border-radius:6px;border:1px solid var(--border)">
+            <div style="font-family:var(--mono);font-size:10px;color:var(--text3);margin-bottom:6px">WHY IT FAILED</div>
+            <div style="font-size:13px;color:var(--text2)">A clinical AI that doesn't know the patient it's helping with isn't a copilot — it's a search bar with a better interface. The value proposition of AI in clinical settings isn't generic medical knowledge; it's synthesis of this patient's data, at this moment, for this decision.</div>
+          </div>
+        </div>
+        <div style="background:rgba(77,255,160,0.04);border:1px solid rgba(77,255,160,0.18);border-radius:8px;padding:24px">
+          <div style="font-family:var(--mono);font-size:10px;letter-spacing:0.14em;color:var(--accent);margin-bottom:14px">✓ &nbsp;AFTER — V3 Chat</div>
+          <h3 style="margin-bottom:12px">Grounded. Cited. Patient-specific.</h3>
+          <p>We rebuilt the chat to operate strictly within the patient's record context. Every query is pre-seeded with the patient's full context model before it reaches the LLM. Every answer is grounded in evidence pulled from the actual record, with explicit citations surfaced in the UI.</p>
+          <p>If the AI can't answer from the patient's data, it says so explicitly: <em>"I don't have enough data on this patient to answer confidently. Based on general guidelines…"</em> — and flags that the answer is context-generic, not patient-specific.</p>
+          <div style="margin-top:16px;padding:12px 14px;background:var(--bg);border-radius:6px;border:1px solid var(--border)">
+            <div style="font-family:var(--mono);font-size:10px;color:var(--accent);margin-bottom:6px">OUTCOME</div>
+            <div style="font-size:13px;color:var(--text2)">Weekly active chat usage: 4% → 67% of pilot doctors. More meaningfully: doctors began using chat as pre-visit prep — spending 3–5 minutes querying the AI before entering the room. It became part of the clinical ritual.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- TRADE-OFFS -->
+<!-- ═══════════════════════════════════════ -->
+<section id="tradeoffs">
+  <div class="container">
+    <div class="section-label"><span>13</span> Trade-offs</div>
+    <h2>What we chose not to build — and why that was the right call.</h2>
+
+    <p>The most telling signal of a senior designer isn't what they put in. It's what they deliberately left out. Every feature we didn't ship was a decision made under pressure — from engineers who could build it, from stakeholders who wanted it, and sometimes from our own instincts. Here's the reasoning behind the five hardest nos.</p>
+
+    <!-- TRADE-OFF TABLE -->
+    <div style="margin-top:44px;display:flex;flex-direction:column;gap:0;border:1px solid var(--border);border-radius:8px;overflow:hidden">
+
+      <!-- Header -->
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;background:var(--surface2);padding:14px 24px;border-bottom:1px solid var(--border)">
+        <div style="font-family:var(--mono);font-size:10px;letter-spacing:0.14em;color:var(--text3)">WHAT WE CONSIDERED</div>
+        <div style="font-family:var(--mono);font-size:10px;letter-spacing:0.14em;color:var(--text3)">WHY WE SAID NO</div>
+        <div style="font-family:var(--mono);font-size:10px;letter-spacing:0.14em;color:var(--text3)">WHAT WE DID INSTEAD</div>
+      </div>
+
+      <!-- Row 1 -->
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;padding:24px;border-bottom:1px solid var(--border);background:var(--surface)">
+        <div style="padding-right:24px">
+          <div style="font-family:var(--mono);font-size:10px;color:var(--red);margin-bottom:8px">✗ REJECTED</div>
+          <div style="font-family:var(--head);font-size:15px;font-weight:700;color:var(--text);margin-bottom:8px">Full Clinical Automation</div>
+          <p style="font-size:13px">AI writes and submits orders, drafts referrals, closes notes — end-to-end, without physician review steps.</p>
+        </div>
+        <div style="padding-right:24px;border-left:1px solid var(--border);padding-left:24px">
+          <p style="font-size:13px">In a liability context, an unreviewed AI action that harms a patient creates catastrophic risk — clinical, legal, reputational. More fundamentally: removing the physician from the loop doesn't save time, it removes accountability. Doctors who feel bypassed disengage from systems. The FDA and clinical governance frameworks require human oversight for clinical decision-making tools.</p>
+        </div>
+        <div style="border-left:1px solid var(--border);padding-left:24px">
+          <div style="font-family:var(--mono);font-size:10px;color:var(--accent);margin-bottom:8px">✓ CHOSEN</div>
+          <p style="font-size:13px">Human-in-the-loop for every consequential action. AI pre-populates, doctor reviews in one tap. The friction is minimal — 2 seconds — but the accountability stays with the clinician. This also builds doctor trust incrementally: they see the AI's quality before they sign their name to it.</p>
+        </div>
+      </div>
+
+      <!-- Row 2 -->
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;padding:24px;border-bottom:1px solid var(--border)">
+        <div style="padding-right:24px">
+          <div style="font-family:var(--mono);font-size:10px;color:var(--red);margin-bottom:8px">✗ REJECTED</div>
+          <div style="font-family:var(--head);font-size:15px;font-weight:700;color:var(--text);margin-bottom:8px">Real-Time Aggressive Alerting</div>
+          <p style="font-size:13px">Push notifications to the doctor's phone the moment any patient metric crosses a threshold — continuous monitoring made visible.</p>
+        </div>
+        <div style="padding-right:24px;border-left:1px solid var(--border);padding-left:24px">
+          <p style="font-size:13px">The clinical data on alert fatigue is unambiguous: high-frequency alerting correlates with worse outcomes, not better ones. A cardiologist managing 80 patients with real-time push alerts for every metric shift would be non-functional within a day. The interruption cost of a false-positive alert in surgery or a critical consultation is not zero — it's potentially dangerous.</p>
+        </div>
+        <div style="border-left:1px solid var(--border);padding-left:24px">
+          <div style="font-family:var(--mono);font-size:10px;color:var(--accent);margin-bottom:8px">✓ CHOSEN</div>
+          <p style="font-size:13px">Batched, context-aware delivery. Alerts surface at natural workflow moments: when a patient record is opened, at shift start, and in the between-patient window. Only a genuine emergency — a critical lab value or a hospitalization-imminent risk score — triggers an immediate interrupt. Everything else waits for the right moment.</p>
+        </div>
+      </div>
+
+      <!-- Row 3 -->
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;padding:24px;border-bottom:1px solid var(--border);background:var(--surface)">
+        <div style="padding-right:24px">
+          <div style="font-family:var(--mono);font-size:10px;color:var(--red);margin-bottom:8px">✗ REJECTED</div>
+          <div style="font-family:var(--head);font-size:15px;font-weight:700;color:var(--text);margin-bottom:8px">One Unified UI for All Users</div>
+          <p style="font-size:13px">A single responsive interface that adapts tone slightly, but is fundamentally the same data model for both patient and physician.</p>
+        </div>
+        <div style="padding-right:24px;border-left:1px solid var(--border);padding-left:24px">
+          <p style="font-size:13px">A patient does not need ejection fraction percentages. A doctor cannot work from plain-language summaries alone. The information needs, cognitive contexts, and emotional states of these two users are structurally different — not just stylistically different. A unified UI is a compromise that serves neither user well, and in healthcare, "good enough for most" isn't acceptable.</p>
+        </div>
+        <div style="border-left:1px solid var(--border);padding-left:24px">
+          <div style="font-family:var(--mono);font-size:10px;color:var(--accent);margin-bottom:8px">✓ CHOSEN</div>
+          <p style="font-size:13px">Dual rendering architecture: one context layer, two entirely different surface expressions. The AI model is the same; the rendering engine reads user type and transforms output accordingly. We paid the engineering cost upfront. The UX dividend was a patient app that patients actually use, and a clinical tool that feels native to the clinical workflow.</p>
+        </div>
+      </div>
+
+      <!-- Row 4 -->
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;padding:24px;border-bottom:1px solid var(--border)">
+        <div style="padding-right:24px">
+          <div style="font-family:var(--mono);font-size:10px;color:var(--red);margin-bottom:8px">✗ REJECTED</div>
+          <div style="font-family:var(--head);font-size:15px;font-weight:700;color:var(--text);margin-bottom:8px">Black-Box AI Scoring</div>
+          <p style="font-size:13px">Surface the AI's output — risk score, suggestion, note draft — without exposing the underlying reasoning that generated it.</p>
+        </div>
+        <div style="padding-right:24px;border-left:1px solid var(--border);padding-left:24px">
+          <p style="font-size:13px">Healthcare is a domain where "trust me" is not a valid design pattern. A physician who can't interrogate a risk score has no rational basis for acting on it or challenging it. Black-box AI in clinical settings doesn't create speed — it creates deference to a system that may be wrong. When the AI is wrong and the doctor doesn't know why, the harm is compounded.</p>
+        </div>
+        <div style="border-left:1px solid var(--border);padding-left:24px">
+          <div style="font-family:var(--mono);font-size:10px;color:var(--accent);margin-bottom:8px">✓ CHOSEN</div>
+          <p style="font-size:13px">Explainability as a first-class feature: every AI output has a "why?" one click away, showing weighted signals, cited data points, and population statistics. We paid the latency cost of reasoning generation. The return was a physician cohort that challenged the AI productively — which improved the model faster than any other feedback mechanism.</p>
+        </div>
+      </div>
+
+      <!-- Row 5 -->
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;padding:24px">
+        <div style="padding-right:24px">
+          <div style="font-family:var(--mono);font-size:10px;color:var(--red);margin-bottom:8px">✗ REJECTED</div>
+          <div style="font-family:var(--head);font-size:15px;font-weight:700;color:var(--text);margin-bottom:8px">Deep UI Customization (V1)</div>
+          <p style="font-size:13px">Per-physician dashboard configuration — drag-and-drop layout, custom insight categories, personal alert rule-building — from day one.</p>
+        </div>
+        <div style="padding-right:24px;border-left:1px solid var(--border);padding-left:24px">
+          <p style="font-size:13px">Customization is a trap when you don't yet understand what the right defaults are. In V1, we had no data on what clinicians actually needed to prioritize. Offering customization would have outsourced our design decisions to individual users, resulted in wildly inconsistent experiences, and made it nearly impossible to instrument learnings across the cohort. We didn't know enough to let them configure anything yet.</p>
+        </div>
+        <div style="border-left:1px solid var(--border);padding-left:24px">
+          <div style="font-family:var(--mono);font-size:10px;color:var(--accent);margin-bottom:8px">✓ CHOSEN</div>
+          <p style="font-size:13px">Standardized flows in V1, with a documented customization roadmap for V2 informed by real usage data. The one exception: alert threshold self-adjustment, which we kept because the per-user delta was large and measurable. Everything else shipped as opinionated defaults. We owe doctors customization — but not before we know what good looks like.</p>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="callout purple" style="margin-top:40px">
+      <div class="callout-icon">💡</div>
+      <h3>The Meta-Principle Behind These Decisions</h3>
+      <p>Every "no" on this list was argued for by someone with legitimate authority — engineers who had already scoped the work, product leads who had committed it to a roadmap, clinicians who thought they wanted it. Saying no required a clear articulation of risk, not just preference. <strong>The discipline was building the case for restraint as rigorously as the case for features.</strong> That's what senior product design actually requires.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- CONSTRAINTS -->
+<!-- ═══════════════════════════════════════ -->
+<section id="constraints">
+  <div class="container">
+    <div class="section-label"><span>14</span> Real Constraints</div>
+    <h2>What we were actually working with.</h2>
+
+    <p>Clinico AI was designed inside a set of constraints that are easy to omit from a portfolio and impossible to omit from the real work. These weren't minor inconveniences — they shaped fundamental product decisions and forced creative solutions that made the system more honest than it would have been otherwise.</p>
+
+    <!-- ENGINEERING -->
+    <div style="margin-top:48px">
+      <div style="display:flex;align-items:center;gap:14px;margin-bottom:28px">
+        <h3 style="color:var(--text);font-size:22px">Engineering Constraints</h3>
+        <div style="flex:1;height:1px;background:var(--border)"></div>
+      </div>
+
+      <div class="three-col">
+        <div class="card">
+          <div class="card-num" style="color:var(--red)">HARD LIMIT</div>
+          <h3>AI Latency ≤ 1.2s</h3>
+          <p>The clinical copilot had to load fully before a physician completed their greeting to the patient. Anything slower and doctors would dismiss the panel rather than wait. Our AI pipeline initially ran at 2.8s average.</p>
+          <div style="margin-top:16px;padding:12px;background:var(--bg);border-radius:6px;border:1px solid var(--border);font-size:12px;color:var(--text2)">
+            <strong style="color:var(--accent);font-family:var(--mono);font-size:10px;display:block;margin-bottom:4px">DESIGN RESPONSE</strong>
+            We introduced progressive disclosure: the patient summary card and top insight render immediately from a cached context layer (sub-200ms), while the full copilot panel loads behind. The perceived load is fast. The full load follows. Doctors saw what they needed before they needed more.
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-num" style="color:var(--amber)">INTEGRATION LIMIT</div>
+          <h3>EHR Read-Only Access</h3>
+          <p>Our Epic and Cerner integrations operated on HL7 FHIR read-only APIs in V1 — no write-back without a separate, manually triggered workflow. We could read everything. We could write nothing automatically.</p>
+          <div style="margin-top:16px;padding:12px;background:var(--bg);border-radius:6px;border:1px solid var(--border);font-size:12px;color:var(--text2)">
+            <strong style="color:var(--accent);font-family:var(--mono);font-size:10px;display:block;margin-bottom:4px">DESIGN RESPONSE</strong>
+            This constraint actually reinforced the human-in-the-loop model. Every note, every order, every update flows through a one-tap doctor approval that triggers the EHR write. Constraint became architecture: the review step isn't a limitation workaround — it's the correct design for a high-stakes domain.
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-num" style="color:var(--accent3)">MOBILE LIMIT</div>
+          <h3>Offline-First Patient App</h3>
+          <p>Significant portions of our patient cohort — particularly older adults and rural patients — experienced frequent connectivity gaps. The care timeline had to function without network access. Real-time sync was aspirational, not guaranteed.</p>
+          <div style="margin-top:16px;padding:12px;background:var(--bg);border-radius:6px;border:1px solid var(--border);font-size:12px;color:var(--text2)">
+            <strong style="color:var(--accent);font-family:var(--mono);font-size:10px;display:block;margin-bottom:4px">DESIGN RESPONSE</strong>
+            The timeline, medication reminders, and daily checklist are fully local — they render and function with zero connectivity. Sync happens opportunistically. The UI never shows a broken state; it shows a "last synced" timestamp and continues functioning. Reliability over recency.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TIME -->
+    <div style="margin-top:52px">
+      <div style="display:flex;align-items:center;gap:14px;margin-bottom:28px">
+        <h3 style="color:var(--text);font-size:22px">Time Constraints</h3>
+        <div style="flex:1;height:1px;background:var(--border)"></div>
+      </div>
+
+      <div style="background:var(--surface);border:1px solid var(--border);border-radius:8px;overflow:hidden">
+        <div style="display:grid;grid-template-columns:160px 1fr 1fr;border-bottom:1px solid var(--border)">
+          <div style="padding:14px 20px;background:var(--surface2);border-right:1px solid var(--border)">
+            <div style="font-family:var(--mono);font-size:10px;color:var(--text3);letter-spacing:0.1em">PHASE</div>
+          </div>
+          <div style="padding:14px 20px;background:var(--surface2);border-right:1px solid var(--border)">
+            <div style="font-family:var(--mono);font-size:10px;color:var(--text3);letter-spacing:0.1em">WHAT SHIPPED</div>
+          </div>
+          <div style="padding:14px 20px;background:var(--surface2)">
+            <div style="font-family:var(--mono);font-size:10px;color:var(--text3);letter-spacing:0.1em">WHAT WAS CUT</div>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:160px 1fr 1fr;border-bottom:1px solid var(--border)">
+          <div style="padding:18px 20px;border-right:1px solid var(--border)">
+            <div style="font-family:var(--head);font-size:13px;font-weight:700;color:var(--accent)">MVP · Months 1–5</div>
+          </div>
+          <div style="padding:18px 20px;border-right:1px solid var(--border);font-size:13px;color:var(--text2)">
+            Patient timeline (read-only), basic medication reminders, doctor dashboard with static patient cards, manual note entry with AI assist drafts.
+          </div>
+          <div style="padding:18px 20px;font-size:13px;color:var(--text3)">
+            AI copilot panel, clinical chat, risk alerts, confidence scoring — all deferred. Validated that patients would engage with the app and doctors would use the dashboard before building AI on top.
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:160px 1fr 1fr;border-bottom:1px solid var(--border)">
+          <div style="padding:18px 20px;border-right:1px solid var(--border)">
+            <div style="font-family:var(--head);font-size:13px;font-weight:700;color:var(--accent2)">V2 · Months 6–10</div>
+          </div>
+          <div style="padding:18px 20px;border-right:1px solid var(--border);font-size:13px;color:var(--text2)">
+            AI copilot panel (3-insight model), clinical chat (patient-grounded), risk alert system with suppression logic, confidence-aware UI, explainability view.
+          </div>
+          <div style="padding:18px 20px;font-size:13px;color:var(--text3)">
+            Wearable integration, proactive predictive alerts, multi-provider coordination, admin reporting layer. Documented for V3 roadmap with prototype specs ready.
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:160px 1fr 1fr">
+          <div style="padding:18px 20px;border-right:1px solid var(--border)">
+            <div style="font-family:var(--head);font-size:13px;font-weight:700;color:var(--accent3)">V3 · Months 11–14</div>
+          </div>
+          <div style="padding:18px 20px;border-right:1px solid var(--border);font-size:13px;color:var(--text2)">
+            AI agent note generation (full draft-review-sign flow), per-doctor alert calibration, patient-facing insights in plain language, offline-first architecture shipped at scale.
+          </div>
+          <div style="padding:18px 20px;font-size:13px;color:var(--text3)">
+            Deep UI customization (alert rule builder), longitudinal AI memory, multi-site deployment. Foundation is built; these ship in the next cycle.
+          </div>
+        </div>
+      </div>
+
+      <div class="callout" style="margin-top:28px">
+        <div class="callout-icon">⏱️</div>
+        <h3>The Cut That Hurt Most</h3>
+        <p>We designed a full patient-facing AI chat — a plain-language clinical assistant that patients could ask questions between appointments. It went through three design rounds, passed clinical review, and was 70% engineered. We cut it at month 8 because the regulatory pathway for patient-facing AI advice in a clinical context was 6+ months out. The design is on the shelf, the regulatory work is underway. It will ship. But we made the call not to let regulatory ambiguity block the rest of the product from launching.</p>
+      </div>
+    </div>
+
+    <!-- DATA -->
+    <div style="margin-top:52px">
+      <div style="display:flex;align-items:center;gap:14px;margin-bottom:28px">
+        <h3 style="color:var(--text);font-size:22px">Data Constraints</h3>
+        <div style="flex:1;height:1px;background:var(--border)"></div>
+      </div>
+
+      <p>The hardest design problems weren't visual — they were epistemic. How do you build an interface around data that is frequently incomplete, sometimes wrong, and always carrying an implicit confidence margin that varies patient to patient?</p>
+
+      <div class="two-col" style="margin-top:28px">
+        <div>
+          <h4 style="margin-bottom:12px">Incomplete Patient Records</h4>
+          <p>A significant fraction of patients in our pilot had records spanning multiple health systems — labs in one EHR, visit notes in another, medication history in a third. Our integration covered two of three for most users. The AI was regularly reasoning from partial pictures.</p>
+          <div style="margin-top:14px;background:var(--bg);border:1px solid var(--border);border-radius:6px;padding:14px;font-size:13px">
+            <div style="font-family:var(--mono);font-size:10px;color:var(--accent);margin-bottom:6px">UI RESPONSE</div>
+            Every AI insight carries a data completeness indicator. When the AI is reasoning from a partial record, it says so explicitly — in the insight card, not buried in a tooltip: <em style="color:var(--text3)">"Analysis based on 2 of 3 connected health systems. Results from Memorial General not included."</em> Uncertainty is surfaced at the point of use, not hidden in documentation.
+          </div>
+        </div>
+        <div>
+          <h4 style="margin-bottom:12px">Noisy Signals and Low-Confidence Predictions</h4>
+          <p>Our risk models trained on population data frequently returned predictions in the 50–65% confidence band — technically better than random, but not clinically actionable without significant qualification. Early versions surfaced these. Doctors correctly identified them as noise.</p>
+          <div style="margin-top:14px;background:var(--bg);border:1px solid var(--border);border-radius:6px;padding:14px;font-size:13px">
+            <div style="font-family:var(--mono);font-size:10px;color:var(--accent);margin-bottom:6px">UI RESPONSE</div>
+            Sub-70% confidence predictions are quarantined from the primary copilot panel. They're accessible on demand in a "low-signal" tray with explicit framing: <em style="color:var(--text3)">"These patterns may be relevant but haven't crossed our confidence threshold. Use clinical judgment."</em> The system never pretends to know more than it does.
+          </div>
+        </div>
+      </div>
+
+      <div class="callout green" style="margin-top:28px">
+        <div class="callout-icon">🎯</div>
+        <h3>The Counterintuitive Finding</h3>
+        <p>Explicitly surfacing data limitations — incomplete records, low-confidence predictions, stale data timestamps — <strong>increased</strong> physician trust in the system, not decreased it. When doctors could see the system's blind spots, they trusted its confident outputs more. Honesty about uncertainty is not a weakness in a clinical AI interface. It is the single most important trust signal the system can send.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- FUTURE -->
+<!-- ═══════════════════════════════════════ -->
+<section>
+  <div class="container">
+    <div class="section-label"><span>15</span> Future Vision</div>
+    <h2>What this system is growing toward.</h2>
+
+    <p>Version 1 was about closing the gap between appointments. The next phase is about collapsing the distance between biological reality and clinical awareness — continuously, proactively, and with the patient's full consent and understanding.</p>
+
+    <div class="two-col" style="margin-top:36px">
+      <div class="card">
+        <div class="card-num">NEXT — WEARABLES</div>
+        <h3>Continuous Physiological Signal</h3>
+        <p>Integration with Apple Watch, Oura, and continuous glucose monitors. The AI gets a real-time physiological feed — not just visit-based snapshots. BP trends become hourly, not monthly. The gap between appointments becomes measurable, not invisible.</p>
+      </div>
+      <div class="card">
+        <div class="card-num">NEXT — PREDICTIVE</div>
+        <h3>Proactive Care Events</h3>
+        <p>Shift from reactive alerting to predictive intervention. <em>"Based on her pattern, Sunita is 3 weeks from a symptomatic episode. Schedule a telehealth touchpoint now."</em> The system acts before the crisis, not in response to it.</p>
+      </div>
+    </div>
+    <div class="two-col">
+      <div class="card">
+        <div class="card-num">FUTURE — AI MEMORY</div>
+        <h3>Longitudinal Patient Understanding</h3>
+        <p>A privacy-first long-term memory model that understands a patient across years — tracking behavioral patterns, medication responses, and life events that affect health. The AI knows that every winter, this patient stops exercising. It factors that in before the cardiologist asks.</p>
+      </div>
+      <div class="card">
+        <div class="card-num">FUTURE — CARE TEAMS</div>
+        <h3>Multi-Provider Coordination</h3>
+        <p>Healthcare doesn't happen in single practices. The next version of Clinico AI coordinates intelligence across the care team — cardiologist, PCP, pharmacist, patient — with a single shared context model. Insight doesn't live in one doctor's dashboard. It moves with the patient.</p>
+      </div>
+    </div>
+
+    <div class="highlight-box" style="margin-top:48px">
+      <p>The ultimate version of Clinico AI isn't an app or a dashboard. It's a quiet intelligence that ensures no patient falls through the cracks — ever.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div style="font-family:var(--display);font-size:36px;color:var(--accent);margin-bottom:16px;font-style:italic">Clinico AI</div>
+    <p>Intelligent Care Copilot System · Portfolio Case Study</p>
+    <p style="margin-top:8px">Staff Product Designer · 14 months · Healthcare AI · System Design</p>
+    <div style="margin-top:32px;padding-top:24px;border-top:1px solid var(--border)">
+      <p>This case study represents original design work. All patient data shown is fictional.</p>
+    </div>
+  </div>
+</footer>
+
 </body>
 </html>

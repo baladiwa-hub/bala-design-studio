@@ -601,10 +601,30 @@
       case 'list': body = `<ol class="cs-list ${sec.check ? 'cs-list--check' : ''}">${sec.items.map(x => `<li>${esc(x)}</li>`).join('')}</ol>`; break;
       case 'personas': body = `<div class="cs-personas">${sec.items.map(p => `<div class="persona"><span class="av">${esc(p.initials)}</span><b>${esc(p.name)}</b><small>${esc(p.role)}</small><blockquote>${esc(p.quote)}</blockquote></div>`).join('')}</div>`; break;
       case 'process': body = `<div class="cs-process">${sec.items.map((p, n) => `<div class="step"><small>${String(n + 1).padStart(2, '0')}</small><b>${esc(p[0])}</b><p>${esc(p[1])}</p></div>`).join('')}</div>`; break;
-      case 'flow': body = `<div class="cs-flow">${sec.steps.map((st, n) => `${n ? '<span class="arrow" aria-hidden="true">→</span>' : ''}<span class="node">${esc(st)}</span>`).join('')}</div>${sec.note ? `<p class="cs-note">${esc(sec.note)}</p>` : ''}`; break;
-      case 'cards': body = `<div class="cs-cards">${sec.items.map(c => `<div class="cs-card"><b>${esc(c.title)}</b><p>${esc(c.body)}</p></div>`).join('')}</div>`; break;
+      case 'flow': {
+        const node = st => { const o = typeof st === 'string' ? { t: st } : st; return `<span class="node${o.k ? ' node--' + o.k : ''}">${esc(o.t)}</span>`; };
+        const lanes = sec.lanes || [{ label: '', steps: sec.steps }];
+        body = `<div class="cs-lanes">${lanes.map(l =>
+          `<div class="cs-lane"><div class="cs-lane__head"><b>${esc(l.label)}</b>${l.from ? `<small>branches from ${esc(l.from)}</small>` : ''}</div>` +
+          `<div class="cs-flow" role="list">${l.steps.map((st, n) => `${n ? '<span class="arrow" aria-hidden="true">→</span>' : ''}${node(st)}`).join('')}</div></div>`).join('')}</div>` +
+          (sec.note ? `<p class="cs-note">${esc(sec.note)}</p>` : '');
+        break;
+      }
+      case 'cards': body = `<div class="cs-cards${sec.items.length % 3 === 0 && sec.items.length > 3 ? ' cs-cards--3' : ''}">${sec.items.map(c => `<div class="cs-card">${c.tag ? `<small class="cs-tag">${esc(c.tag)}</small>` : ''}<b>${esc(c.title)}</b><p>${esc(c.body)}</p></div>`).join('')}</div>`; break;
+      case 'problem': body = `<p class="cs-statement">${esc(sec.statement)}</p><dl class="cs-rows">${sec.rows.map(r => `<div><dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd></div>`).join('')}</dl>`; break;
+      case 'decisions': body = `<div class="cs-decisions">${sec.items.map((d, n) =>
+        `<article class="cs-dec"><header><small>${String(n + 1).padStart(2, '0')}</small><h3>${esc(d.title)}</h3></header>` +
+        `<div class="cs-dec__grid"><div class="is-chose"><small>Chose</small><p>${esc(d.chose)}</p></div><div class="is-over"><small>Over</small><p>${esc(d.over)}</p></div></div>` +
+        `<p class="cs-dec__why"><b>Why:</b> ${esc(d.why)}</p></article>`).join('')}</div>`; break;
+      case 'iterations': body = `<div class="cs-iters">${sec.items.map((d, n) =>
+        `<article class="cs-iter"><header><small>V${n + 1}</small><h3>${esc(d.title)}</h3></header>` +
+        `<div class="cs-iter__grid"><div><small>First version</small><p>${esc(d.before)}</p></div><div class="is-why"><small>What went wrong</small><p>${esc(d.why)}</p></div><div class="is-after"><small>What changed</small><p>${esc(d.after)}</p></div></div></article>`).join('')}</div>`; break;
+      case 'prototype': body = `<p>${esc(sec.body)}</p>${sec.hint ? `<p class="cs-hint"><b>Where to start:</b> ${esc(sec.hint)}</p>` : ''}` +
+        `<div class="cs-proto"><div class="cs-proto__bar"><span class="cs-proto__dots"><i></i><i></i><i></i></span><span class="cs-proto__url">${esc(sec.src)}</span><a href="${esc(sec.src)}" target="_blank" rel="noopener">Open in a new tab ↗</a></div>` +
+        `<iframe src="${esc(sec.src)}" title="${esc(sec.title)}" loading="lazy" allow="fullscreen"></iframe></div>`; break;
+      case 'status': body = `<div class="cs-status">${sec.columns.map(c => `<div class="cs-status__col is-${c.tone}"><h3>${esc(c.label)}</h3><ul>${c.items.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}</div>`; break;
     }
-    return `<section class="cs-sec" id="cs-${i}"><h2>${esc(sec.title)}</h2>${body}</section>`;
+    return `<section class="cs-sec" id="cs-${i}"><h2><span>${String(i + 1).padStart(2, '0')}</span>${esc(sec.title)}</h2>${body}</section>`;
   }
 
   function openCase(id) {
@@ -629,7 +649,7 @@
         `<nav class="toc" aria-label="Sections">${c.sections.map((sec, i) => `<button class="toc__chip" type="button" data-goto="cs-${i}">${esc(sec.title)}</button>`).join('')}</nav>` +
         c.sections.map(sectionHTML).join('') +
         `<div class="cs-foot">` +
-          `<a class="btn btn--primary" href="${esc(c.file)}" target="_blank" rel="noopener">Open full case study ↗</a>` +
+          `<a class="btn btn--primary" href="${esc(c.file)}" target="_blank" rel="noopener">Original long-form page ↗</a>` +
           (c.live ? `<a class="btn btn--ghost" href="${esc(c.live)}" target="_blank" rel="noopener">View live prototype ↗</a>` : '') +
           `<a class="btn btn--ghost" href="#/work/${prevId}">← ${esc(prev.short)}</a>` +
           `<a class="btn btn--ghost" href="#/work/${nextId}">${esc(next.short)} →</a>` +
@@ -787,7 +807,7 @@
     } else {
       root.classList.add('is-drawing');
     }
-    if (reduceMotion) return finish();
+    if (reduceMotion || caseOpen) return finish(); // a case study covers the canvas, so there is nothing to draw
 
     bootEl.classList.toggle('is-quick', !rich);
     bootEl.classList.remove('is-done');
@@ -1483,6 +1503,15 @@
   }
   closeDrawers();
   setTheme(root.dataset.theme === 'dark' ? 'dark' : 'light', false);
+  // more explorations: cards come from BALA_MORE so the copy lives in one place
+  const moreGrid = $('#moreGrid');
+  if (moreGrid && window.BALA_MORE) {
+    moreGrid.innerHTML = window.BALA_MORE.map(m =>
+      `<article class="more-card" data-layer="Card — ${esc(m.title.split(' — ')[0])}" data-type="Component">` +
+      `<small class="more-card__kind">${esc(m.kind)}</small><h3>${esc(m.title)}</h3><p>${esc(m.body)}</p>` +
+      `<div class="more-card__tags">${m.tags.map(t => `<span class="tag">${esc(t)}</span>`).join('')}</div>` +
+      `<span class="more-card__status"><i></i>${esc(m.status)}</span></article>`).join('');
+  }
   initDemos(document);
   route();
   boot();
